@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-11-04",
-  "aggregateCheckedAt": "2026-11-28",
-  "verifiedReviewCount": 98,
+  "aggregateCheckedAt": "2026-11-29",
+  "verifiedReviewCount": 99,
   "source": "https://www.google.com/maps?cid=5116106871498769324",
   "rating": 4.9,
   "total": 99,
@@ -9,10 +9,22 @@
     {
       "date": "Visité en octobre 2026",
       "extra": "",
+      "id": null,
+      "name": "Manon Kelis",
+      "text": "Superbe expérience avec Guillaume Roque ! Un achat fait en toute sérénité. Il a été très à l'écoute et réactif à chacune de nos demandes. Un grand merci à lui !",
+      "rating": 5,
+      "verifiedAt": "2026-11-29",
+      "source": "https://www.google.com/maps?cid=5116106871498769324"
+    },
+    {
+      "date": "Visité en octobre 2026",
+      "extra": "",
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2tsM1VVRjViVE4xY3kxNlpqYzJVMll0VlRBM2JYYxAB",
       "name": "Alex Castro",
       "text": "Un grand merci à Guillaume pour son excellent travail lors de la vente de ma maison ! C est un agent immobilier très professionnel, disponible, à l’écoute et de bon conseil. Il a su m’accompagner avec sérieux et efficacité tout au long du processus de vente, d'autant plus que je n'étais plus a proximité du bien vendu.Son investissement, sa réactivité et son suivi ont été particulièrement appréciables et rassurant. Je recommande vivement ses services à toute personne souhaitant vendre son bien immobilier en toute confiance !",
-      "rating": 5
+      "rating": 5,
+      "ownerResponse": "Un grand merci pour votre magnifique témoignage et pour la confiance que vous m'avez accordée tout au long de cette vente ! Ce fut un réel plaisir de vous accompagner dans ce projet, d'autant plus que la distance nécessitait un suivi attentif et une communication régulière. Votre satisfaction est ma plus belle récompense. J'accorde beaucoup d'importance à la disponibilité, à la transparence et à l'accompagnement de mes clients, du premier rendez-vous jusqu'à la signature définitive. Encore merci pour votre confiance et votre recommandation. Je vous souhaite une très belle continuation et beaucoup de bonheur dans vos futurs projets ! Guillaume ROQUE – Conseiller immobilier iad",
+      "ownerResponseVerifiedAt": "2026-11-29"
     },
     {
       "date": "Visité en juillet 2026",
@@ -28,7 +40,9 @@
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2pJMVJ5MDRTemR2YlRVellYQkxNbWhqTW1sVGNYYxAB",
       "name": "Jean-Michel TOURNU",
       "text": "Guillaume nous a accompagnés avec efficacité et professionnalisme dans notre projet d’achat. À l’écoute, disponible et patient, il a su nous faire visiter à plusieurs reprises le bien que nous convoitions depuis longtemps, nous permettant ainsi de prendre notre décision en toute sérénité.\n\nLe dossier était parfaitement préparé et suivi, sans aucune mauvaise surprise à chaque étape de la transaction. Son sérieux et son engagement ont grandement contribué à la réussite de notre projet.\n\nGrâce à lui, nous avons enfin pu acquérir la maison que nous recherchions depuis très longtemps. Merci encore pour son implication et sa disponibilité.\n\nNous vous le recommandons sans aucune réserve.\n\nJean-Michel TOURNU",
-      "rating": 5
+      "rating": 5,
+      "ownerResponse": "Jean-Michel Je vous remercie infiniment pour les 5 étoiles 🤩 Il est agréable d'apprendre que mon service ait répondu à vos attentes ! C'est avec grand plaisir que je retravaillerai avec vous sur un prochain projet ! Guillaume ROQUE",
+      "ownerResponseVerifiedAt": "2026-11-29"
     },
     {
       "date": "Visité en mai 2026",
