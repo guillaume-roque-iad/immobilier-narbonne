@@ -277,3 +277,13 @@ Sources : https://immobiliernarbonne.com/annonces-iad.json ; https://immobiliern
 - Retraits : zéro. Aucun retrait effectué. Historique conservé.
 
 Sources : https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque ; https://www.iadfrance.fr/annonce/maison-vente-5-pieces-argeliers-205m2/r2044136 ; https://immobiliernarbonne.com/annonces-iad.json ; https://immobiliernarbonne.com/acheter ; https://immobiliernarbonne.com/avis-clients ; https://www.google.com/maps?cid=5116106871498769324 .
+
+## 2 décembre 2026 — contrôle quotidien
+
+- Catalogue public avant correction : 80 références, JSON daté du 01/12 ; le statut « Sous compromis » de r2044136 est désormais publié. Profil iad consulté avec extraction fraîche : 80 biens. Les 80 URL individuelles ont été consultées en huit lots ; les 80 fiches sont accessibles, référencées et attribuées à Guillaume Roque. Comparaison des prix affichés, badges et caractéristiques principales : un changement de prix confirmé. La pagination du profil reste partielle, mais son total correspond aux 80 fiches individuelles. Aucun retrait ni ajout confirmé.
+- Correction r2164987 : maison de ville à Béziers, 74 m², 3 pièces, 2 chambres. Prix 167 000 € → 160 000 € (−7 000 €, −4,19 %), confirmé sur la fiche officielle et sur le profil iad actualisé. Badge Nouveau conservé. JSON et cartes HTML de l'accueil et d'Acheter corrigés, date actualisée au 02/12. Commits : 8502940acb97cbfcb48175b94442027cbbf723e8, c619f7e45f333437d42c646175795d7f8d7d726d, 507f1bc7c2e9820429e6c5ade37af07ae2030b27. Contrôle public après écriture : JSON et Acheter encore à 167 000 €, déploiement à confirmer.
+- La contradiction géographique r2155949 (Montbrun-des-Corbières / Lézignan-Corbières) demeure ; maintien de la commune réelle indiquée dans le descriptif, sans changement. r2113044 : 55 000 € affichés, mention à 58 000 € dans les autres données de la fiche ; anomalie connue, maintien du prix affiché.
+- Avis Google : 99 avis, 4,9/5, confirmés par Google Maps et la fiche établissement ; accueil et page Avis clients concordants. Aperçu Google limité : dernier témoignage et deux réponses déjà intégrées visibles, textes des réponses tronqués, impossibilité de contrôler exhaustivement les autres réponses. Aucun nouveau contenu authentifié ; aucun changement des avis ni de la date de collecte.
+- Retraits : zéro ; historique conservé.
+
+Sources : https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque ; https://www.iadfrance.fr/annonce/maison-vente-3-pieces-beziers-74m2/r2164987 ; https://immobiliernarbonne.com/annonces-iad.json ; https://immobiliernarbonne.com/acheter ; https://immobiliernarbonne.com/avis-clients ; https://www.google.com/maps?cid=5116106871498769324&hl=fr .
