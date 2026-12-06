@@ -318,3 +318,12 @@ Sources : https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque ; https
 - Mise à jour des fichiers avis-google.json, index.html et avis-clients.html : total 100, note inchangée 4,9/5, date de contrôle de l’agrégat au 05/12, distinction entre total public et 99 témoignages vérifiés. Publication publique à confirmer après modification. Aucun retrait effectué, historique préservé.
 
 Sources : https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque ; https://immobiliernarbonne.com/annonces-iad.json ; https://immobiliernarbonne.com/acheter ; https://immobiliernarbonne.com/avis-clients ; https://www.google.com/maps?cid=5116106871498769324&hl=fr .
+
+
+## 6 décembre 2026 — contrôle quotidien
+
+- Catalogue public et dépôt : 79 références et données commerciales identiques (seuls espaces doubles dans certains titres du dépôt). Profil iad : 79 biens, 17 liens visibles tous présents. Les 79 URL individuelles ont été contrôlées ; 79 références, conseillers Guillaume Roque et prix concordants, y compris r1491452-6 après une relance suite à un délai de réponse. Les pièces, chambres et surfaces comparables concordent ; terrasse r2079926 et viager sans rente r2007671 vérifiés dans la fiche. Statut sous compromis r1982891 confirmé ; aucun retrait, ajout ou changement de statut confirmé. Les badges promotionnels ne sont pas tous exposés. Les incohérences de source antérieurement journalisées ne sont pas modifiées par supposition.
+- Google Maps consulté directement en français et anglais : 101 avis et 4,9/5 ; un index secondaire affiche encore 99. La page publique du site affiche 100 avis, 4,9/5, 99 témoignages. La consultation directe de Maps ne montre que trois témoignages déjà connus et deux réponses tronquées. Les contenus, auteurs et notes individuelles des 100e et 101e avis ne sont pas authentifiés, ni les éventuelles nouvelles réponses. Aucun témoignage inventé, aucune synchronisation API revendiquée.
+- Actualisation de l’agrégat dans index.html, avis-clients.html et avis-google.json : 101 avis, 4,9/5, contrôle le 06/12 ; 99 témoignages historiques préservés. Aucun retrait ; historique conservé. Déploiement public à vérifier.
+
+Sources : https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque ; https://immobiliernarbonne.com/annonces-iad.json ; https://immobiliernarbonne.com/avis-clients ; https://www.google.com/maps?cid=5116106871498769324&hl=fr .
