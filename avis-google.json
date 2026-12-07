@@ -1,11 +1,31 @@
 {
   "checkedAt": "2026-11-04",
-  "aggregateCheckedAt": "2026-12-06",
-  "verifiedReviewCount": 99,
+  "aggregateCheckedAt": "2026-12-07",
+  "verifiedReviewCount": 101,
   "source": "https://www.google.com/maps?cid=5116106871498769324",
   "rating": 4.9,
   "total": 101,
   "reviews": [
+    {
+      "date": "5 décembre 2026",
+      "extra": "",
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT214Zk16TjRWVXRJYTBORE1ubzFWa2R5UTBRNFdVRRAB",
+      "name": "Antonia Bairstow",
+      "text": "Très bon agent immobilier. Service professionnel, rapide et engagé. M. Roque a fait preuve de beaucoup d'investissement dans notre dossier, et nous a accompagnés du début jusqu'à la fin. Il a su se montrer à l'écoute et a toujours été disponible pour répondre à nos questions. Je recommande.",
+      "rating": 5,
+      "verifiedAt": "2026-12-07",
+      "source": "https://business.google.com/n/10249811500579735043/reviews/Ci9DQUlRQUNvZENodHljRjlvT214Zk16TjRWVXRJYTBORE1ubzFWa2R5UTBRNFdVRRAB"
+    },
+    {
+      "date": "5 décembre 2026",
+      "extra": "",
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tacmNGVjFkMnQzY0RkNWJWZHVjM2R6VEd4R2ExRRAB",
+      "name": "Dominique Bairstow",
+      "text": "Agent sérieux, réactif et à l'écoute.",
+      "rating": 5,
+      "verifiedAt": "2026-12-07",
+      "source": "https://business.google.com/n/10249811500579735043/reviews/Ci9DQUlRQUNvZENodHljRjlvT2tacmNGVjFkMnQzY0RkNWJWZHVjM2R6VEd4R2ExRRAB"
+    },
     {
       "date": "Visité en octobre 2026",
       "extra": "",
