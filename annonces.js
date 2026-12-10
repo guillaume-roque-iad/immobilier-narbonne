@@ -115,8 +115,9 @@
     article.dataset.offre = item.offre;
 
     const link = element('a');
-    link.href = '/bien?ref='+encodeURIComponent(getReference(item));
+    link.href = item.url;
 
+    link.target = '_blank';
     link.rel = 'noopener noreferrer';
     const displayPrice = item.offre === 'Location' ? `${item.price} / mois` : item.price;
     // Let the visible card text provide the accessible name.
@@ -157,7 +158,7 @@
     content.append(action);
     link.append(content);
     article.append(link);
-    const visit=element('a','visit-link','Organiser une visite ↗');visit.href='/?projet=acheter&ref='+encodeURIComponent(getReference(item))+'#contact';article.append(visit);
+    const visit=element('a','visit-link','Voir l’annonce sur iad ↗');visit.href=item.url;visit.target='_blank';visit.rel='noopener noreferrer';article.append(visit);
     return article;
   }
 
