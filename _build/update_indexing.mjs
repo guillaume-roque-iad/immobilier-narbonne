@@ -4,11 +4,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {ajouterMetricool} from './metricool.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://immobiliernarbonne.com';
 const merged = new Map([['/conseils/guide-2-vendre', '/vendre-bien-narbonne']]);
 const today = new Date().toISOString().slice(0, 10);
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const cookieTemplate = read('_build/tpl_cookie.html');
+const consentTemplate = cookieTemplate.slice(
+ cookieTemplate.indexOf('<div id="cookieBanner"'),
+ cookieTemplate.indexOf('// Suivi du 1er focus'),
+) + '</script>';
 const write = (name, value) => { if (!fs.existsSync(path.join(root,name)) || read(name) !== value) fs.writeFileSync(path.join(root,name), value); };
 const attr = (tag, name) => tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, 'i'))?.[1];
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
@@ -83,7 +89,7 @@ for (const p of pages) {
   html = html.replace('</main>',section+'</main>');
  }
  p.html = html;
- write(p.name,html);
+ write(p.name,ajouterMetricool(html, consentTemplate));
 }
 // Explicit 301s replace the implicit temporary HTML redirects for known pages.
 const marker = '# BEGIN GENERATED INDEXING REDIRECTS';
