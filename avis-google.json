@@ -1,11 +1,21 @@
 {
   "checkedAt": "2026-11-04",
-  "aggregateCheckedAt": "2026-12-07",
-  "verifiedReviewCount": 101,
+  "aggregateCheckedAt": "2026-12-10",
+  "verifiedReviewCount": 102,
   "source": "https://www.google.com/maps?cid=5116106871498769324",
   "rating": 4.9,
-  "total": 101,
+  "total": 102,
   "reviews": [
+    {
+      "date": "8 décembre 2026",
+      "extra": "",
+      "id": "AbFvOqnRTEVdAidtSZOdPhsZAL9MQ1okSQShHU8zxb9bOejyJQWa0XURKSTqP7jiJYkX5obwFlZyXQ",
+      "name": "Fiona Gautier",
+      "text": "Monsieur Roque s'est montré à l'écoute, disponible, sympathique, patient et professionnel à notre égard.\nIl a su avoir les arguments nécessaires quand il y a eu besoin.\nJe recommande...",
+      "rating": 5,
+      "verifiedAt": "2026-12-10",
+      "source": "https://www.google.com/maps?cid=5116106871498769324"
+    },
     {
       "date": "5 décembre 2026",
       "extra": "",
