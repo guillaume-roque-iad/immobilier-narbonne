@@ -145,7 +145,7 @@
     content.append(element('h3', '', item.title));
     content.append(element('p', 'bien-details', (item.details || []).join(' · ')));
 
-    const action = element('span', 'bien-lien', 'Découvrir le bien ');
+    const action = element('span', 'bien-lien', 'Voir l’annonce sur iad ');
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     icon.setAttribute('class', 'material-symbol material-symbol--arrow');
     icon.setAttribute('viewBox', '0 0 24 24');
@@ -158,7 +158,6 @@
     content.append(action);
     link.append(content);
     article.append(link);
-    const visit=element('a','visit-link','Voir l’annonce sur iad ↗');visit.href=item.url;visit.target='_blank';visit.rel='noopener noreferrer';article.append(visit);
     return article;
   }
 
