@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-11-04",
-  "aggregateCheckedAt": "2026-12-10",
+  "aggregateCheckedAt": "2026-12-11",
   "verifiedReviewCount": 102,
   "source": "https://www.google.com/maps?cid=5116106871498769324",
   "rating": 4.9,
@@ -24,7 +24,10 @@
       "text": "Très bon agent immobilier. Service professionnel, rapide et engagé. M. Roque a fait preuve de beaucoup d'investissement dans notre dossier, et nous a accompagnés du début jusqu'à la fin. Il a su se montrer à l'écoute et a toujours été disponible pour répondre à nos questions. Je recommande.",
       "rating": 5,
       "verifiedAt": "2026-12-07",
-      "source": "https://business.google.com/n/10249811500579735043/reviews/Ci9DQUlRQUNvZENodHljRjlvT214Zk16TjRWVXRJYTBORE1ubzFWa2R5UTBRNFdVRRAB"
+      "source": "https://business.google.com/n/10249811500579735043/reviews/Ci9DQUlRQUNvZENodHljRjlvT214Zk16TjRWVXRJYTBORE1ubzFWa2R5UTBRNFdVRRAB",
+      "ownerResponseObservedAt": "2026-12-11",
+      "ownerResponseObservationSource": "https://www.google.com/maps?cid=5116106871498769324",
+      "ownerResponseTextStatus": "incomplet"
     },
     {
       "date": "5 décembre 2026",
@@ -44,7 +47,10 @@
       "text": "Superbe expérience avec Guillaume Roque ! Un achat fait en toute sérénité. Il a été très à l'écoute et réactif à chacune de nos demandes. Un grand merci à lui !",
       "rating": 5,
       "verifiedAt": "2026-11-29",
-      "source": "https://www.google.com/maps?cid=5116106871498769324"
+      "source": "https://www.google.com/maps?cid=5116106871498769324",
+      "ownerResponseObservedAt": "2026-12-11",
+      "ownerResponseObservationSource": "https://www.google.com/maps?cid=5116106871498769324",
+      "ownerResponseTextStatus": "incomplet"
     },
     {
       "date": "Visité en octobre 2026",
