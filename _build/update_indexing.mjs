@@ -3,12 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {ajouterMetricool} from './metricool.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://immobiliernarbonne.com';
 const merged = new Map([['/conseils/guide-2-vendre', '/vendre-bien-narbonne']]);
-const today = new Date().toISOString().slice(0, 10);
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const cookieTemplate = read('_build/tpl_cookie.html');
 const consentTemplate = cookieTemplate.slice(
@@ -18,6 +18,31 @@ const consentTemplate = cookieTemplate.slice(
 const write = (name, value) => { if (!fs.existsSync(path.join(root,name)) || read(name) !== value) fs.writeFileSync(path.join(root,name), value); };
 const attr = (tag, name) => tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, 'i'))?.[1];
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+function significantPageHash(html) {
+ const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
+ const metadata = head.match(/<title\b[^>]*>[\s\S]*?<\/title>|<meta\b[^>]*>|<script\b(?=[^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi) || [];
+ const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] || '';
+ const content = main
+  .replace(/<!-- related-indexing:start -->[\s\S]*?<!-- related-indexing:end -->/g,'')
+  .replace(/<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)>/gi,'')
+  .replace(/<!--[\s\S]*?-->/g,'');
+ const significant = [...metadata,content].join('\n').replace(/[ \t\r\n]+/g,' ').trim();
+ return crypto.createHash('sha256').update(significant).digest('hex');
+}
+function sourceLastmod(name) {
+ try {
+  const [stamp, ...parents] = execFileSync(
+   'git', ['log','-1','--format=%cI %P','--',name],
+   {cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}
+  ).trim().split(/\s+/);
+  // A shallow boundary has no visible parent. It cannot date an individual file.
+  if (!parents.length && execFileSync('git',['rev-parse','--is-shallow-repository'],
+      {cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim() === 'true') return;
+  return stamp?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+ } catch {
+  // Source archives have no Git history. Keep any known date from the saved state.
+ }
+}
 const names = [...fs.readdirSync(root).filter(n => n.endsWith('.html')), ...fs.readdirSync(path.join(root,'conseils')).filter(n => n.endsWith('.html')).map(n => 'conseils/'+n)].sort();
 const pages = names.flatMap(name => {
  const html = read(name);
@@ -84,7 +109,11 @@ for (const p of pages) {
   html = html.replace(/<!-- related-indexing:start -->[\s\S]*?<!-- related-indexing:end -->/g,'');
   const slug = p.name.slice(9,-5);
   const group = groups.find(g => g.includes(slug)) || groups[1];
-  const candidates = [...group, ...groups[0]].map(s => '/conseils/'+s).filter((route,i,a) => route !== p.route && byRoute.has(route) && a.indexOf(route)===i).slice(0,3);
+  const contextualLinks = new Set(
+   [...html.matchAll(/<section\b[^>]*data-contextual-links[^>]*>[\s\S]*?<\/section>/gi)]
+    .flatMap(([section]) => [...section.matchAll(/<a\b[^>]*>/gi)].map(([tag]) => attr(tag,'href')))
+  );
+  const candidates = [...group, ...groups[0]].map(s => '/conseils/'+s).filter((route,i,a) => route !== p.route && !contextualLinks.has(route) && byRoute.has(route) && a.indexOf(route)===i).slice(0,3);
   const section = '<!-- related-indexing:start --><section class="wrap" aria-labelledby="related-guides-title"><h2 id="related-guides-title">Pour poursuivre votre projet immobilier</h2><ul>'+candidates.map(route => `<li><a href="${route}">${titles.get(route)}</a></li>`).join('')+'</ul><p><a href="/conseils/">Tous les conseils immobiliers</a></p></section><!-- related-indexing:end -->';
   html = html.replace('</main>',section+'</main>');
  }
@@ -101,10 +130,13 @@ const stateFile = '_build/indexing-state.json';
 const state = fs.existsSync(path.join(root,stateFile)) ? JSON.parse(read(stateFile)) : {};
 const historic = new Map([...read('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => [m[1].match(/<loc>(.*?)<\/loc>/)?.[1],m[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1]]));
 for (const p of active) {
- const sha256 = crypto.createHash('sha256').update(p.html).digest('hex');
+ const contentSha256 = significantPageHash(p.html);
  const previous = state[p.name];
- const lastmod = previous ? (previous.sha256===sha256 ? previous.lastmod : today) : (p.html!==p.original ? today : historic.get(origin+p.route));
- state[p.name] = {sha256,...(lastmod ? {lastmod} : {})};
+ const knownDate = [previous?.lastmod,historic.get(origin+p.route)].filter(Boolean).sort().at(-1);
+ const lastmod = previous?.contentSha256 === contentSha256 || (previous && !previous.contentSha256)
+  ? knownDate
+  : sourceLastmod(p.name) ?? knownDate;
+ state[p.name] = {contentSha256,...(lastmod ? {lastmod} : {})};
 }
 write(stateFile,JSON.stringify(state,null,2)+'\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+active.map(p => '  <url><loc>'+escape(origin+p.route)+'</loc>'+(state[p.name].lastmod ? '<lastmod>'+state[p.name].lastmod+'</lastmod>' : '')+'</url>').join('\n')+'\n</urlset>\n');
