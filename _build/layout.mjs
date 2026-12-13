@@ -76,6 +76,22 @@ const css = `
   .guide-dates{font-size:.875rem}
   #repere-local form{display:grid;grid-template-columns:minmax(0,1fr)}
 }
+.cell-heading{display:none}
+@media(max-width:600px){
+  table.readable,table.readable tbody,table.readable tr,table.readable td{display:block;width:100%;overflow-wrap:anywhere}
+  table.readable tr:first-child:has(th){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.readable tr:has(td){margin:0 0 16px;border-bottom:1px solid #c1d5db}
+  table.readable td{font-size:14px;line-height:1.55;border:0;padding:6px 10px 10px}
+  table.readable td:first-child{background:#e9fbff;font-weight:700;color:#153a51;padding:10px}
+  .cell-heading{display:block;font-weight:700;color:#125672}
+}
+@media(max-width:360px) and (max-height:780px){
+  .hero{padding-block:14px 26px!important}
+  .hero .hero-tag{margin-bottom:8px}
+  .hero h1{font-size:1.72rem;margin-bottom:10px}
+  .hero .hero-sub{font-size:.955rem;line-height:1.43;margin-bottom:14px}
+  .hero .hero-btns{gap:8px}
+}
 @media(max-width:520px){
   .hero .hero-stats{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:16px}
   .hero-stats .hs{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:12px;padding:0;margin:0;border:0;overflow-wrap:anywhere}
@@ -94,6 +110,22 @@ export function prepareLayout(html, route){
     return tag.includes('rel="stylesheet"') ? '<style data-source="'+name+'">'+styles.get(name)+'</style>' : tag;
   });
   html = html.replace('</head>',()=>'<style id="local-layout">'+css+'</style>\n</head>');
+  // Conserver les en-têtes natifs et les rappeler sur les lignes empilées des petits écrans.
+  if(route==='/conseils/diagnostics-vente-narbonne' || route==='/politique-confidentialite'){
+    html=html.replace(/<table>([\s\S]*?)<\/table>/g,(table,body)=>{
+      const labels=[...body.matchAll(/<th>([^<]+)<\/th>/g)].map(m=>m[1]);
+      if(labels.length!==3) return table;
+      const rows=body.replace(/<tr>([\s\S]*?)<\/tr>/g,(_,row)=>{
+        let n=0;
+        const cells=row.replaceAll('<th>','<th role="columnheader" scope="col">').replace(/<td>/g,()=>{
+          const label=labels[n++];
+          return '<td role="cell">'+(n>1 && label ? '<span aria-hidden="true" class="cell-heading">'+label+'</span>' : '');
+        });
+        return '<tr role="row">'+cells+'</tr>';
+      });
+      return '<table class="readable" role="table">'+rows+'</table>';
+    });
+  }
   const action=actions.get(route);
   if(action){
     const bar='<div class="mobile-project-bar" role="group" aria-label="Contacter Guillaume Roque"><a href="tel:+33662108396">Appeler</a><a href="'+action[0]+'">'+action[1]+'</a></div>';
