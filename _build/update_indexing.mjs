@@ -142,3 +142,6 @@ for (const p of active) {
 write(stateFile,JSON.stringify(state,null,2)+'\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+active.map(p => '  <url><loc>'+escape(origin+p.route)+'</loc>'+(state[p.name].lastmod ? '<lastmod>'+state[p.name].lastmod+'</lastmod>' : '')+'</url>').join('\n')+'\n</urlset>\n');
 console.log(`Indexing: ${active.length} public URLs, ${pages.length-active.length} deliberate exclusions, ${added.length} additional permanent redirects.`);
+
+import {localise} from "./i18n.mjs";
+localise({root,read,write,pages,origin});

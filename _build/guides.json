@@ -1,0 +1,596 @@
+{
+ "acheter-appartement-copropriete-narbonne": {
+  "en": {
+   "slug": "buying-a-flat",
+   "title": "Buying a flat in Narbonne, eight checks before signing",
+   "lead": "The flat is only part of the purchase. Start with the title and plan to identify the exact unit, cellar, parking and any private use of a terrace.",
+   "heading": "Read the building records",
+   "detail": "Check the measured area, building rules and minutes of recent owners’ meetings. Compare annual charges with the latest payment requests. Ask what work has been voted through, what remains under discussion and when funds will be called.",
+   "action": "Review the energy report and the condition of common areas. Walk from the street to the flat, testing access and listening for noise. Ask the notary to clarify who pays for outstanding works before making a commitment."
+  },
+  "es": {
+   "slug": "comprar-un-piso",
+   "title": "Comprar un piso en Narbonne, ocho comprobaciones antes de firmar",
+   "lead": "Al comprar un piso también se participa en el edificio. Empiece por la escritura y el plano para identificar vivienda, trastero, aparcamiento y posible uso privativo de la terraza.",
+   "heading": "Revise la documentación de la comunidad",
+   "detail": "Compruebe la superficie medida, las normas de la comunidad y las actas de las últimas juntas. Compare las cuotas anuales con los recibos. Pregunte qué obras se han aprobado, cuáles se debaten y cuándo se cobrarán las derramas.",
+   "action": "Revise el informe energético y las zonas comunes. Recorra el acceso desde la calle y compruebe el ruido. Aclare con el notario quién pagará las obras pendientes antes de comprometerse."
+  }
+ },
+ "acheter-maison-narbonne-risque-inondation": {
+  "en": {
+   "slug": "flood-risk",
+   "title": "Checking flood risk before buying in Narbonne",
+   "lead": "Two houses close together can have very different exposure. Look up the exact address and plot on Géorisques and check the local flood prevention plan.",
+   "heading": "During the viewing",
+   "detail": "Compare the level of the entrance with the street, then check the garage, basement, vents and electrical equipment. Ask about past damage, repairs, invoices and insurance claims. A fresh coat of paint alone tells you very little.",
+   "action": "Request the current risk statement and ask the local planning department about restrictions on an extension or converting a garage. Give the insurer the address and describe the planned use before you budget for cover."
+  },
+  "es": {
+   "slug": "riesgo-inundacion",
+   "title": "Cómo comprobar el riesgo de inundación en Narbonne",
+   "lead": "Dos casas cercanas pueden tener exposiciones muy diferentes. Busque la dirección y parcela exactas en Géorisques y consulte el plan local de prevención de inundaciones.",
+   "heading": "Durante la visita",
+   "detail": "Compare la altura de la entrada con la calle y revise garaje, sótano, ventilación e instalación eléctrica. Pregunte por daños previos, reparaciones, facturas y siniestros declarados. La pintura reciente por sí sola dice poco.",
+   "action": "Pida el informe de riesgos actualizado y consulte al departamento de urbanismo sobre posibles restricciones para ampliar o transformar el garaje. Describa el uso previsto a la aseguradora antes de calcular el coste."
+  }
+ },
+ "acheter-terrain-constructible-narbonne-verifications": {
+  "en": {
+   "slug": "building-plot",
+   "title": "Buying a building plot near Narbonne",
+   "lead": "A plot described as buildable may still be unsuitable for the house you want. Take a sketch showing the footprint, garage, driveway and outdoor space to the planning department.",
+   "heading": "Check the usable area",
+   "detail": "Read local zoning rules, setbacks, height limits and easements. Compare the cadastral plan with the boundary survey and ask how vehicles will reach the plot. Check flood and soil risks separately.",
+   "action": "Obtain written quotes for water, electricity, drainage, earthworks and access. Ask the notary how to record any essential conditions, including planning permission and finance, in the preliminary agreement."
+  },
+  "es": {
+   "slug": "solar-edificable",
+   "title": "Comprar un solar cerca de Narbonne",
+   "lead": "Que un terreno sea edificable no garantiza que admita la casa que desea. Lleve a urbanismo un croquis de la vivienda, el garaje, el acceso y el espacio exterior.",
+   "heading": "Compruebe la superficie aprovechable",
+   "detail": "Revise la normativa local, retranqueos, alturas y servidumbres. Compare el plano catastral con el deslinde y aclare el acceso de vehículos. Estudie por separado el riesgo de inundación y el suelo.",
+   "action": "Pida presupuestos escritos para agua, electricidad, saneamiento, movimientos de tierra y acceso. Consulte al notario cómo recoger en el contrato preliminar las condiciones esenciales, como licencia y financiación."
+  }
+ },
+ "article-aude": {
+  "en": {
+   "slug": "aude",
+   "title": "Buying and selling property in Aude",
+   "lead": "House sales retained in the 2023–2025 DVF study show very different medians across Aude. Comparing the entire department can hide the costs that matter at a particular address.",
+   "heading": "Coast, city or village?",
+   "detail": "In Narbonne, compare transport and parking as well as floorspace. In Carcassonne, separate historic properties from houses with land. Around Lézignan-Corbières, check access to shops, the garden layout and the everyday commute.",
+   "action": "Build a shortlist of recently sold properties of the same type. Check condition, outside space and work required before using a town median to set a price."
+  },
+  "es": {
+   "slug": "aude",
+   "title": "Comprar y vender inmuebles en Aude",
+   "lead": "Las medianas de las ventas de casas seleccionadas en DVF para 2023–2025 varían mucho dentro de Aude. Una referencia departamental puede ocultar los costes de cada dirección.",
+   "heading": "¿Costa, ciudad o pueblo?",
+   "detail": "En Narbonne compare transporte, aparcamiento y superficie. En Carcassonne distinga el centro histórico de las casas con terreno. Cerca de Lézignan-Corbières revise comercios, distribución del jardín y desplazamientos diarios.",
+   "action": "Seleccione ventas recientes de inmuebles del mismo tipo. Revise estado, exteriores y obras antes de usar la mediana municipal para fijar el precio."
+  }
+ },
+ "article-beziers": {
+  "en": {
+   "slug": "beziers",
+   "title": "How to compare properties in Béziers",
+   "lead": "A low asking price in the historic centre can leave little room in the budget for a roof, façade or common stairwell. Compare the complete cost of moving in.",
+   "heading": "Start with the street",
+   "detail": "Visit the centre and the area around the Allées Paul-Riquet at different times. Check light, noise, parking and access to shops. For a house farther out, measure the daily journey to work or school.",
+   "action": "For a rental, request the previous lease and service charge statements. Compare the likely rent with purchase costs, building works and periods without a tenant. For a sale, document improvements with invoices."
+  },
+  "es": {
+   "slug": "beziers",
+   "title": "Cómo comparar viviendas en Béziers",
+   "lead": "Un precio atractivo en el centro histórico puede dejar poco margen para reparar cubierta, fachada o escalera común. Compare el coste completo de entrar a vivir.",
+   "heading": "Empiece por la calle",
+   "detail": "Visite el centro y la zona de Allées Paul-Riquet a distintas horas. Revise luz, ruido, aparcamiento y acceso a comercios. En las afueras mida el trayecto al trabajo o al colegio.",
+   "action": "Para alquilar, pida el contrato anterior y los gastos de comunidad. Compare la renta probable con gastos de compra, obras y periodos vacíos. Para vender, documente las mejoras con facturas."
+  }
+ },
+ "article-carcassonne": {
+  "en": {
+   "slug": "carcassonne",
+   "title": "Carcassonne property prices from 2023 to 2025",
+   "lead": "The local DVF sample separates houses and flats. The middle half of house sales ranged from €115,000 to €196,600. For flats it ran from €53,000 to €90,000.",
+   "heading": "Compare similar homes",
+   "detail": "Start with the location and building type. An upper-floor flat in the historic centre and a house with a garden serve different needs. Check building charges, access, roof condition and any restrictions on planned work.",
+   "action": "The median house measured 91 m² and the median flat 55 m². Revisit individual transactions close to your address before applying these figures to a larger or recently refurbished property."
+  },
+  "es": {
+   "slug": "carcassonne",
+   "title": "Precios de Carcassonne de 2023 a 2025",
+   "lead": "La muestra DVF separa casas y pisos. La mitad central de las ventas de casas se situó entre 115.000 y 196.600 €. En pisos, entre 53.000 y 90.000 €.",
+   "heading": "Compare viviendas semejantes",
+   "detail": "Empiece por ubicación y tipología. Un piso alto del casco antiguo y una casa con jardín responden a necesidades diferentes. Revise comunidad, acceso, cubierta y restricciones para las obras previstas.",
+   "action": "La superficie mediana fue de 91 m² en casas y 55 m² en pisos. Revise las transacciones cercanas antes de trasladar esas cifras a un inmueble mayor o reformado."
+  }
+ },
+ "article-delai-vente-narbonne": {
+  "en": {
+   "slug": "selling-times",
+   "title": "How long does it take to sell in Narbonne?",
+   "lead": "There are two timelines. From publication to an accepted offer, the asking price, presentation and available buyers matter. From the agreement to completion, the paperwork and financing take over.",
+   "heading": "What to review after two weeks",
+   "detail": "Compare enquiries with viewings and viewings with offers. If the same objection keeps coming back, check whether a quote, clearer photo or better description could resolve it. Look at competing properties as well.",
+   "action": "Prepare the title, reports and any building records early. Once an offer is accepted, check the finance conditions and likely dates with the notary before committing to your next move."
+  },
+  "es": {
+   "slug": "plazos-venta",
+   "title": "¿Cuánto se tarda en vender en Narbonne?",
+   "lead": "Hay dos plazos distintos. Del anuncio a la aceptación de una oferta influyen el precio, la presentación y la demanda. Después cuentan la preparación del expediente y la financiación.",
+   "heading": "Qué revisar a las dos semanas",
+   "detail": "Compare consultas, visitas y ofertas. Si se repite una objeción, valore si la resolverían un presupuesto, una foto más clara o una descripción mejor. Compare también los inmuebles competidores.",
+   "action": "Prepare pronto escritura, informes y documentación de la comunidad. Aceptada la oferta, confirme con el notario las condiciones de financiación y las fechas probables antes de comprometer su próxima mudanza."
+  }
+ },
+ "article-erreurs-vente-narbonne": {
+  "en": {
+   "slug": "seven-selling-mistakes",
+   "title": "Seven mistakes to avoid when selling in Narbonne",
+   "lead": "Three mistakes can undermine a sale before the first viewing. Setting the price from personal needs, copying an asking price without checking completed sales and publishing dark or misleading photographs all make comparison harder.",
+   "heading": "From first enquiry to offer",
+   "detail": "Two more pitfalls are missing paperwork and limited viewing times. Prepare the required reports and agree on a few realistic slots, including one when the rooms have good natural light.",
+   "action": "Finally, avoid ignoring recurring feedback or accepting an offer on price alone. Compare financing, conditions and dates alongside the amount you would actually receive."
+  },
+  "es": {
+   "slug": "siete-errores-venta",
+   "title": "Siete errores al vender en Narbonne",
+   "lead": "Tres errores perjudican la venta antes de la primera visita. Fijar el precio según necesidades personales, copiar anuncios sin revisar ventas reales y publicar fotos oscuras o engañosas dificultan la comparación.",
+   "heading": "De la consulta a la oferta",
+   "detail": "Otros dos problemas son la documentación incompleta y la falta de horarios de visita. Prepare los informes y reserve varias franjas, incluida una con buena luz natural.",
+   "action": "Por último, evite ignorar comentarios recurrentes o aceptar una oferta solo por el precio. Compare financiación, condiciones y fechas junto con el importe neto que recibiría."
+  }
+ },
+ "article-herault-hauts-cantons": {
+  "en": {
+   "slug": "hauts-cantons",
+   "title": "Homes in the Hauts Cantons of Hérault",
+   "lead": "The three-year DVF study shows why village markets need separate comparisons. Saint-Chinian, Saint-Pons-de-Thomières and nearby Quarante have different samples and different typical house sizes.",
+   "heading": "Look beyond floor area",
+   "detail": "Walk the route to shops and check parking, loading access and stairs. Inspect roofs, heating, damp and the usability of any cellar or garage. A large stone house may include substantial space that cannot be used as living accommodation.",
+   "action": "Before setting a budget, get estimates for essential repairs. Check journeys to work and services in normal conditions, especially if you are considering a remote hamlet."
+  },
+  "es": {
+   "slug": "hauts-cantons",
+   "title": "Viviendas en los Hauts Cantons de Hérault",
+   "lead": "El estudio DVF de tres años muestra por qué conviene comparar cada pueblo por separado. Saint-Chinian, Saint-Pons-de-Thomières y la cercana Quarante tienen muestras y superficies típicas distintas.",
+   "heading": "Más allá de los metros cuadrados",
+   "detail": "Recorra el camino a los comercios y compruebe aparcamiento, acceso para descargar y escaleras. Revise cubierta, calefacción, humedad y utilidad de bodega o garaje. Parte de una gran casa de piedra puede no ser habitable.",
+   "action": "Antes de fijar presupuesto, pida estimaciones de las obras esenciales. Pruebe el trayecto al trabajo y a los servicios en condiciones normales, sobre todo en aldeas aisladas."
+  }
+ },
+ "article-juste-prix": {
+  "en": {
+   "slug": "when-to-reduce-the-price",
+   "title": "When should you reduce your asking price?",
+   "lead": "Start with the evidence since publication. Few views may point to distribution or the cover photo. Many views with few calls suggest buyers are comparing price and features with stronger alternatives.",
+   "heading": "Read the viewing feedback",
+   "detail": "If several visitors mention the roof, get a written quote. If buyers misunderstand the layout, add a plan. Resolve what can be fixed and then review the remaining price gap against comparable sales.",
+   "action": "Before changing the figure, work out your net proceeds and agree on a date to review the results. Update the price consistently on every portal once the change is agreed."
+  },
+  "es": {
+   "slug": "cuando-bajar-el-precio",
+   "title": "¿Cuándo conviene bajar el precio de venta?",
+   "lead": "Empiece por los datos desde la publicación. Pocas visualizaciones pueden indicar un problema de difusión o de foto principal. Muchas visitas al anuncio y pocas llamadas sugieren que existen alternativas más atractivas.",
+   "heading": "Analice los comentarios de las visitas",
+   "detail": "Si varios visitantes mencionan el tejado, pida un presupuesto. Si cuesta entender la distribución, añada un plano. Resuelva lo que pueda y contraste la diferencia de precio con ventas comparables.",
+   "action": "Antes de cambiar la cifra, calcule su importe neto y acuerde cuándo revisar el resultado. Una vez pactado el cambio, actualice el precio de forma coherente en todos los portales."
+  }
+ },
+ "article-lezignan": {
+  "en": {
+   "slug": "lezignan-corbieres",
+   "title": "Property prices in Lézignan-Corbières",
+   "lead": "In the 2023–2025 DVF sample, half of house sales fell between €108,606 and €200,000. For flats the middle half ranged from €63,070 to €92,150.",
+   "heading": "How to narrow the range",
+   "detail": "The median floor area was 89 m² for houses and 58 m² for flats. Compare the same type of property, then examine access, outdoor space, parking and proximity to services. Ask for the condition reports and renovation invoices.",
+   "action": "Select nearby sales with a similar layout and floor area. Check whether a garage, plot or other building was included before comparing prices per square metre."
+  },
+  "es": {
+   "slug": "lezignan-corbieres",
+   "title": "Precios inmobiliarios en Lézignan-Corbières",
+   "lead": "En la muestra DVF de 2023–2025, la mitad central de las ventas de casas se situó entre 108.606 y 200.000 €. En pisos, entre 63.070 y 92.150 €.",
+   "heading": "Cómo precisar la horquilla",
+   "detail": "La mediana de superficie fue de 89 m² en casas y 58 m² en pisos. Compare inmuebles del mismo tipo y estudie acceso, exterior, aparcamiento y servicios cercanos. Solicite informes y facturas de reformas.",
+   "action": "Seleccione ventas próximas con distribución y superficie semejantes. Compruebe si incluían garaje, parcela u otra construcción antes de comparar el precio por metro cuadrado."
+  }
+ },
+ "article-minervois": {
+  "en": {
+   "slug": "minervois",
+   "title": "Buying or selling a home in the Minervois",
+   "lead": "The Minervois covers different villages and housing types. Start with the exact municipality, then separate a village house with several levels from a detached house with a plot.",
+   "heading": "What gives a property its value?",
+   "detail": "Check roof and wall condition, heating, sunlight and whether the courtyard or garden is accessible from the living area. Walk from the nearest parking space with everyday shopping in mind.",
+   "action": "For a sale, label each space clearly on the plan. For a purchase, price the work needed to turn storage rooms into usable space and check feasibility with the town hall."
+  },
+  "es": {
+   "slug": "minervois",
+   "title": "Comprar o vender una vivienda en el Minervois",
+   "lead": "El Minervois reúne pueblos y viviendas muy diferentes. Empiece por el municipio exacto y distinga una casa de pueblo de varias plantas de una vivienda independiente con parcela.",
+   "heading": "¿Qué da valor a la vivienda?",
+   "detail": "Revise tejado, muros, calefacción, luz y acceso al patio o jardín desde el salón. Recorra la distancia desde el aparcamiento más cercano pensando en la compra diaria.",
+   "action": "Para vender, identifique claramente cada espacio en el plano. Para comprar, presupueste las obras para aprovechar los almacenes y consulte la viabilidad en el ayuntamiento."
+  }
+ },
+ "article-narbonne": {
+  "en": {
+   "slug": "narbonne",
+   "title": "Buying or selling in Narbonne, step by step",
+   "lead": "Choose a realistic timetable and a priority. A family moving before the school year and an owner waiting for another purchase may need different conditions in their agreements.",
+   "heading": "Before the first viewing",
+   "detail": "Buyers should confirm funding and set aside fees and repairs. Sellers can prepare ownership documents, reports and a comparison with recorded local sales. Both sides benefit from clear information about parking, charges and works.",
+   "action": "If an offer is made, write down the price, financing and dates. Agree on the next steps with the notary and keep track of outstanding documents until the keys change hands."
+  },
+  "es": {
+   "slug": "narbonne",
+   "title": "Comprar o vender en Narbonne paso a paso",
+   "lead": "Defina una prioridad y un calendario realista. Una familia que se muda antes del curso escolar y un propietario que espera otra compra pueden necesitar condiciones distintas.",
+   "heading": "Antes de la primera visita",
+   "detail": "El comprador debe confirmar la financiación y reservar gastos y obras. El vendedor puede preparar la escritura, los informes y una comparación con ventas registradas. Ambos necesitan datos claros sobre aparcamiento, cuotas y obras.",
+   "action": "Si hay una oferta, detalle por escrito precio, financiación y fechas. Acuerde los siguientes pasos con el notario y haga seguimiento de los documentos pendientes hasta la entrega de llaves."
+  }
+ },
+ "article-pezenas": {
+  "en": {
+   "slug": "pezenas",
+   "title": "Understanding the property market in Pézenas",
+   "lead": "For 2025, Immovrai’s DVF figures show €2,440/m² for houses across 48 sales and €1,948/m² for flats across 42 sales. The small samples make individual comparisons especially important.",
+   "heading": "Historic centre or outskirts?",
+   "detail": "For a character property, check staircases, natural light and work to the building. At the edge of town, look at garden privacy, vehicle access and the route into the centre. Consider the time needed to maintain the property.",
+   "action": "Sellers can help buyers by separating restored areas from rooms awaiting work and showing the invoices and approvals for alterations."
+  },
+  "es": {
+   "slug": "pezenas",
+   "title": "El mercado inmobiliario de Pézenas",
+   "lead": "En 2025 los datos DVF de Immovrai indican 2.440 €/m² para casas en 48 ventas y 1.948 €/m² para pisos en 42 ventas. Con muestras pequeñas es especialmente importante comparar cada inmueble.",
+   "heading": "¿Centro histórico o afueras?",
+   "detail": "En una vivienda con encanto, revise escaleras, luz natural y obras del edificio. En las afueras, compruebe intimidad del jardín, acceso de vehículos y trayecto al centro. Calcule el tiempo de mantenimiento.",
+   "action": "Para vender, distinga las zonas restauradas de las pendientes de obra y muestre facturas y autorizaciones de las reformas."
+  }
+ },
+ "article-quarante": {
+  "en": {
+   "slug": "quarante",
+   "title": "House prices in Quarante, 34310",
+   "lead": "Of the 86 house sales retained over three years, the middle half ranged from €68,800 to €214,800. The median floor area was 90 m². That wide range deserves a closer look.",
+   "heading": "What explains the gap?",
+   "detail": "A village house needing a new roof and a renovated home with parking may have the same floor area. Check access from the street, the number of levels and the actual use of workshops, courtyards or attic space.",
+   "action": "Compare recent sales of similar houses in the village. The sample is too small for a reliable annual trend or a separate flat estimate."
+  },
+  "es": {
+   "slug": "quarante",
+   "title": "Precio de las casas en Quarante, 34310",
+   "lead": "De las 86 ventas de casas seleccionadas en tres años, la mitad central se situó entre 68.800 y 214.800 €. La superficie mediana fue de 90 m². La amplitud de la horquilla merece atención.",
+   "heading": "¿Qué explica la diferencia?",
+   "detail": "Una casa de pueblo con el tejado por renovar y otra reformada con aparcamiento pueden medir lo mismo. Compruebe acceso, número de plantas y uso real de talleres, patios y buhardillas.",
+   "action": "Compare ventas recientes de casas similares del pueblo. La muestra es insuficiente para deducir una tendencia anual fiable o estimar los pisos por separado."
+  }
+ },
+ "article-quartiers-narbonne": {
+  "en": {
+   "slug": "narbonne-neighbourhoods",
+   "title": "Which Narbonne neighbourhood suits you?",
+   "lead": "Start with the journeys you make most often. Test access to school, the station, shops or work, then come back in the evening to compare traffic and parking.",
+   "heading": "From the historic centre to the coast",
+   "detail": "In Cité and Le Bourg, look at stairs, noise and the condition of shared spaces. In Saint-Jean or Anatole-France, compare the street and daily amenities. Around Croix-Sud, Réveillon and Montplaisir, test access at busy times.",
+   "action": "At Narbonne-Plage, visit outside summer to check services. Compare similar sales within the neighbourhood. The timing and mix of properties can change a district median considerably."
+  },
+  "es": {
+   "slug": "barrios-narbonne",
+   "title": "¿Qué barrio de Narbonne le conviene?",
+   "lead": "Empiece por los trayectos habituales. Pruebe el acceso al colegio, estación, comercios o trabajo y vuelva por la tarde para comparar tráfico y aparcamiento.",
+   "heading": "Del centro histórico a la costa",
+   "detail": "En Cité y Le Bourg, observe escaleras, ruido y zonas comunes. En Saint-Jean o Anatole-France, compare calles y servicios cotidianos. En Croix-Sud, Réveillon y Montplaisir compruebe los accesos en hora punta.",
+   "action": "En Narbonne-Plage vuelva fuera del verano para comprobar los servicios. Compare ventas parecidas dentro del barrio. El periodo y el tipo de inmuebles influyen mucho en la mediana."
+  }
+ },
+ "article-saint-chinian": {
+  "en": {
+   "slug": "saint-chinian",
+   "title": "House prices in Saint-Chinian",
+   "lead": "The three-year DVF sample includes 89 houses. The middle half sold for €70,000 to €190,000 and the median built area was 80 m². That gives a starting point for a local search.",
+   "heading": "How to use the figures",
+   "detail": "Check whether a property has level access, outdoor space and a nearby parking place. Compare village-centre houses separately from homes with larger plots. Identify work on the roof, insulation or electrical system.",
+   "action": "Only two flat sales met the filters. An individual review is more useful than publishing a median from so few transactions."
+  },
+  "es": {
+   "slug": "saint-chinian",
+   "title": "Precios de las casas en Saint-Chinian",
+   "lead": "La muestra DVF de tres años incluye 89 casas. La mitad central se vendió entre 70.000 y 190.000 € y la mediana de superficie construida fue de 80 m². Es un punto de partida para buscar en la zona.",
+   "heading": "Cómo utilizar las cifras",
+   "detail": "Compruebe acceso sin escalones, exterior y aparcamiento cercano. Separe casas del centro de viviendas con parcelas mayores. Identifique obras de cubierta, aislamiento o electricidad.",
+   "action": "Solo dos ventas de pisos cumplieron los filtros. Conviene estudiar cada inmueble en lugar de publicar una mediana con tan pocos datos."
+  }
+ },
+ "article-saint-pons": {
+  "en": {
+   "slug": "saint-pons-de-thomieres",
+   "title": "House prices in Saint-Pons-de-Thomières",
+   "lead": "The middle half of the 74 house sales retained from 2023 to 2025 ranged from €38,250 to €92,841. Median built area was 69 m², smaller than in the other two villages compared.",
+   "heading": "Budget for the property as it stands",
+   "detail": "Review heating, damp, insulation and roof condition. Walk the stairs, test parking and check internet access at the exact address if you work remotely. Price the renovations before comparing with a ready-to-occupy home.",
+   "action": "Fourteen flat sales passed the filters. The study does not report a separate flat median or an annual price trend for this sample."
+  },
+  "es": {
+   "slug": "saint-pons-de-thomieres",
+   "title": "Precios en Saint-Pons-de-Thomières",
+   "lead": "La mitad central de las 74 ventas de casas seleccionadas de 2023 a 2025 se situó entre 38.250 y 92.841 €. La superficie construida mediana fue de 69 m², menor que en los otros dos pueblos comparados.",
+   "heading": "Presupueste según el estado actual",
+   "detail": "Examine calefacción, humedad, aislamiento y cubierta. Recorra las escaleras, pruebe el aparcamiento y compruebe internet en la dirección exacta si teletrabaja. Presupueste las reformas antes de comparar con una casa lista para entrar.",
+   "action": "Catorce ventas de pisos superaron los filtros. El estudio no publica una mediana de pisos ni una tendencia anual con esta muestra."
+  }
+ },
+ "article-sete": {
+  "en": {
+   "slug": "sete-thau",
+   "title": "Sète and the Thau lagoon property market",
+   "lead": "Immovrai’s 2025 DVF series puts flats in Sète at €3,412/m² across 930 sales and houses at €4,152/m² across 118 sales. Other towns on the lagoon need their own comparisons.",
+   "heading": "How much is a view worth?",
+   "detail": "Compare properties of a similar size and floor level with and without a view. Check whether you can enjoy it from the main room, how much outdoor space is usable and what the building costs to maintain.",
+   "action": "Visit in different seasons if possible. Check summer access, parking and everyday services. For a sale, document refurbishment, shared works and the precise location of any garage."
+  },
+  "es": {
+   "slug": "sete-thau",
+   "title": "Mercado inmobiliario de Sète y la laguna de Thau",
+   "lead": "La serie DVF de Immovrai de 2025 sitúa los pisos de Sète en 3.412 €/m² sobre 930 ventas y las casas en 4.152 €/m² sobre 118 ventas. Los demás municipios de la laguna requieren comparaciones propias.",
+   "heading": "¿Qué valor tienen las vistas?",
+   "detail": "Compare viviendas de superficie y planta similares con y sin vistas. Revise si se disfrutan desde el salón, cuánto exterior es aprovechable y qué cuesta mantener el edificio.",
+   "action": "Si puede, visite en distintas temporadas. Compruebe acceso en verano, aparcamiento y servicios cotidianos. Para vender, documente reformas, obras comunitarias y ubicación exacta del garaje."
+  }
+ },
+ "barometre-immobilier-narbonne-minervois": {
+  "en": {
+   "slug": "dvf-market-report",
+   "title": "Comparing recorded property sales around Narbonne",
+   "lead": "This DVF study groups selected transactions from 2023 to 2025. It compares houses separately from flats and excludes complex transfers where a single price would be difficult to interpret.",
+   "heading": "How to read the table",
+   "detail": "The median splits the sample into two equal halves. Median price per square metre is calculated on individual sales, so it need not equal the median price divided by median floor area. Small samples are left unpublished.",
+   "action": "The three-year figures differ from the annual Narbonne series because the period and selection rules differ. Look at individual sales on your street and check land, floor area and condition before setting a price."
+  },
+  "es": {
+   "slug": "barometro-dvf",
+   "title": "Comparar ventas registradas en Narbonne y alrededores",
+   "lead": "Este estudio DVF agrupa operaciones seleccionadas entre 2023 y 2025. Compara casas y pisos por separado y excluye transmisiones complejas cuyo precio sería difícil de interpretar.",
+   "heading": "Cómo leer la tabla",
+   "detail": "La mediana divide la muestra en dos mitades iguales. El precio mediano por metro cuadrado se calcula por venta, por lo que puede diferir del precio mediano dividido por la superficie mediana. Se omiten muestras pequeñas.",
+   "action": "Las cifras de tres años difieren de la serie anual de Narbonne por el periodo y los filtros. Revise ventas de su calle y compruebe parcela, superficie y estado antes de fijar precio."
+  }
+ },
+ "combien-vaut-maison-narbonne": {
+  "en": {
+   "slug": "home-value",
+   "title": "What is your Narbonne home worth?",
+   "lead": "A neighbourhood average can help you frame a question, but a useful valuation starts with sales of similar homes nearby. Match the property type, floor area, age and street first.",
+   "heading": "What changes the value?",
+   "detail": "For a house, compare the plot, garage and usable garden. For a flat, note the floor, lift, light, outdoor space and charges. Record recent work and distinguish cosmetic changes from major replacements.",
+   "action": "Gather the deed, energy report, plans and invoices. Ask which sales support the proposed range and which differences account for the adjustment. Keep asking price and expected proceeds separate."
+  },
+  "es": {
+   "slug": "valor-vivienda",
+   "title": "¿Cuánto vale su vivienda en Narbonne?",
+   "lead": "Una media de barrio sirve para orientarse. Una valoración útil empieza con ventas cercanas de viviendas comparables por tipología, superficie, antigüedad y calle.",
+   "heading": "¿Qué cambia el valor?",
+   "detail": "En una casa compare parcela, garaje y jardín aprovechable. En un piso revise planta, ascensor, luz, exterior y cuotas. Documente las reformas y distinga mejoras estéticas de sustituciones importantes.",
+   "action": "Reúna escritura, certificado energético, planos y facturas. Pregunte qué ventas justifican la horquilla y qué diferencias explican los ajustes. Distinga precio anunciado e importe neto."
+  }
+ },
+ "diagnostics-vente-narbonne": {
+  "en": {
+   "slug": "sale-surveys",
+   "title": "Property reports for a sale in Narbonne",
+   "lead": "Start with the construction date, address, property type and age of the installations. A certified surveyor can tell you which French technical reports apply to your particular sale.",
+   "heading": "Prepare your file",
+   "detail": "Collect the energy performance report (DPE) and any existing reports on electricity, gas, asbestos, lead, termites and local risks. Check sanitation and floor measurements where applicable. A flat may also require records from the building manager.",
+   "action": "Send previous documents to the surveyor to check scope and validity. Ask the notary which reports must be updated before signing, particularly if work has been carried out since the last inspection."
+  },
+  "es": {
+   "slug": "informes-venta",
+   "title": "Informes técnicos para vender en Narbonne",
+   "lead": "Empiece por año de construcción, dirección, tipo de vivienda y antigüedad de las instalaciones. Un técnico acreditado puede precisar qué informes franceses corresponden a su venta.",
+   "heading": "Prepare el expediente",
+   "detail": "Reúna el certificado energético (DPE) y los informes existentes sobre electricidad, gas, amianto, plomo, termitas y riesgos locales. Revise saneamiento y mediciones cuando proceda. Para un piso puede necesitar documentos de la comunidad.",
+   "action": "Envíe los informes anteriores al técnico para verificar alcance y vigencia. Consulte al notario cuáles deben actualizarse antes de firmar, sobre todo si hubo obras posteriores."
+  }
+ },
+ "erreurs-qui-ralentissent-vente-narbonne": {
+  "en": {
+   "slug": "stalled-sale",
+   "title": "What to check when a sale stalls",
+   "lead": "Separate the stages where buyers drop out. A listing with few views needs a different response from one with regular visits but no offers.",
+   "heading": "Find the sticking point",
+   "detail": "Check the cover photo, price bracket, map area and clarity of the description. Ask visitors what stopped them. Repeated questions about renovation costs or service charges call for evidence such as quotes or recent statements.",
+   "action": "Change one major factor at a time and agree on a review date. If comparable homes are selling while yours attracts no offers, revisit the price range and the proceeds you need."
+  },
+  "es": {
+   "slug": "venta-estancada",
+   "title": "Qué revisar cuando una venta se estanca",
+   "lead": "Identifique en qué etapa se pierden interesados. Un anuncio con poca visibilidad requiere una respuesta distinta de una vivienda con visitas frecuentes pero sin ofertas.",
+   "heading": "Detecte el obstáculo",
+   "detail": "Revise foto principal, tramo de precio, zona y claridad del texto. Pregunte a los visitantes qué les frenó. Si se repiten dudas sobre reformas o gastos, aporte presupuestos o recibos recientes.",
+   "action": "Cambie un elemento importante cada vez y fije una fecha de revisión. Si se venden viviendas comparables y la suya no recibe ofertas, revise la horquilla y el neto que necesita."
+  }
+ },
+ "estimation-bien-immobilier-divorce-narbonne": {
+  "en": {
+   "slug": "divorce-valuation",
+   "title": "Valuing a property during a divorce in Narbonne",
+   "lead": "Agree on the purpose and date of the valuation before comparing figures. A sale to a third party and a proposed buyout raise different questions for the couple and their notary.",
+   "heading": "Work from a common file",
+   "detail": "Use the same deed, floor measurements, mortgage information and renovation invoices. Arrange access to all rooms and an agreed list of improvements. Ask for a written range supported by recent comparable sales.",
+   "action": "Share the assumptions with both parties. Separate the estimated market price from outstanding borrowing and ownership shares. Ask the notary or your legal adviser to work out the final settlement."
+  },
+  "es": {
+   "slug": "valoracion-divorcio",
+   "title": "Valorar una vivienda durante un divorcio en Narbonne",
+   "lead": "Acuerden el objetivo y la fecha de valoración antes de comparar cifras. Vender a un tercero o adjudicar la vivienda a una de las partes plantea cuestiones distintas para la pareja y el notario.",
+   "heading": "Un expediente común",
+   "detail": "Utilicen la misma escritura, mediciones, información hipotecaria y facturas. Faciliten acceso a todas las estancias y acuerden la lista de mejoras. Pidan una horquilla escrita con ventas recientes comparables.",
+   "action": "Compartan los criterios con ambas partes. Separen el valor de mercado de la deuda pendiente y las cuotas de propiedad. Consulten al notario o abogado para determinar la liquidación final."
+  }
+ },
+ "estimation-maison-panneaux-photovoltaiques-narbonne": {
+  "en": {
+   "slug": "solar-panels",
+   "title": "Do solar panels add value to a house in Narbonne?",
+   "lead": "The original installation price rarely answers a buyer’s main question. What matters is the energy produced, the share used at home and the income or savings that can be documented.",
+   "heading": "Gather evidence",
+   "detail": "Collect the installation invoice, commissioning certificate, warranties, annual production and electricity bills. Identify who owns the equipment and whether there is an outstanding loan, roof lease or electricity sale contract.",
+   "action": "Check the transfer process with the network operator or purchaser of the electricity. Review roof condition and likely maintenance. Compare houses with similar features before attributing a price difference to solar panels."
+  },
+  "es": {
+   "slug": "placas-solares",
+   "title": "¿Aumentan las placas solares el valor de una casa en Narbonne?",
+   "lead": "El coste original de la instalación no resuelve la duda principal del comprador. Importan la energía producida, el autoconsumo y los ingresos o ahorros acreditados.",
+   "heading": "Reúna las pruebas",
+   "detail": "Prepare factura, puesta en servicio, garantías, producción anual y facturas eléctricas. Identifique al propietario del equipo y cualquier préstamo pendiente, alquiler de cubierta o contrato de venta de electricidad.",
+   "action": "Consulte el cambio de titularidad con el operador o comprador de electricidad. Revise tejado y mantenimiento previsto. Compare casas semejantes antes de atribuir una diferencia de precio a las placas."
+  }
+ },
+ "guide-3-acheter": {
+  "en": {
+   "slug": "buyers-guide",
+   "title": "Buying a home in France, from budget to keys",
+   "lead": "Confirm finance first, shortlist realistic areas and visit with a checklist. Before an offer, review the condition reports, building charges and likely repairs. Then discuss the preliminary agreement and completion dates with the notary.",
+   "heading": "Allow for purchase costs",
+   "detail": "For example, a €180,000 home plus €14,500 in estimated acquisition costs and €8,000 of work totals €202,500 before financing costs. Ask for a property-specific calculation and include the loan guarantee and insurance.",
+   "action": "Write down the proposed price, how you intend to finance it and the essential conditions. Before completion, arrange a final visit and check that agreed equipment remains. Keep a record of meter readings when collecting the keys."
+  },
+  "es": {
+   "slug": "guia-comprador",
+   "title": "Comprar una vivienda en Francia, del presupuesto a las llaves",
+   "lead": "Confirme la financiación, seleccione zonas realistas y visite con una lista. Antes de ofertar, revise informes, cuotas y obras. Comente después con el notario el contrato preliminar y las fechas de firma.",
+   "heading": "Prevea los gastos de compra",
+   "detail": "Por ejemplo, una vivienda de 180.000 €, con 14.500 € de gastos estimados de adquisición y 8.000 € de obras, suma 202.500 € antes de financiar. Pida un cálculo individual e incluya la garantía del préstamo y el seguro.",
+   "action": "Detalle precio, financiación y condiciones esenciales. Haga una última visita antes de firmar y compruebe que permanezca el equipamiento acordado. Anote los contadores al recibir las llaves."
+  }
+ },
+ "honoraires-mandataire-narbonne": {
+  "en": {
+   "slug": "iad-fees",
+   "title": "How do iad selling fees work in Narbonne?",
+   "lead": "Ask for the published fee schedule and a written explanation of the amount in your own agreement. Check who pays the fees and what the seller receives after they are deducted.",
+   "heading": "Two illustrations at the published limits",
+   "detail": "The French guide illustrates a €250,000 sale with €17,500 including tax in seller-paid fees, leaving €232,500. At €350,000, €21,000 leaves €329,000. These examples use maximum amounts and exclude loan repayment and other costs.",
+   "action": "Compare the services included, marketing plan, duration and exclusivity. Confirm the current schedule and agreed amount before signing. An individual proposal may differ from the examples."
+  },
+  "es": {
+   "slug": "honorarios-iad",
+   "title": "¿Cómo funcionan los honorarios de iad en Narbonne?",
+   "lead": "Pida el baremo publicado y una explicación escrita del importe de su encargo. Compruebe quién paga los honorarios y cuánto recibe el vendedor una vez descontados.",
+   "heading": "Dos ejemplos con los máximos publicados",
+   "detail": "La guía francesa ilustra una venta de 250.000 € con 17.500 € de honorarios con impuestos a cargo del vendedor, que deja 232.500 €. Con 350.000 € y 21.000 € quedan 329.000 €. Los ejemplos excluyen la hipoteca y otros gastos.",
+   "action": "Compare servicios, difusión, duración y exclusividad. Confirme el baremo vigente y el importe pactado antes de firmar. Una propuesta particular puede diferir de los ejemplos."
+  }
+ },
+ "immobilier-aude-herault": {
+  "en": {
+   "slug": "aude-herault",
+   "title": "Comparing homes in Aude and Hérault",
+   "lead": "Use the same year, property type and source. In the 2025 DVF series compiled by Immovrai, flat prices per m² were €2,452 in Narbonne, €1,948 in Pézenas and €3,412 in Sète.",
+   "heading": "Compare the matching house figures",
+   "detail": "The corresponding house figures were €2,640, €2,440 and €4,152 per m². Comparing one coastal flat with an inland house tells you little about either town’s market.",
+   "action": "Choose two addresses and budget for the same floor area, outdoor space, parking and condition. Factor in the cost and time of regular journeys before choosing between them."
+  },
+  "es": {
+   "slug": "aude-herault",
+   "title": "Comparar viviendas en Aude y Hérault",
+   "lead": "Utilice el mismo año, tipología y fuente. En la serie DVF de 2025 recopilada por Immovrai, el precio por m² de los pisos fue de 2.452 € en Narbonne, 1.948 € en Pézenas y 3.412 € en Sète.",
+   "heading": "Compare también las casas",
+   "detail": "Las cifras correspondientes a casas fueron de 2.640, 2.440 y 4.152 €/m². Comparar un piso de costa con una casa de interior aporta poca información sobre ambos mercados.",
+   "action": "Elija dos direcciones y presupueste la misma superficie, exterior, aparcamiento y estado. Añada el coste y tiempo de los desplazamientos habituales antes de decidir."
+  }
+ },
+ "investir-narbonne": {
+  "en": {
+   "slug": "rental-investment",
+   "title": "Rental investment in Narbonne, budget and return",
+   "lead": "Include acquisition costs, work and furnishing in the investment. Divide annual rent excluding charges by that total and multiply by 100 for gross yield.",
+   "heading": "What if the flat is empty for a month?",
+   "detail": "For example, €110,000 plus €9,000 of costs and €6,000 of work and furniture totals €125,000. At €600 a month, twelve payments give €7,200 or 5.76% gross. Eleven give €6,600 or 5.28%.",
+   "action": "Then allow for non-recoverable charges, tax, insurance, maintenance and management. Compare year-round demand in the centre with seasonality at Narbonne-Plage. Check the building rules and past rent before making an offer."
+  },
+  "es": {
+   "slug": "inversion-alquiler",
+   "title": "Invertir para alquilar en Narbonne, presupuesto y rentabilidad",
+   "lead": "Incluya gastos de adquisición, obras y mobiliario. Divida el alquiler anual sin gastos entre la inversión total y multiplique por 100 para obtener la rentabilidad bruta.",
+   "heading": "¿Qué pasa si el piso queda vacío un mes?",
+   "detail": "Por ejemplo, 110.000 € más 9.000 € de gastos y 6.000 € de obras y muebles suman 125.000 €. Con 600 € mensuales, doce pagos dan 7.200 € o un 5,76 % bruto. Once dan 6.600 € o un 5,28 %.",
+   "action": "Descuente después gastos no recuperables, impuestos, seguro, mantenimiento y gestión. Compare demanda anual en el centro y estacionalidad en Narbonne-Plage. Revise las normas de la comunidad y el alquiler anterior antes de ofertar."
+  }
+ },
+ "juste-prix-maison-narbonne": {
+  "en": {
+   "slug": "house-asking-price",
+   "title": "Setting an asking price for a house in Narbonne",
+   "lead": "Start with recorded sales on nearby streets. Keep houses with a similar layout, age and plot, then check whether the recorded sale included extra buildings or land.",
+   "heading": "Adjust for what buyers can use",
+   "detail": "A level garden connected to the kitchen has a different use from a steep plot. Check vehicle access, parking, noise, energy performance and essential repairs. Support improvements with invoices and work still needed with quotes.",
+   "action": "Set an evidence-based range and decide where to launch within it. Agree on a review date and monitor enquiries, serious visits and offers to decide whether to adjust."
+  },
+  "es": {
+   "slug": "precio-salida-casa",
+   "title": "Fijar el precio de salida de una casa en Narbonne",
+   "lead": "Empiece por ventas registradas en calles cercanas. Seleccione casas con distribución, antigüedad y parcela similares. Compruebe si la operación incluía otras construcciones o terrenos.",
+   "heading": "Valore el uso real",
+   "detail": "Un jardín llano junto a la cocina se aprovecha de manera distinta de una parcela inclinada. Compruebe acceso, aparcamiento, ruido, eficiencia energética y reparaciones necesarias. Justifique las mejoras con facturas y las obras pendientes con presupuestos.",
+   "action": "Establezca una horquilla razonada y decida el precio de salida. Fije una fecha de revisión y mida consultas, visitas serias y ofertas para decidir si conviene ajustar."
+  }
+ },
+ "vendre-bien-succession-narbonne": {
+  "en": {
+   "slug": "inherited-property",
+   "title": "Selling an inherited home in Narbonne",
+   "lead": "Ask the notary who is entitled to act and which documents are ready before arranging a sale. Agree among the heirs who will manage keys, visits and day-to-day communication.",
+   "heading": "Establish a shared value",
+   "detail": "Gather the deed, tax notice, building records and invoices. Ask for a valuation tied to a specific date and supported by comparable transactions. Discuss any difference between the inheritance valuation and a later sale price with the notary.",
+   "action": "Agree in writing how offers will be shared. Plan clearance, insurance and upkeep while the property is empty. Confirm signatures, powers of attorney and timing before accepting a proposed completion date."
+  },
+  "es": {
+   "slug": "vivienda-heredada",
+   "title": "Vender una vivienda heredada en Narbonne",
+   "lead": "Pregunte al notario quién puede actuar y qué documentos están listos antes de organizar la venta. Acuerden entre herederos quién gestionará llaves, visitas y comunicaciones.",
+   "heading": "Establezcan una referencia común",
+   "detail": "Reúnan escritura, impuesto, documentos de la comunidad y facturas. Soliciten una valoración a fecha concreta apoyada en ventas comparables. Comenten con el notario cualquier diferencia entre el valor sucesorio y el precio posterior.",
+   "action": "Acuerden por escrito cómo compartir las ofertas. Planifiquen vaciado, seguro y mantenimiento mientras quede vacía. Confirmen firmas, poderes y plazos antes de aceptar una fecha de escritura."
+  }
+ },
+ "vendre-logement-loue-narbonne": {
+  "en": {
+   "slug": "tenanted-property",
+   "title": "Selling a rented home in Narbonne",
+   "lead": "Start by deciding whether to sell with the tenant in place or explore a vacant sale. The lease, dates and tenant’s circumstances can change the options. Have the relevant procedure checked before giving notice.",
+   "heading": "What an investor will ask for",
+   "detail": "Gather the lease and amendments, inventory, rent history, deposit, service charges and reports. Separate rent from recoverable charges. Explain any unpaid amounts, outstanding work or commitments made to the tenant.",
+   "action": "Arrange visits with the tenant and protect personal information in photos and documents. Compare the likely net price with the costs and timing of waiting for vacant possession, then review the plan with your notary."
+  },
+  "es": {
+   "slug": "vivienda-alquilada",
+   "title": "Vender una vivienda alquilada en Narbonne",
+   "lead": "Decida si desea vender con el inquilino o estudiar una venta libre de ocupantes. El contrato, las fechas y la situación del arrendatario influyen en las opciones. Verifique el procedimiento antes de notificar nada.",
+   "heading": "Qué pedirá un inversor",
+   "detail": "Reúna contrato y anexos, inventario, historial de rentas, fianza, cuotas e informes. Separe alquiler y gastos repercutibles. Explique impagos, obras pendientes y compromisos con el inquilino.",
+   "action": "Acuerde las visitas con el inquilino y proteja los datos personales en fotos y documentos. Compare el neto probable con el coste y los plazos de esperar a que quede libre y revise el plan con el notario."
+  }
+ },
+ "vendre-maison-narbonne-hiver-photos-visites": {
+  "en": {
+   "slug": "winter-viewings",
+   "title": "Selling a house in winter in Narbonne",
+   "lead": "Choose a bright time of day for photographs. Open shutters, clean the windows and remove anything blocking the light. Check exterior paths and tidy the garden even when plants are dormant.",
+   "heading": "Make the viewing useful",
+   "detail": "Air the rooms, keep a comfortable temperature and show how the heating works. Leave access to the boiler, attic and garage clear. Have recent energy bills and maintenance records available to explain winter running costs.",
+   "action": "If evening visits are necessary, offer a second look in daylight so buyers can assess orientation and outdoor space. Label garden photographs from other seasons and keep them faithful to the current property."
+  },
+  "es": {
+   "slug": "visitas-invierno",
+   "title": "Vender una casa en invierno en Narbonne",
+   "lead": "Elija un momento luminoso para las fotos. Abra persianas, limpie cristales y retire obstáculos a la luz. Revise accesos y ordene el jardín incluso en reposo invernal.",
+   "heading": "Prepare una visita útil",
+   "detail": "Ventile, mantenga una temperatura agradable y muestre cómo funciona la calefacción. Despeje el acceso a la caldera, buhardilla y garaje. Tenga a mano facturas recientes y revisiones para explicar el gasto de invierno.",
+   "action": "Si las visitas son de tarde, ofrezca otra con luz natural para ver orientación y exteriores. Identifique las fotos del jardín de otras estaciones y manténgalas fieles al estado actual."
+  }
+ }
+}
