@@ -11,6 +11,7 @@ const origin = 'https://immobiliernarbonne.com';
 const merged = new Map([['/conseils/guide-2-vendre', '/vendre-bien-narbonne']]);
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const cookieTemplate = read('_build/tpl_cookie.html');
+const parcoursStyles = read('parcours-20261011.css');
 const consentTemplate = cookieTemplate.slice(
  cookieTemplate.indexOf('<div id="cookieBanner"'),
  cookieTemplate.indexOf('// Suivi du 1er focus'),
@@ -118,6 +119,12 @@ for (const p of pages) {
   html = html.replace('</main>',section+'</main>');
  }
  p.html = html;
+ // These pages share a small stylesheet that applies to their first screen.
+ // Inline it at the original position to preserve the cascade without a network round trip.
+ if (p.route === '/' || p.route === '/acheter') {
+  html = html.replace('<link rel="stylesheet" href="/parcours-20261011.css">',
+   () => '<style id="parcours-styles">' + parcoursStyles + '</style>');
+ }
  write(p.name,ajouterMetricool(html, consentTemplate));
 }
 // Explicit 301s replace the implicit temporary HTML redirects for known pages.
