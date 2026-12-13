@@ -123,6 +123,7 @@ for (const p of pages) {
 }
 // Explicit 301s replace the implicit temporary HTML redirects for known pages.
 const marker = '# BEGIN GENERATED INDEXING REDIRECTS';
+const originalRedirects = read('_redirects').split('\n');
 let redirects = read('_redirects').split(marker)[0].trimEnd();
 const existing = new Set(redirects.split('\n').filter(l => l && !l.startsWith('#')).map(l => l.trim().split(/\s+/)[0]));
 const added = [...aliases].filter(([source,target]) => source!==target && !existing.has(source)).sort(([a],[b]) => a.localeCompare(b));
@@ -144,4 +145,4 @@ write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 console.log(`Indexing: ${active.length} public URLs, ${pages.length-active.length} deliberate exclusions, ${added.length} additional permanent redirects.`);
 
 import {localise} from "./i18n.mjs";
-localise({root,read,write,pages,origin});
+localise({root,read,write,pages,origin,originalRedirects});

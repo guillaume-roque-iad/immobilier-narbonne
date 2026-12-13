@@ -83,6 +83,10 @@ function translateScript(s,lang) {
   .replaceAll("'/merci-estimation'","'/"+lang+'/'+mainPages['/merci-estimation'][lang==='en'?0:1][0]+"'")
   .replaceAll(' à Narbonne · ',t(' in Narbonne · ',' en Narbonne · '))
   .replaceAll('(repère 2025)',t('(2025 benchmark)','(referencia de 2025)'))
+  .replace(/"date": "Visité en (\S+) (\d{4})"/g,(match,month,year)=>{
+   const i='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ').indexOf(month);
+   return i<0?match:'"date": "'+new Intl.DateTimeFormat(t('en-GB','es-ES'),{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(+year,i,1)))+'"';
+  })
   .replaceAll('aria-label="Avis ',t('aria-label="Review ','aria-label="Reseña '))
   .replaceAll('&#183; Avis Google',t('&#183; Google review','&#183; Reseña de Google'))
   .replaceAll('<p style="font-size:15px;color:var(--gris-fonce);','<p lang="fr" style="font-size:15px;color:var(--gris-fonce);');
@@ -129,7 +133,7 @@ function translateBody(body,lang,dict,field,menu){
    return translate(s);
  });
 }
-export function localise({root,read,write,pages,origin}){
+export function localise({root,read,write,pages,origin,originalRedirects}){
  const guides=JSON.parse(read('_build/guides.json'));
  const pagesByRoute=new Map(), rendered=new Map();
  for(const p of pages){
@@ -175,6 +179,13 @@ export function localise({root,read,write,pages,origin}){
  }
  for(const p of pagesByRoute.values())write(p.name,switcher(rendered.get(p.route),'fr',p.urls,origin,!p.excluded,false));
  write('sitemap.xml',read('sitemap.xml').replace('</urlset>',sitemap.join('\n')+'\n</urlset>'));
- write('_redirects',read('_redirects')+'# Localised pages\n'+redirects.join('\n')+'\n');
+ // Cloudflare treats all rules following a wildcard as dynamic. Keep the
+ // legacy /mickael/* fallback last, after every exact match including its exceptions.
+ const legacy='/mickael/* https://immobilier-grand-narbonne.fr/:splat 301';
+ const rules=read('_redirects').split('\n');
+ const hadFallback=rules.includes(legacy) || originalRedirects.includes(legacy);
+ const fixed=rules.filter(line=>line!==legacy).join('\n').trimEnd();
+ if(redirects.length+rules.length>=2000)throw Error('Too many static redirects');
+ write('_redirects',fixed+'\n# Localised pages\n'+redirects.join('\n')+'\n'+(hadFallback?legacy+'\n':''));
  console.log('International pages added to sitemap: '+sitemap.length);
 }
