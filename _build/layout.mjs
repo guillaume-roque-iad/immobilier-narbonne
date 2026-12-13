@@ -48,6 +48,7 @@ const css = `
 @media(max-width:760px){
   html{scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom))}
   .with-mobile-actions .topbar{display:none}
+  .fcopy a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;vertical-align:middle}
   .site-header .navbar{height:86px}
   .site-header .nb-site-logo{width:88px}
   .site-header .nb-links{top:86px;max-height:calc(100dvh - 156px)}
@@ -74,6 +75,12 @@ const css = `
   .guide-signature img{width:48px;height:48px}
   .guide-dates{font-size:.875rem}
   #repere-local form{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .hero .hero-stats{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:16px}
+  .hero-stats .hs{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:12px;padding:0;margin:0;border:0;overflow-wrap:anywhere}
+  .hero-stats .hs strong{font-size:clamp(17px,5vw,21px);line-height:1.2}
+  .hero-stats .hs span{margin:0;font-size:13px;line-height:1.4}
 }
 @media(max-height:460px) and (max-width:760px){.with-mobile-actions .mobile-project-bar{position:static}.with-mobile-actions{padding-bottom:0}}
 `;
