@@ -23,6 +23,8 @@ export const styleGelules = `
 .gelule-iad>img{display:block;position:absolute;inset:var(--y) auto auto var(--x);width:var(--w)!important;height:auto!important;max-width:none!important;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
 .hero .hero-tag:has(.gelule-iad){display:inline-flex;gap:12px;align-items:center;background:transparent;padding:0;border:0;border-radius:0;max-width:100%;white-space:normal;line-height:1.45}
 .gelule-entete{--taille:46px}
+.hero-tag>.gelule-iad+span,.art-cat>.gelule-iad+span{text-wrap:balance}
+.art-hero .gelule-iad,.hero-inner .tag .gelule-iad{--taille:38px;box-sizing:content-box;background:white;border:9px solid white;border-radius:16px}
 .hero .hero-btns .btn-o:has(.gelule-iad)::after{content:none}
 .gelule-lien{--taille:21px}
 .eyebrow:has(.gelule-iad),.art-hero .art-cat:has(.gelule-iad),.hero-inner .tag:has(.gelule-iad){display:inline-flex;align-items:center;gap:11px;max-width:100%;line-height:1.45;text-align:left;white-space:normal}
@@ -40,6 +42,7 @@ export const styleGelules = `
 @media(max-width:760px){
   .gelule-entete,.gelule-rubrique{--taille:33px}
   .gelule-titre,.gelule-etape{--taille:44px}
+  .art-hero .gelule-iad,.hero-inner .tag .gelule-iad{--taille:31px;border-width:7px;border-radius:13px}
   .hero .hero-tag:has(.gelule-iad){gap:9px;padding-block:4px}
   .hero .hero-btns .btn-o:has(.gelule-iad){gap:7px;padding-inline:10px}
   .gelule-lien{--taille:18px}
@@ -88,7 +91,7 @@ export function appliquerGelules(html,route){
     if(!numero)return source;
     if(debut)introduit=true;
     const marque=motif(numero,debut?'entete':'rubrique',debut);
-    return '<'+tag+' class="'+classe+'"'+attrs+'>'+marque+'<span>'+titre+'</span></'+tag+'>';
+    return '<'+tag+' class="'+classe+'"'+attrs+'>'+marque+'<span>'+titre.replace('24 h','24&#8239;h')+'</span></'+tag+'>';
   });
   if(route==='/merci-estimation' && html.includes('class="merci-check"')){
     html=html.replace(/(<div class="merci-check"[^>]*>).*?(<\/div>)/,(_,a,b)=>a+motif(4,'etape',true)+b);
