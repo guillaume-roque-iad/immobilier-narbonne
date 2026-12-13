@@ -7,7 +7,7 @@
 
   # Même principe que Tribu Immo : on protège l'encapsulation du site lui-même
   # sans bloquer les iframes externes nécessaires au lecteur Propertips / YouTube.
-  Content-Security-Policy: frame-ancestors 'self'
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 
   # Politique complète en observation uniquement afin de détecter les écarts
   # sans casser les formulaires, Analytics ou le lecteur vidéo.
@@ -39,6 +39,9 @@
 # NB : ces fichiers ne sont pas encore versionnes/hashes dans leur nom — si Guillaume remplace une
 # image (ex. portrait), le nom de fichier devra changer pour forcer le rafraichissement du cache
 # (sinon l'ancienne version peut rester servie jusqu'a un an). Voir rapport pour le detail.
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 

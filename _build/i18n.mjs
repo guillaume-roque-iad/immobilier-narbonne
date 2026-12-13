@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import {enrich} from './editorial.mjs';
+import {publish} from './publish.mjs';
 import path from 'node:path';
 import {makeCatalogue} from './catalogue.mjs';
 import {guideContent, guideStyles} from './guides.mjs';
@@ -93,11 +95,11 @@ function translateScript(s,lang) {
 }
 function head(html,page,lang,origin,source) {
  const [,title,description]=page[lang];
- const url=origin+page.urls[lang], person=origin+'/#guillaume-roque',website=origin+'/'+lang+'/#website';
+ const url=origin+page.urls[lang];
+ // Le graphe complet est construit une fois le contenu et les illustrations disponibles.
  const schema={'@context':'https://schema.org','@graph':[
-  {'@type':'Person','@id':person,name:'Guillaume Roque',url:origin+'/'+lang+'/guillaume-roque',telephone:'+33662108396',image:origin+'/img-guillaume.jpg',worksFor:{'@type':'Organization',name:'iad France',url:'https://www.iadfrance.fr/'}},
-  {'@type':'WebSite','@id':website,url:origin+'/'+lang+'/',name:'Immobilier Narbonne',inLanguage:lang,publisher:{'@id':person}},
-  {'@type':page.key?'BlogPosting':page.route==='/conseils/'?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:lang,isPartOf:{'@id':website},author:{'@id':person},...(page.key?{headline:title,mainEntityOfPage:url,image:origin+'/img-guillaume.jpg',datePublished:source.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1]}:{})}
+  {'@type':page.key?'BlogPosting':page.route==='/conseils/'?'CollectionPage':'WebPage',url,name:title,description,inLanguage:lang,
+   ...(page.key?{datePublished:source.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1]}:{})}
  ]};
  const attr={'description':description,'robots':page.excluded?'noindex, follow':'index, follow','og:title':title,'og:description':description,'og:locale':lang==='en'?'en_GB':'es_ES','og:type':page.key?'article':'website','og:site_name':'Immobilier Narbonne','og:url':url,'og:image':origin+'/og-image.jpg','twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,'twitter:image':origin+'/og-image.jpg'};
  const meta=Object.entries(attr).map(([k,v])=>`<meta ${k.startsWith('og:')?'property':'name'}="${k}" content="${esc(v)}">`).join('\n');
@@ -135,18 +137,19 @@ function translateBody(body,lang,dict,field,menu){
 }
 export function localise({root,read,write,pages,origin,originalRedirects}){
  const guides=JSON.parse(read('_build/guides.json'));
+ enrich(guides);
  const pagesByRoute=new Map(), rendered=new Map();
  for(const p of pages){
    const source=read(p.name).replace(/<link\b[^>]*\bhreflang=[^>]+>/gi,'').replace(/<!-- i18n:head -->[\s\S]*?<!-- \/i18n:head -->|<script data-language>[\s\S]*?<\/script>|<nav class="lang-nav"[\s\S]*?<\/nav>/g,'');
    const key=p.route.split('/conseils/')[1];
    const g=guides[key];
-   const versions=mainPages[p.route] || (g && ['en','es'].map(l=>[mainPages['/conseils/'][l==='en'?0:1][0]+g[l].slug,g[l].title,g[l].lead]));
+   const versions=mainPages[p.route] || (g && ['en','es'].map(l=>[mainPages['/conseils/'][l==='en'?0:1][0]+g[l].slug,g[l].title,g[l].description||g[l].lead]));
    if(!versions)continue;
    const [en,es]=versions,urls={fr:p.route,en:'/en/'+en[0],es:'/es/'+es[0]};
    rendered.set(p.route,source);
    pagesByRoute.set(p.route,{...p,en,es,urls,key});
  }
- const sitemap=[], redirects=[];
+ const redirects=[];
  const menu=rendered.get('/').match(/<div class="nb-links"[^>]*>[\s\S]*?<\/div>/)[0];
  for(const lang of ['en','es']){
    fs.mkdirSync(path.join(root,lang,mainPages['/conseils/'][lang==='en'?0:1][0]),{recursive:true});
@@ -170,22 +173,25 @@ export function localise({root,read,write,pages,origin,originalRedirects}){
     html=(html.slice(0,at)+body).replace(/src="\/(navigation|parcours-20261213|annonces)\.js(\?[^"]*)?"/g,'src="/'+lang+'/$1.js?v=20261213i"');
     html=switcher(html,lang,page.urls,origin,!page.excluded,isGuide);
     const file=route.slice(1)+(route.endsWith('/')?'index.html':'.html');
-    if(!page.excluded)sitemap.push('  <url><loc>'+origin+route+'</loc></url>');
+
     redirects.push('/'+file+' '+route+' 301');
     if(!route.endsWith('/'))redirects.push(route+'/ '+route+' 301');
+    else redirects.push(route.slice(0,-1)+' '+route+' 301');
     if(!html.includes('class="lang-nav"')||!html.includes('gelule-iad')||(html.match(/<h1\b/g)||[]).length!==1)throw Error('Missing layout on '+route);
     write(file,html);
    }
  }
  for(const p of pagesByRoute.values())write(p.name,switcher(rendered.get(p.route),'fr',p.urls,origin,!p.excluded,false));
- write('sitemap.xml',read('sitemap.xml').replace('</urlset>',sitemap.join('\n')+'\n</urlset>'));
+
  // Cloudflare treats all rules following a wildcard as dynamic. Keep the
  // legacy /mickael/* fallback last, after every exact match including its exceptions.
  const legacy='/mickael/* https://immobilier-grand-narbonne.fr/:splat 301';
  const rules=read('_redirects').split('\n');
  const hadFallback=rules.includes(legacy) || originalRedirects.includes(legacy);
  const fixed=rules.filter(line=>line!==legacy).join('\n').trimEnd();
+ fs.mkdirSync(path.join(root,'static'),{recursive:true});
+ publish({read,write,pagesByRoute,origin,guides});
  if(redirects.length+rules.length>=2000)throw Error('Too many static redirects');
  write('_redirects',fixed+'\n# Localised pages\n'+redirects.join('\n')+'\n'+(hadFallback?legacy+'\n':''));
- console.log('International pages added to sitemap: '+sitemap.length);
+ console.log('Trilingual page sets: '+pagesByRoute.size);
 }

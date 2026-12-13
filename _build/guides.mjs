@@ -1,4 +1,4 @@
-// Localised editorial summaries. Never auto-publish French fallback articles under another language.
+import {extraSections} from './editorial.mjs';
 const sales = [
  ['Narbonne',1097,228000,2699],['Narbonne',2032,100000,2222,1],
  ['Carcassonne',1169,148200,1638],['Carcassonne',1125,67500,1253,1],
@@ -22,7 +22,7 @@ export function guideContent({page,guides,lang,source,esc}) {
  const title=g?.title || page[lang][1];
  const lead=g?.lead || page[lang][2];
  const dates=[...source.matchAll(/<time[^>]+datetime="(\d{4}-\d\d-\d\d)[^"]*"/g)].map(m=>m[1]);
- const date=dates.sort().at(-1);
+ const date=[...dates,g?.revised].filter(Boolean).sort().at(-1);
  let body='';
  if(!g) {
   body=groups.map(([name,keys])=>'<section><h2>'+name+'</h2>'+links(keys)+'</section>').join('');
@@ -35,13 +35,27 @@ export function guideContent({page,guides,lang,source,esc}) {
   body=`<h2${page.key==='guide-3-acheter'?' id="frais-acquisition"':''}>${esc(g.heading)}</h2><p>${esc(g.detail)}</p>`;
   const rows=rowsFor[page.key];
   if(rows)body+=`<div class="price-list" role="region" tabindex="0" aria-label="DVF 2023–2025"><table><caption>DVF 2023–2025 · ${t('Selected sales','Ventas seleccionadas')}</caption><thead><tr><th>${t('Town','Municipio')}</th><th>${t('Type','Tipo')}</th><th>${t('Sales','Ventas')}</th><th>${t('Median','Mediana')}</th><th>€/m²</th></tr></thead><tbody>${rows.map(i=>{const [town,n,price,unit,flat]=sales[i];return `<tr><th scope="row">${town}</th><td>${flat?t('Flat','Piso'):t('House','Casa')}</td><td>${n}</td><td>${fmt.format(price)}</td><td>${fmt.format(unit)}</td></tr>`}).join('')}</tbody></table></div>`;
+  body+=extraSections(g,page.key,t,esc,sources);
   body+=`<h2>${t('Your next step','Su siguiente paso')}</h2><p>${esc(g.action)}</p>`;
   if(sources.size)body+='<p class="refs">'+t('Sources in French','Fuentes en francés')+' · '+[...sources].map(([host,url])=>'<a href="'+esc(url.replaceAll('&amp;','&'))+'">'+esc(host)+'</a>').join(' · ')+'</p>';
   const [,related]=groups.find(([,keys])=>keys.includes(page.key));
+  const byTopic={
+    'buying-a-flat':['buyers-guide','flood-risk','rental-investment'],
+    'flood-risk':['building-plot','buyers-guide','narbonne-neighbourhoods'],
+    'inherited-property':['home-value','sale-surveys','iad-fees'],
+    'home-value':['dvf-market-report','house-asking-price','iad-fees'],
+    'iad-fees':['house-asking-price','selling-times','inherited-property'],
+    'rental-investment':['buying-a-flat','tenanted-property','narbonne-neighbourhoods'],
+    'aude':['carcassonne','lezignan-corbieres','narbonne'],
+    'narbonne':['narbonne-neighbourhoods','flood-risk','buying-a-flat'],
+    'solar-panels':['sale-surveys','home-value','house-asking-price'],
+    'buyers-guide':['buying-a-flat','building-plot','flood-risk']
+  };
+  const ordered=byTopic[guides[page.key].en.slug]?.map(slug=>Object.keys(guides).find(k=>guides[k].en.slug===slug));
   const order=related.indexOf(page.key);
-  body+='<h2>'+t('Related guides','Otras guías')+'</h2>'+links([...related.slice(order+1),...related.slice(0,order)].slice(0,3));
+  body+='<h2>'+t('Related guides','Otras guías')+'</h2>'+links(ordered||[...related.slice(order+1),...related.slice(0,order)].slice(0,3));
  }
- return `<main id="contenu" class="local-guide"><div class="guide-head"><div>${icon}<p><a href="/">${t('Home','Inicio')}</a> / <a href="/conseils/">${t('Property guides','Guías inmobiliarias')}</a></p><h1>${esc(title)}</h1><p>${t('By','Por')} <a href="/guillaume-roque">Guillaume Roque</a>${date?' · <time datetime="'+date+'">'+new Date(date+'T12:00Z').toLocaleDateString(t('en-GB','es-ES'),{dateStyle:'long',timeZone:'Europe/Paris'})+'</time>':''}</p></div></div><article><p class="intro">${esc(lead)}</p>${body}<div class="guide-action"><a href="/acheter">${t('Browse properties','Ver inmuebles')} →</a><a href="/estimation-immobiliere-narbonne#estimation-form">${t('Get a free valuation','Valoración gratuita')} →</a></div><p><a href="/#contact">${t('Contact Guillaume','Contactar con Guillaume')}</a></p></article></main>`;
+ return `<main id="contenu" class="local-guide"><div class="guide-head"><div>${icon}<p><a href="/">${t('Home','Inicio')}</a> / <a href="/conseils/">${t('Property guides','Guías inmobiliarias')}</a></p><h1>${esc(title)}</h1><p>${t('By','Por')} <a href="/guillaume-roque">Guillaume Roque</a>${date?' · '+t('Updated','Actualizado el')+' <time datetime="'+date+'">'+new Date(date+'T12:00Z').toLocaleDateString(t('en-GB','es-ES'),{dateStyle:'long',timeZone:'Europe/Paris'})+'</time>':''}</p></div></div><article><p class="intro">${esc(lead)}</p>${body}<div class="guide-action"><a href="/acheter">${t('Browse properties','Ver inmuebles')} →</a><a href="/estimation-immobiliere-narbonne#estimation-form">${t('Get a free valuation','Valoración gratuita')} →</a></div><p><a href="/#contact">${t('Contact Guillaume','Contactar con Guillaume')}</a></p></article></main>`;
 }
 export const guideStyles=`
 .local-guide{background:white;color:#24374b;overflow-wrap:anywhere}
