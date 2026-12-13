@@ -20,7 +20,7 @@
 <meta property="og:locale" content="fr_FR"/>
 <meta property="og:site_name" content="Guillaume Roque — Immobilier Narbonne"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://immobiliernarbonne.com/estimation-immobiliere-narbonne#service","serviceType":"Estimation immobilière","provider":{"@id":"https://immobiliernarbonne.com/#agent"},"areaServed":[{"@type":"City","name":"Narbonne"},{"@type":"AdministrativeArea","name":"Grand Narbonne"}],"name":"Estimation immobilière gratuite à Narbonne","description":"Estimation gratuite et sans engagement d'une maison ou d'un appartement à Narbonne, fondée sur les ventes réelles du secteur.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://immobiliernarbonne.com/"},{"@type":"ListItem","position":2,"name":"Estimation immobilière à Narbonne","item":"https://immobiliernarbonne.com/estimation-immobiliere-narbonne"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://immobiliernarbonne.com/estimation-immobiliere-narbonne#service","serviceType":"Estimation immobilière","provider":{"@id":"https://immobiliernarbonne.com/#agent","@type":"RealEstateAgent","name":"Guillaume Roque — Immobilier Narbonne","url":"https://immobiliernarbonne.com/"},"areaServed":[{"@type":"City","name":"Narbonne"},{"@type":"AdministrativeArea","name":"Grand Narbonne"}],"name":"Estimation immobilière gratuite à Narbonne","description":"Estimation gratuite et sans engagement d'une maison ou d'un appartement à Narbonne, fondée sur les ventes réelles du secteur.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://immobiliernarbonne.com/"},{"@type":"ListItem","position":2,"name":"Estimation immobilière à Narbonne","item":"https://immobiliernarbonne.com/estimation-immobiliere-narbonne"}]},{"@type":"FAQPage","@id":"https://immobiliernarbonne.com/estimation-immobiliere-narbonne#questions-estimation","inLanguage":"fr-FR","mainEntity":[{"@type":"Question","name":"Comment estimez-vous mon bien ?","acceptedAnswer":{"@type":"Answer","text":"Je rapproche les ventes de biens comparables des caractéristiques relevées lors de la visite. La surface, l’état, l’étage, l’extérieur et le stationnement expliquent les écarts entre biens d’un même secteur."}},{"@type":"Question","name":"Que préparer avant la visite ?","acceptedAnswer":{"@type":"Answer","text":"Si vous les avez, indiquez la surface, les travaux réalisés, les annexes, le DPE et les charges de copropriété. Vous pouvez me transmettre ces éléments après le premier contact."}},{"@type":"Question","name":"Puis-je obtenir un premier repère ?","acceptedAnswer":{"@type":"Answer","text":"Consultez les prix au m² à Narbonne et le baromètre des ventes DVF. Pour un prix adapté à votre logement, utilisez le formulaire de demande d’estimation."}},{"@type":"Question","name":"Une estimation en ligne est-elle fiable ?","acceptedAnswer":{"@type":"Answer","text":"Un calcul par surface donne un ordre de grandeur. Deux appartements de même taille dans le même immeuble peuvent différer par la vue, les travaux ou une place de stationnement. Une visite permet de préciser cet écart."}},{"@type":"Question","name":"L’estimation est-elle gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Oui, la demande et la visite d’estimation sont gratuites et sans engagement de mise en vente. Je vous explique les références retenues et ce qui peut faire évoluer le prix."}},{"@type":"Question","name":"Quand recevrai-je une réponse ?","acceptedAnswer":{"@type":"Answer","text":"Je vous recontacte sous 24 h pour préciser votre projet. La date de remise de l’estimation détaillée dépend du rendez-vous et des éléments disponibles sur le bien."}}]}]}</script>
 <link rel="preload" href="/fonts/montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fonts/montserrat-700-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/refonte.css?v=20260914c" as="style"/>
@@ -303,12 +303,12 @@ footer{background:var(--bleu-fonce);padding:56px 8vw 36px}
 <!-- HERO -->
 <section class="hero" style="min-height:auto;padding-top:56px;padding-bottom:80px">
   <div>
-    <div class="hero-tag">Estimation gratuite · Sans engagement · Réponse sous 24h</div>
+    <div class="hero-tag">Estimation gratuite · Réponse sous 24 h</div>
     <h1>Estimation immobilière <br/>à Narbonne, <em>au juste prix.</em></h1>
-    <p class="hero-sub">À Narbonne et dans le Grand Narbonne, je vous propose une estimation gratuite et sans engagement de votre maison ou de votre appartement. Après une visite, je compare votre bien aux ventes récentes du secteur et je vous explique les éléments qui orientent la fourchette de prix.</p>
+    <p class="hero-sub">Calculez un premier repère par surface. Pour affiner le prix, je visite votre logement et le compare aux ventes du quartier. L’estimation est gratuite et sans engagement.</p>
     <div class="hero-btns">
-      <a href="#estimation-form" class="btn-w">Recevoir mon estimation gratuite</a>
-      <a href="https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque" target="_blank" rel="noopener" class="btn-o" onclick="if(typeof trackEvent==='function')trackEvent('click_iad_profile',{emplacement:'hero'})">Voir mon profil officiel iad France</a>
+      <a href="#estimation-form" class="btn-w">Demander mon estimation</a>
+      <a href="#repere-local" class="btn-o">Calculer un premier repère</a>
     </div>
     <div class="hero-stats">
       <div class="hs"><strong>13 ans</strong><span>d'expérience à Narbonne</span></div>
@@ -317,7 +317,7 @@ footer{background:var(--bleu-fonce);padding:56px 8vw 36px}
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-rating"><strong>4,9</strong><span>/5 · 102 avis</span></div>
+    <div class="hero-rating"><strong>4,9</strong><span>/5 · 102 avis Google</span></div>
     <picture><source type="image/avif" srcset="/img-guillaume-480.avif 480w, /img-guillaume-640.avif 640w, /img-guillaume-900.avif 900w" sizes="(max-width: 1024px) 88vw, 420px"/><source type="image/webp" srcset="/img-guillaume-480.webp 480w, /img-guillaume-640.webp 640w, /img-guillaume-900.webp 900w" sizes="(max-width: 1024px) 88vw, 420px"/><img src="/img-guillaume.jpg" alt="Guillaume Roque, conseiller iad France à Narbonne" id="heroPhoto" width="900" height="1350" class="hero-photo" fetchpriority="high" decoding="async"/></picture>
     <div class="hero-card">
       <strong>Guillaume Roque</strong>
@@ -334,12 +334,40 @@ footer{background:var(--bleu-fonce);padding:56px 8vw 36px}
   <div class="metric"><strong>Gratuite</strong><span>estimation, sans engagement</span></div>
 </div>
 
-<section class="services" aria-labelledby="questions-estimation">
+<section class="local-insight" id="repere-local"><h2>Quel montant donne la médiane de Narbonne pour votre surface ?</h2><p>Pour les ventes de 2025, la médiane à Narbonne était de <strong>2 640 €/m² pour les maisons</strong> et de <strong>2 452 €/m² pour les appartements</strong>. Source vérifiée le <time datetime="2026-12-13">13 décembre 2026</time> sur <a href="https://www.immovrai.com/prix-immobilier/occitanie/aude/11790-narbonne">Immovrai, à partir des ventes DVF</a>.</p>
+<div class="example"><form id="calcul-surface" aria-label="Calcul indicatif pour Narbonne">
+<label>Type de bien<select id="repere-type"><option value="2640">Maison</option><option value="2452">Appartement</option></select></label>
+<label>Surface habitable en m²<input id="repere-surface" type="number" step="0.1" min="1" max="10000" inputmode="decimal" placeholder="Ex. 85" required></label>
+<button type="submit">Calculer</button></form>
+<output id="repere-resultat" for="repere-type repere-surface" aria-live="polite"></output>
+<p>Ce calcul multiplie votre surface par la médiane communale. Il ne tient compte ni de la rue, ni du terrain, ni des travaux. Il ne constitue pas un avis de valeur. Aucune coordonnée n’est nécessaire.</p>
+<noscript>Par exemple, 80 m² multipliés par 2 640 €/m² donnent 211 200 € pour une maison.</noscript></div>
+<p><a href="#estimation-form">Demander une visite pour affiner ce montant</a> · <a href="/avis-clients">Lire les avis des propriétaires</a></p></section>
+<script>
+(() => {
+  const form=document.getElementById('calcul-surface');
+  const area=document.getElementById('repere-surface');
+  const kind=document.getElementById('repere-type');
+  const result=document.getElementById('repere-resultat');
+  const fmt=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+  const money=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+  form.addEventListener('input',()=>{result.textContent='';});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    const value=area.valueAsNumber, unit=Number(kind.value);
+    result.textContent=kind.selectedOptions[0].text+' à Narbonne · '+fmt.format(value)+' m² × '+money.format(unit)+'/m² = '+money.format(value*unit)+' (repère 2025).';
+  });
+})();
+</script><section class="services" aria-labelledby="questions-estimation">
   <div class="svh"><h2 class="stitle" id="questions-estimation">Vos questions sur l’estimation</h2></div>
   <div class="svgrid">
     <div class="svcard"><h3>Comment estimez-vous mon bien ?</h3><p>Je rapproche les ventes de biens comparables des caractéristiques relevées lors de la visite. La surface, l’état, l’étage, l’extérieur et le stationnement expliquent les écarts entre biens d’un même secteur.</p></div>
     <div class="svcard"><h3>Que préparer avant la visite ?</h3><p>Si vous les avez, indiquez la surface, les travaux réalisés, les annexes, le DPE et les charges de copropriété. Vous pouvez me transmettre ces éléments après le premier contact.</p></div>
     <div class="svcard"><h3>Puis-je obtenir un premier repère ?</h3><p>Consultez les <a href="/prix-immobilier-narbonne">prix au m² à Narbonne</a> et le <a href="/conseils/barometre-immobilier-narbonne-minervois">baromètre des ventes DVF</a>. Pour un prix adapté à votre logement, utilisez le <a href="#estimation-form">formulaire de demande d’estimation</a>.</p></div>
+  <div class="svcard"><h3>Une estimation en ligne est-elle fiable ?</h3><p>Un calcul par surface donne un ordre de grandeur. Deux appartements de même taille dans le même immeuble peuvent différer par la vue, les travaux ou une place de stationnement. Une visite permet de préciser cet écart.</p></div>
+    <div class="svcard"><h3>L’estimation est-elle gratuite ?</h3><p>Oui, la demande et la visite d’estimation sont gratuites et sans engagement de mise en vente. Je vous explique les références retenues et ce qui peut faire évoluer le prix.</p></div>
+    <div class="svcard"><h3>Quand recevrai-je une réponse ?</h3><p>Je vous recontacte sous 24 h pour préciser votre projet. La date de remise de l’estimation détaillée dépend du rendez-vous et des éléments disponibles sur le bien.</p></div>
   </div>
 </section>
 

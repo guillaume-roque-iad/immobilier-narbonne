@@ -1,15 +1,6 @@
 const legacyHeadScript = '<script src="/metricool-consent.js"></script>';
 const headScript = '<script src="/metricool-consent.js" defer></script>';
 
-const compactCookieStyles = `<style id="compact-cookie-banner">
-@media (max-width:600px) {
-  #cookieBanner {padding:8px 4vw calc(8px + env(safe-area-inset-bottom)) !important}
-  #cookieBanner > div {gap:4px !important}
-  #cookieBanner p {line-height:1.35 !important;margin:0 !important}
-  #cookieBanner[data-choice="pending"] #consentStatutTexte {display:none}
-  #cookieBanner button {min-height:44px}
-}
-</style>`;
 const preferencesLink = '<p style="text-align:center"><a href="/politique-confidentialite#cookies" onclick="return ouvrirGestionCookies()">Gérer mes cookies</a></p>';
 
 // The deferred script can finish loading after the inline consent widget.
@@ -29,7 +20,7 @@ export function ajouterMetricool(html, consentTemplate) {
   const alreadyConfigured = html.includes(legacyHeadScript);
   html = html.replace(legacyHeadScript, '');
   const addConsentAssets = source => source.replace(
-    /<\/head>/i, compactCookieStyles + '\n' + headScript + '\n</head>',
+    /<\/head>/i, headScript + '\n</head>',
   );
   if (alreadyConfigured) {
     return addConsentAssets(html)

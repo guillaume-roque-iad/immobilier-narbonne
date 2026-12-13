@@ -15,7 +15,14 @@
   const preview = root.hasAttribute('data-preview');
   const pageSize = preview ? 6 : 9;
   const budget = root.querySelector('#biens-budget'), bedrooms = root.querySelector('#biens-chambres'), neuf = root.querySelector('#biens-neuf');
-  if(neuf && new URLSearchParams(location.search).get('neuf')==='1')neuf.value='1';
+  if (neuf && (new URLSearchParams(location.search).get('neuf') === '1' || location.hash === '#programmes-neufs')) neuf.value = '1';
+  const showNew = () => {
+    if (!neuf || location.hash !== '#programmes-neufs') return;
+    neuf.value = '1';
+    neuf.dispatchEvent(new Event('change'));
+  };
+  window.addEventListener('hashchange', showNew);
+  document.querySelectorAll('a[href="#programmes-neufs"]').forEach(a => a.addEventListener('click',showNew));
   let limit = pageSize;
 
   // Corrections vérifiées sur la page publique iad de Guillaume Roque.
@@ -125,7 +132,18 @@
 
     if (item.image) {
       const image = element('img', 'bien-image');
-      image.src = item.image;
+      const photo = new URL(item.image, document.baseURI);
+      if (photo.origin === 'https://images.iadfrance.fr' && photo.searchParams.has('width')) {
+        const variant = width => {
+          photo.searchParams.set('width', width);
+          return photo.href;
+        };
+        image.sizes = '(max-width: 600px) 88vw, (max-width: 1000px) 43vw, 390px';
+        image.srcset = [300,390,600].map(w => variant(w)+' '+w+'w').join(', ');
+        image.src = variant(390);
+      } else {
+        image.src = item.image;
+      }
       image.alt = item.title;
       image.width = 600;
       image.height = 450;

@@ -1,0 +1,109 @@
+// Préparation des pages au moment de la publication, sans dépendance de navigateur.
+import {readFileSync} from 'node:fs';
+const styles = new Map(['refonte.css', 'parcours-20261011.css', 'branding-20261004.css'].map(name =>
+  [name,readFileSync(new URL('../'+name,import.meta.url),'utf8')]));
+const actions = new Map([
+  ['/', ['/estimation-immobiliere-narbonne','Estimer']],
+  ['/acheter', ['/#recherche','Ma recherche']],
+  ['/bien', ['/acheter','Annonces']],
+  ['/estimation-immobiliere-narbonne', ['#estimation-form','Estimer']],
+  ['/vendre-bien-narbonne', ['/estimation-immobiliere-narbonne#estimation-form','Estimer']],
+  ['/prix-immobilier-narbonne', ['/estimation-immobiliere-narbonne','Estimer']],
+  ['/guillaume-roque', ['/estimation-immobiliere-narbonne','Estimer']],
+  ['/avis-clients', ['/estimation-immobiliere-narbonne','Estimer']]
+]);
+const css = `
+.mobile-project-bar{display:none}
+#cookieBanner button{min-height:44px;min-width:44px}
+#cookieBanner button[onclick^="setConsent"]{background:#fff!important;color:#163d51!important;font-weight:700!important;border:1px solid white!important;font-size:14px!important;padding:8px 14px!important}
+#cookieBanner button[aria-label]{color:white!important}
+#cookieBanner .cookie-close-icon{width:20px;height:20px}
+#cookieBanner[data-choice=pending] #consentStatutTexte{display:none}
+#cookieBanner p{font-size:14px!important}
+#cookieBanner>div>div:last-child{flex-shrink:1!important}
+.guide-signature,.guide-content,.local-insight{max-width:860px;width:88%;margin:36px auto;line-height:1.75;color:#273d50;overflow-wrap:anywhere}
+.guide-signature{display:flex;gap:16px;align-items:center;padding:24px 0;border-block:1px solid #d5e5ea}
+.guide-signature img{flex:none;border-radius:50%;object-fit:cover;object-position:center 25%}
+.guide-signature strong,.guide-signature span{display:block}
+.guide-signature a,.guide-content a,.local-insight a{color:#006390;text-decoration:underline;text-underline-offset:3px}
+.guide-content h2,.local-insight h2{color:#102f45;font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;margin:1.5em 0 .65em;letter-spacing:-.02em}
+.guide-content h3,.local-insight h3{margin:1.15em 0 .5em;font-size:1.14rem;line-height:1.4}
+.guide-content p,.local-insight p,.guide-content li,.local-insight li{font-size:1rem;margin-bottom:.9em}
+.guide-content ul,.guide-content ol,.local-insight ul{padding-left:1.35em}
+.guide-content table{border-collapse:collapse;width:100%;margin:1.3em 0}
+.guide-content :is(th,td){padding:12px 10px;text-align:left;border-bottom:1px solid #bed3dc;vertical-align:top}
+.guide-content th{background:#e9fbff}
+.guide-scroll{overflow:auto}
+.guide-content .example,.local-insight .example{background:#e9fbff;padding:18px 22px;border-radius:16px;margin:20px 0}
+.guide-content .example p:last-child,.local-insight .example p:last-child{margin-bottom:0}
+.guide-dates{font:inherit;font-size:.95rem;line-height:1.5;margin:16px 0 0}
+.guide-dates a{color:inherit;text-decoration:underline}
+#repere-local{padding-block:10px 24px}
+#repere-local form{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+#repere-local label{flex:1;min-width:min(165px,100%);display:flex;flex-direction:column;gap:5px;font-weight:bold}
+#repere-local :is(select,input,button){border:1px solid #6f8998;border-radius:12px;min-height:48px;padding:10px 14px;background:white;color:#112d3c;min-width:0;max-width:100%;font:inherit}
+#repere-local button{background:#006390;color:white;cursor:pointer;border-color:#006390;font-weight:bold}
+#repere-local output{display:block;font-weight:bold;margin:16px 0;color:#004e70}
+#repere-local output:empty{display:none}
+@media(max-width:760px){
+  html{scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .with-mobile-actions .topbar{display:none}
+  .site-header .navbar{height:86px}
+  .site-header .nb-site-logo{width:88px}
+  .site-header .nb-links{top:86px;max-height:calc(100dvh - 156px)}
+  .site-header .nb-menu-toggle{min-width:48px;min-height:44px}
+  .hero{min-width:0;grid-template-columns:minmax(0,1fr);padding-block:26px 34px!important;gap:24px}
+  .hero>div{min-width:0}
+  .hero .hero-right{width:100%;max-width:min(100%,400px);min-width:0;overflow:clip}
+  .hero .hero-right::before{inset:10px 2px 6px 6px;transform:none}
+  .hero .hero-right .hero-rating{top:12px;right:8px}
+  .hero .hero-tag{font-size:12px;max-width:100%;white-space:normal;line-height:1.45;margin-bottom:12px;padding:6px 10px}
+  .hero h1{font-size:clamp(1.85rem,8vw,2.25rem);line-height:1.1;margin-bottom:14px}
+  .hero .hero-sub{font-size:1rem;line-height:1.48;margin-bottom:18px}
+  .hero .hero-btns{margin-bottom:18px;gap:10px}
+  .hero .hero-btns a{padding:12px 14px;min-height:46px;line-height:1.4;justify-content:center}
+  #cookieBanner{position:static!important;padding:8px 5vw!important}
+  #cookieBanner>div{gap:4px!important;justify-content:center!important}
+  #cookieBanner>div>div:last-child{gap:8px!important;justify-content:center}
+  #cookieBanner p{line-height:1.35!important;margin:0!important;text-align:center}
+  .with-mobile-actions{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .with-mobile-actions .mobile-project-bar{display:flex;position:fixed;inset:auto 0 0;gap:10px;z-index:90;background:white;border-top:1px solid #d2e6ee;padding:8px 4vw calc(8px + env(safe-area-inset-bottom))}
+  .with-mobile-actions .mobile-project-bar a{display:flex;flex:1;align-items:center;justify-content:center;min-height:46px;text-align:center;font-size:.9375rem;font-weight:700;line-height:1.25;text-decoration:none;background:#e9fcff;color:#006390;border-radius:999px;padding:8px}
+  .with-mobile-actions .mobile-project-bar a:last-child{background:#006390;color:#fff}
+  .guide-signature{gap:12px;align-items:flex-start}
+  .guide-signature img{width:48px;height:48px}
+  .guide-dates{font-size:.875rem}
+  #repere-local form{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:460px) and (max-width:760px){.with-mobile-actions .mobile-project-bar{position:static}.with-mobile-actions{padding-bottom:0}}
+`;
+export function prepareLayout(html, route){
+  if (html.includes('id="local-layout"')) return html;
+  // Conserver l'ordre des styles existants. Les chemins des ressources sont absolus.
+  html = html.replace(/<link\b[^>]*>/gi, tag=>{
+    const name=tag.match(/href="\/([^"?]+)(?:\?[^"]*)?"/)?.[1];
+    if(!styles.has(name)) return tag;
+    if(tag.includes('rel="preload"')) return '';
+    return tag.includes('rel="stylesheet"') ? '<style data-source="'+name+'">'+styles.get(name)+'</style>' : tag;
+  });
+  html = html.replace('</head>',()=>'<style id="local-layout">'+css+'</style>\n</head>');
+  const action=actions.get(route);
+  if(action){
+    const bar='<div class="mobile-project-bar" role="group" aria-label="Contacter Guillaume Roque"><a href="tel:+33662108396">Appeler</a><a href="'+action[0]+'">'+action[1]+'</a></div>';
+    html=html.replace(/<div class="mobile-project-bar">[\s\S]*?<\/div>/,'')
+      .replace(/<body\b([^>]*)>/i,(_,attrs)=>'<body'+(/\bclass="/.test(attrs)?attrs.replace('class="','class="with-mobile-actions '):attrs+' class="with-mobile-actions"')+'>')
+      .replace('</body>',bar+'</body>');
+  }
+  // Le choix reste dans le flux sur mobile. Aucune mesure avant consentement.
+  const banner = html.match(/<div id="cookieBanner"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>(?=\s*<script\b)/)?.[0];
+  if(banner && /<main\b/i.test(html)){
+    const panel = banner.replace('id="cookieBanner"', 'id="cookieBanner" role="region" aria-label="Cookies de mesure d’audience" data-choice="pending" tabindex="-1"')
+      .replace(/(<p\b[^>]*>)[^<]*(<a href="\/politique-confidentialite[^>]*>)[^<]*(<\/a>)/,
+        '$1Autoriser Google Analytics 4 et Metricool à mesurer l’audience ? $2Détails$3');
+    // Le script de consentement reste à sa place. L'affichage initial est déterminé avant le rendu du contenu.
+    const init='<script>(function(){try{var s=JSON.parse(localStorage.getItem("consent_mesure_audience"));if(s && Date.parse(s.expiresAt)>Date.now() && (s.choice==="denied" || (s.choice==="accepted" && s.version===2)))document.getElementById("cookieBanner").style.display="none"}catch(e){}})();</script>';
+    html=html.replace(banner,'').replace(/<main\b/i,()=>panel+init+'\n<main')
+      .replace(/(function ouvrirGestionCookies\(\)\s*\{[\s\S]*?)(?=return false;)/, '$1if(banniere){ banniere.focus({preventScroll:true}); banniere.scrollIntoView({block:"center",behavior:"instant"}); }\n  ');
+  }
+  return html;
+}

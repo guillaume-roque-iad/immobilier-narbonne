@@ -56,3 +56,15 @@
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+
+# Fichiers datés et icône. Changer leur nom ou leur version lors du remplacement.
+/parcours-20261011.css
+  Cache-Control: public, max-age=31536000, immutable
+/parcours-20261213.js
+  Cache-Control: public, max-age=31536000, immutable
+/branding-20261004.css
+  Cache-Control: public, max-age=31536000, immutable
+/favicon.ico
+  Cache-Control: public, max-age=31536000, immutable
+/favicon-immobilier-narbonne-20261004.png
+  Cache-Control: public, max-age=31536000, immutable

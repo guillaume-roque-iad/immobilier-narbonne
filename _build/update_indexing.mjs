@@ -1,6 +1,7 @@
 // Keep the public sitemap, internal links and permanent URL redirects consistent.
 // Technical, legal and unfinished pages retain their existing noindex directives.
 import fs from 'node:fs';
+import {prepareLayout} from './layout.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -11,7 +12,6 @@ const origin = 'https://immobiliernarbonne.com';
 const merged = new Map([['/conseils/guide-2-vendre', '/vendre-bien-narbonne']]);
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const cookieTemplate = read('_build/tpl_cookie.html');
-const parcoursStyles = read('parcours-20261011.css');
 const consentTemplate = cookieTemplate.slice(
  cookieTemplate.indexOf('<div id="cookieBanner"'),
  cookieTemplate.indexOf('// Suivi du 1er focus'),
@@ -61,11 +61,11 @@ for (const p of pages.filter(p => p.name !== '404.html')) {
  if (p.route !== '/') aliases.set(p.route.endsWith('/') ? p.route.slice(0,-1) : p.route+'/',target);
 }
 const groups = [
- ['guide-3-acheter','acheter-appartement-copropriete-narbonne','vendre-bien-succession-narbonne','guide-2-vendre'],
- ['guide-2-vendre','article-erreurs-vente-narbonne','erreurs-qui-ralentissent-vente-narbonne','article-delai-vente-narbonne','diagnostics-vente-narbonne','vendre-bien-succession-narbonne'],
+ ['investir-narbonne','guide-3-acheter','acheter-appartement-copropriete-narbonne','vendre-bien-succession-narbonne','guide-2-vendre'],
+ ['honoraires-mandataire-narbonne','guide-2-vendre','article-erreurs-vente-narbonne','erreurs-qui-ralentissent-vente-narbonne','article-delai-vente-narbonne','diagnostics-vente-narbonne','vendre-bien-succession-narbonne'],
  ['article-juste-prix','juste-prix-maison-narbonne','combien-vaut-maison-narbonne','article-narbonne','article-quartiers-narbonne'],
- ['article-aude','article-narbonne','article-carcassonne','article-lezignan','article-minervois','article-quarante'],
- ['article-beziers','article-herault-hauts-cantons','article-pezenas','article-saint-chinian','article-saint-pons','article-sete','barometre-immobilier-narbonne-minervois']
+ ['article-aude','immobilier-aude-herault','article-narbonne','article-carcassonne','article-lezignan','article-minervois','article-quarante'],
+ ['immobilier-aude-herault','article-beziers','article-herault-hauts-cantons','article-pezenas','article-saint-chinian','article-saint-pons','article-sete','barometre-immobilier-narbonne-minervois']
 ];
 const titles = new Map(active.map(p => [p.route,(p.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || p.html.match(/<title>(.*?)<\/title>/i)?.[1] || p.route).replace(/<[^>]*>/g,'').trim()]));
 const byRoute = new Map(active.map(p => [p.route,p]));
@@ -119,13 +119,7 @@ for (const p of pages) {
   html = html.replace('</main>',section+'</main>');
  }
  p.html = html;
- // These pages share a small stylesheet that applies to their first screen.
- // Inline it at the original position to preserve the cascade without a network round trip.
- if (p.route === '/' || p.route === '/acheter') {
-  html = html.replace('<link rel="stylesheet" href="/parcours-20261011.css">',
-   () => '<style id="parcours-styles">' + parcoursStyles + '</style>');
- }
- write(p.name,ajouterMetricool(html, consentTemplate));
+ write(p.name,prepareLayout(ajouterMetricool(html, consentTemplate), p.route));
 }
 // Explicit 301s replace the implicit temporary HTML redirects for known pages.
 const marker = '# BEGIN GENERATED INDEXING REDIRECTS';
