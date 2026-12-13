@@ -1,5 +1,6 @@
 // Préparation des pages au moment de la publication, sans dépendance de navigateur.
 import {readFileSync} from 'node:fs';
+import {appliquerGelules,styleGelules} from './gelules-iad.mjs';
 const styles = new Map(['refonte.css', 'parcours-20261011.css', 'branding-20261004.css'].map(name =>
   [name,readFileSync(new URL('../'+name,import.meta.url),'utf8')]));
 const actions = new Map([
@@ -109,7 +110,7 @@ export function prepareLayout(html, route){
     if(tag.includes('rel="preload"')) return '';
     return tag.includes('rel="stylesheet"') ? '<style data-source="'+name+'">'+styles.get(name)+'</style>' : tag;
   });
-  html = html.replace('</head>',()=>'<style id="local-layout">'+css+'</style>\n</head>');
+  html = html.replace('</head>',()=>'<style id="local-layout">'+css+styleGelules+'</style>\n</head>');
   // Conserver les en-têtes natifs et les rappeler sur les lignes empilées des petits écrans.
   if(route==='/conseils/diagnostics-vente-narbonne' || route==='/politique-confidentialite'){
     html=html.replace(/<table>([\s\S]*?)<\/table>/g,(table,body)=>{
@@ -144,5 +145,5 @@ export function prepareLayout(html, route){
     html=html.replace(banner,'').replace(/<main\b/i,()=>panel+init+'\n<main')
       .replace(/(function ouvrirGestionCookies\(\)\s*\{[\s\S]*?)(?=return false;)/, '$1if(banniere){ banniere.focus({preventScroll:true}); banniere.scrollIntoView({block:"center",behavior:"instant"}); }\n  ');
   }
-  return html;
+  return appliquerGelules(html,route);
 }
