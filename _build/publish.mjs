@@ -169,6 +169,16 @@ export function publish({read,write,pagesByRoute,origin,guides}) {
     write(file,html);
    }
  }
+ // Conserver les guides originaux français sans traduction : l’indexeur a déjà filtré les pages noindex.
+ const indexedRoutes=new Set(urlset.map(entry=>entry.match(/<loc>([^<]+)<\/loc>/)?.[1]).filter(Boolean));
+ for(const match of read('sitemap.xml').matchAll(/<url>[\s\S]*?<\/url>/g)){
+   const loc=match[0].match(/<loc>([^<]+)<\/loc>/)?.[1];
+   if(!loc || !loc.startsWith(origin+'/conseils/'))continue;
+   const route=loc.slice(origin.length);
+   if(!/^\/conseils\/[a-z0-9-]+$/.test(route) || pagesByRoute.has(route) || indexedRoutes.has(loc))continue;
+   urlset.push('  '+match[0]);
+   indexedRoutes.add(loc);
+ }
  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urlset.join('\n')+'\n</urlset>\n');
 }
 
