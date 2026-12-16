@@ -227,24 +227,24 @@
    "method": "dvf",
    "en": {
     "title": "Carcassonne property prices from 2023 to 2025",
-    "description": "Compare 2,294 selected house and flat sales in Carcassonne. Assess the Bastide, the Cité area and a residential street on different terms.",
+    "description": "Compare {{CM.total|en}} selected house and flat sales in Carcassonne. Assess the Bastide, the Cité area and a residential street on different terms.",
     "sections": [
      "Three visits, three different questions",
      "In the Bastide Saint-Louis, look at how daylight reaches the middle of a deep building. A front and rear window may leave a central room dependent on artificial light. Around the Cité, ask the planning department about the exact windows, shutters or roof covering you intend to change before using a standard renovation quote.",
      "On a residential street farther out, try the garage with your car. Measure the driveway and check whether an extension has left enough space for outdoor dining. These details rarely appear in a sales database.",
      "Why are the two price columns so different?",
-     "The 2,294 selected transactions include 1,169 houses and 1,125 flats. A flat may be smaller and share roof costs with other owners. Start with the price per square metre for the relevant type and check the total sum a buyer would have to commit."
+     "The {{CM.total|en}} selected transactions include {{CM.n|en}} houses and 1,125 flats. A flat may be smaller and share roof costs with other owners. Start with the price per square metre for the relevant type and check the total sum a buyer would have to commit."
     ]
    },
    "es": {
     "title": "Precios de Carcassonne de 2023 a 2025",
-    "description": "Compare 2.294 ventas de casas y pisos en Carcassonne. Analice la Bastide, el entorno de la Cité y una calle residencial con criterios propios.",
+    "description": "Compare {{CM.total|es}} ventas de casas y pisos en Carcassonne. Analice la Bastide, el entorno de la Cité y una calle residencial con criterios propios.",
     "sections": [
      "Tres visitas y tres preguntas distintas",
      "En la Bastide Saint-Louis, observe cómo llega la luz al centro de un edificio profundo. Aunque haya ventanas a ambos lados, una estancia central puede depender de la iluminación artificial. Cerca de la Cité, consulte a urbanismo qué ocurre con las ventanas, contraventanas o tejas concretas que desea cambiar antes de aceptar un presupuesto estándar.",
      "En una calle residencial más alejada, pruebe el garaje con su coche. Mida la entrada y compruebe si una ampliación ha dejado sitio para comer al aire libre. Estos detalles rara vez figuran en los registros de ventas.",
      "¿Por qué difieren tanto las dos columnas de precios?",
-     "Las 2.294 operaciones seleccionadas incluyen 1.169 casas y 1.125 pisos. Un piso puede ser más pequeño y compartir los gastos del tejado. Parta del precio por metro cuadrado del tipo correspondiente y revise el importe total que tendría que comprometer el comprador."
+     "Las {{CM.total|es}} operaciones seleccionadas incluyen {{CM.n|es}} casas y 1.125 pisos. Un piso puede ser más pequeño y compartir los gastos del tejado. Parta del precio por metro cuadrado del tipo correspondiente y revise el importe total que tendría que comprometer el comprador."
     ]
    }
   },
@@ -452,7 +452,7 @@
    "method": "works",
    "en": {
     "title": "House prices and village homes in Quarante",
-    "description": "Explore the median from 86 house sales in Quarante. Compare village layouts, workshops, roof repairs, courtyards and parking before pricing a home.",
+    "description": "Explore the median from {{QM.n}} house sales in Quarante. Compare village layouts, workshops, roof repairs, courtyards and parking before pricing a home.",
     "sections": [
      "Separate the workshop from the living space",
      "A village property in Quarante may have a large ground-floor workshop with the kitchen one flight up. Start by measuring the rooms you can occupy today. List the workshop, attic and cellar on separate lines, with headroom, light, access and condition for each.",
@@ -463,7 +463,7 @@
    },
    "es": {
     "title": "Precio de las casas en Quarante, 34310",
-    "description": "Analice la mediana de 86 ventas de casas en Quarante. Compare distribución, talleres, cubiertas, patios y aparcamiento antes de fijar un precio.",
+    "description": "Analice la mediana de {{QM.n}} ventas de casas en Quarante. Compare distribución, talleres, cubiertas, patios y aparcamiento antes de fijar un precio.",
     "sections": [
      "Separe el taller de la vivienda",
      "Una casa de pueblo en Quarante puede tener un gran taller en la planta baja y la cocina en la primera. Mida las habitaciones que se pueden utilizar hoy. Anote por separado taller, desván y bodega con altura libre, luz, acceso y estado.",

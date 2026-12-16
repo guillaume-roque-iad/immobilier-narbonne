@@ -42,10 +42,6 @@ export function international({read,save,file,get,link,p,hubs,translations}){
    'Appartements · 2 452 €/m² en 2025 (878 ventes), contre '+unit(mf)+' sur 2023–2025 ('+number(nf)+' ventes retenues).',
    'Flats · €2,452/m² in 2025 (878 sales) and '+unit(mf)+' across 2023–2025 ('+number(nf)+' selected sales).',
    'Pisos · 2.452 €/m² en 2025 (878 ventas) y '+unit(mf)+' en 2023–2025 ('+number(nf)+' ventas seleccionadas).');
-  const historical=t(
-   'Pour les appartements de Narbonne sur 2023–2025, le baromètre initial compte 2 032 ventes à 2 222 €/m². Le recalcul du 16 décembre 2026 retient 2 031 ventes à 2 221 €/m² sur cette même période.',
-   'For Narbonne flats in 2023–2025, the original report counts 2,032 sales at €2,222/m². The selection recalculated on 16 December 2026 covers 2,031 sales at €2,221/m² for the same period.',
-   'Para los pisos de Narbona en 2023–2025, el informe inicial recoge 2.032 ventas a 2.222 €/m². El nuevo cálculo del 16 de diciembre de 2026 conserva 2.031 ventas a 2.221 €/m² para ese mismo periodo.');
   const refs=link(annual,t('Immovrai, ventes 2025 · 13 décembre 2026','Immovrai, 2025 sales · 13 December 2026','Immovrai, ventas de 2025 · 13 de diciembre de 2026'))+' · '+
    link(publicData,t('DVF géolocalisées 2023–2025 · 16 décembre 2026','Geocoded DVF 2023–2025 · 16 December 2026','DVF geolocalizadas 2023–2025 · 16 de diciembre de 2026'));
   const note=(detail='')=>'<div class="period4">'+p('<strong>'+both+'</strong>')+(detail?p(detail):'')+p(t(
@@ -64,8 +60,8 @@ export function international({read,save,file,get,link,p,hubs,translations}){
   if(!i){
    styled(prices,insert(basic,'<section class="local-insight area-data"',note(flat)));
    const bar=route('barometre-immobilier-narbonne-minervois');
-   styled(bar,read(file(bar)).replace(/(<table[^>]*>)(\s*<thead><tr><th>Commune<\/th><th>Type<\/th>)/,'$1<caption>Baromètre initial · ventes DVF 2023–2025</caption>$2')
-    .replace('<!-- dvf:fin:principal -->',m=>m+note(historical)));
+   styled(bar,read(file(bar)).replace(/(<table[^>]*>)(\s*<thead><tr><th>Commune<\/th><th>Type<\/th>)/,'$1<caption>Baromètre · ventes DVF 2023–2025</caption>$2')
+    .replace('<!-- dvf:fin:principal -->',m=>m+note(flat)));
    const budget=route('immobilier-aude-herault');
    styled(budget,insert(read(file(budget)),'<h2>Quel budget comparer',note()));
    continue;
@@ -124,7 +120,7 @@ export function international({read,save,file,get,link,p,hubs,translations}){
   }
   for(const key of ['article-aude','article-narbonne','barometre-immobilier-narbonne-minervois','immobilier-aude-herault','combien-vaut-maison-narbonne']){
    const page=route(key);
-   const add=note(['article-narbonne','barometre-immobilier-narbonne-minervois'].includes(key)?historical:'');
+   const add=note(['article-narbonne','barometre-immobilier-narbonne-minervois'].includes(key)?flat:'');
    let html=read(file(page)).replace('The corresponding house figures were','For 2025 alone, the corresponding house figures were').replace('Las cifras correspondientes a casas fueron','Solo en 2025, las cifras correspondientes a casas fueron');
    if(html.includes('<caption>DVF 2023–2025'))html=html.replace('</table></div>',()=>'</table></div>'+add);
    else html=insert(html,target,add);

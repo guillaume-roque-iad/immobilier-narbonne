@@ -1,3 +1,4 @@
+import {fill} from './dvf.mjs';
 const compact = s=>s.replace(/\s+/g,' ').trim();
 const decode = s=>s.replace(/&#(x[\da-f]+|\d+);/gi,(_,n)=>String.fromCodePoint(Number(n.replace(/^x/i,'0x'))))
  .replaceAll('&nbsp;',' ').replaceAll('&quot;','"').replaceAll('&apos;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
@@ -43,7 +44,7 @@ function article(raw,origin){
  .replace(/<[^>]*>/g,'')).split('\n').map(compact).filter(Boolean).join('\n\n');
 }
 export function phase5({read,write,origin}){
- const answers=JSON.parse(read('_build/answers5.json'));
+ const answers=JSON.parse(fill(read('_build/answers5.json')));
  const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
  for(const [path,sections] of Object.entries(answers)){
   const file=path+'.html', lang=path.match(/^(en|es)\//)?.[1]||'fr';

@@ -183,7 +183,7 @@
   "en": {
    "slug": "lezignan-corbieres",
    "title": "Property prices in Lézignan-Corbières",
-   "lead": "In the 2023–2025 DVF sample, half of house sales fell between €108,606 and €200,000. For flats the middle half ranged from €63,070 to €92,150.",
+   "lead": "In the 2023–2025 DVF sample, half of house sales fell between €{{LM.q1|en}} and €200,000. For flats the middle half ranged from €{{LA.q1|en}} to €{{LA.q3|en}}.",
    "heading": "How to narrow the range",
    "detail": "The median floor area was 89 m² for houses and 58 m² for flats. Compare the same type of property, then examine access, outdoor space, parking and proximity to services. Ask for the condition reports and renovation invoices.",
    "action": "Select nearby sales with a similar layout and floor area. Check whether a garage, plot or other building was included before comparing prices per square metre."
@@ -191,7 +191,7 @@
   "es": {
    "slug": "lezignan-corbieres",
    "title": "Precios inmobiliarios en Lézignan-Corbières",
-   "lead": "En la muestra DVF de 2023–2025, la mitad central de las ventas de casas se situó entre 108.606 y 200.000 €. En pisos, entre 63.070 y 92.150 €.",
+   "lead": "En la muestra DVF de 2023–2025, la mitad central de las ventas de casas se situó entre {{LM.q1|es}} y 200.000 €. En pisos, entre {{LA.q1|es}} y {{LA.q3|es}} €.",
    "heading": "Cómo precisar la horquilla",
    "detail": "La mediana de superficie fue de 89 m² en casas y 58 m² en pisos. Compare inmuebles del mismo tipo y estudie acceso, exterior, aparcamiento y servicios cercanos. Solicite informes y facturas de reformas.",
    "action": "Seleccione ventas próximas con distribución y superficie semejantes. Compruebe si incluían garaje, parcela u otra construcción antes de comparar el precio por metro cuadrado."
@@ -255,7 +255,7 @@
   "en": {
    "slug": "quarante",
    "title": "House prices in Quarante, 34310",
-   "lead": "Of the 86 house sales retained over three years, the middle half ranged from €68,800 to €214,800. The median floor area was 90 m². That wide range deserves a closer look.",
+   "lead": "Of the {{QM.n}} house sales retained over three years, the middle half ranged from €{{QM.q1|en}} to €{{QM.q3|en}}. The median floor area was 90 m². That wide range deserves a closer look.",
    "heading": "What explains the gap?",
    "detail": "A village house needing a new roof and a renovated home with parking may have the same floor area. Check access from the street, the number of levels and the actual use of workshops, courtyards or attic space.",
    "action": "Compare recent sales of similar houses in the village. The sample is too small for a reliable annual trend or a separate flat estimate."
@@ -263,7 +263,7 @@
   "es": {
    "slug": "quarante",
    "title": "Precio de las casas en Quarante, 34310",
-   "lead": "De las 86 ventas de casas seleccionadas en tres años, la mitad central se situó entre 68.800 y 214.800 €. La superficie mediana fue de 90 m². La amplitud de la horquilla merece atención.",
+   "lead": "De las {{QM.n}} ventas de casas seleccionadas en tres años, la mitad central se situó entre {{QM.q1|es}} y {{QM.q3|es}} €. La superficie mediana fue de 90 m². La amplitud de la horquilla merece atención.",
    "heading": "¿Qué explica la diferencia?",
    "detail": "Una casa de pueblo con el tejado por renovar y otra reformada con aparcamiento pueden medir lo mismo. Compruebe acceso, número de plantas y uso real de talleres, patios y buhardillas.",
    "action": "Compare ventas recientes de casas similares del pueblo. La muestra es insuficiente para deducir una tendencia anual fiable o estimar los pisos por separado."
@@ -309,7 +309,7 @@
   "en": {
    "slug": "saint-pons-de-thomieres",
    "title": "House prices in Saint-Pons-de-Thomières",
-   "lead": "The middle half of the 74 house sales retained from 2023 to 2025 ranged from €38,250 to €92,841. Median built area was 69 m², smaller than in the other two villages compared.",
+   "lead": "The middle half of the 74 house sales retained from 2023 to 2025 ranged from €{{PM.q1|en}} to €{{PM.q3|en}}. Median built area was 68.5 m², smaller than in the other two villages compared.",
    "heading": "Budget for the property as it stands",
    "detail": "Review heating, damp, insulation and roof condition. Walk the stairs, test parking and check internet access at the exact address if you work remotely. Price the renovations before comparing with a ready-to-occupy home.",
    "action": "Fourteen flat sales passed the filters. The study does not report a separate flat median or an annual price trend for this sample."
@@ -317,7 +317,7 @@
   "es": {
    "slug": "saint-pons-de-thomieres",
    "title": "Precios en Saint-Pons-de-Thomières",
-   "lead": "La mitad central de las 74 ventas de casas seleccionadas de 2023 a 2025 se situó entre 38.250 y 92.841 €. La superficie construida mediana fue de 69 m², menor que en los otros dos pueblos comparados.",
+   "lead": "La mitad central de las 74 ventas de casas seleccionadas de 2023 a 2025 se situó entre {{PM.q1|es}} y {{PM.q3|es}} €. La superficie construida mediana fue de 68,5 m², menor que en los otros dos pueblos comparados.",
    "heading": "Presupueste según el estado actual",
    "detail": "Examine calefacción, humedad, aislamiento y cubierta. Recorra las escaleras, pruebe el aparcamiento y compruebe internet en la dirección exacta si teletrabaja. Presupueste las reformas antes de comparar con una casa lista para entrar.",
    "action": "Catorce ventas de pisos superaron los filtros. El estudio no publica una mediana de pisos ni una tendencia anual con esta muestra."

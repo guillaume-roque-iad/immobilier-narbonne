@@ -1,16 +1,15 @@
 import {extraSections} from './editorial.mjs';
-const sales = [
- ['Narbonne',1097,228000,2699],['Narbonne',2032,100000,2222,1],
- ['Carcassonne',1169,148200,1638],['Carcassonne',1125,67500,1253,1],
- ['Lézignan-Corbières',354,150000,1761],['Lézignan-Corbières',106,77350,1390,1],
- ['Quarante',86,114000,1508],['Saint-Chinian',89,127000,1606],['Saint-Pons-de-Thomières',74,59894,793]
-];
+import {series,keys} from './dvf.mjs';
+const sales = keys.map(k=>{
+ const [n,price,rate]=series[k].all;
+ return [k.slice(0,-2),n,price,rate,k.endsWith(' A')];
+});
 const rowsFor = {'article-aude':[0,2,4],'article-carcassonne':[2,3],'article-lezignan':[4,5],
  'article-quarante':[6],'article-saint-chinian':[7],'article-saint-pons':[8],'article-herault-hauts-cantons':[6,7,8],
  'article-narbonne':[0,1],'barometre-immobilier-narbonne-minervois':sales.map((_,i)=>i)};
 export function guideContent({page,guides,lang,source,esc}) {
  const t=(a,b)=>lang==='en'?a:b;
- const fmt=new Intl.NumberFormat(t('en-GB','es-ES'),{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'});
+ const fmt=new Intl.NumberFormat(t('en-GB','es-ES'),{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2,useGrouping:'always'});
  const groups=[
  [t('Buying and investing','Comprar e invertir'),['guide-3-acheter','acheter-appartement-copropriete-narbonne','acheter-maison-narbonne-risque-inondation','acheter-terrain-constructible-narbonne-verifications','investir-narbonne','article-narbonne']],
  [t('Valuations and selling','Valoración y venta'),Object.keys(guides).filter(k=>/^(vendre|estimation|diagnostics|honoraires|combien|juste|erreurs|article-(delai|erreurs|juste))/.test(k))],

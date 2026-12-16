@@ -1,4 +1,19 @@
 {
+ "_small": {
+  "Quarante": 0,
+  "Saint-Chinian": 2,
+  "Saint-Pons-de-Thomières": 14
+ },
+ "_rateQuartiles": {
+  "Lézignan-Corbières A": [
+   1029,
+   1700
+  ],
+  "Lézignan-Corbières M": [
+   1276,
+   2130
+  ]
+ },
  "Bize-Minervois M": {
   "all": [
    70,
@@ -1108,5 +1123,24 @@
     88.0
    ]
   ]
+ },
+ "_audit": {
+  "nonSaleLines": 1234,
+  "examined": 8712,
+  "business": 216,
+  "noHome": 1790,
+  "accepted": 6144,
+  "multiple": 550,
+  "missing": 5,
+  "low": 6,
+  "outside": 1
+ },
+ "_land": {
+  "Narbonne": 297,
+  "Carcassonne": 322.0,
+  "Lézignan-Corbières": 293.5,
+  "Saint-Pons-de-Thomières": 67,
+  "Saint-Chinian": 105.0,
+  "Quarante": 121.5
  }
 }

@@ -16,6 +16,9 @@ checks={
 }
 import gzip,csv,statistics as st,collections,json
 towns=['Béziers','Carcassonne','Pézenas','Saint-Chinian','Saint-Pons-de-Thomières','Sète','Bédarieux','Lamalou-les-Bains','Olonzac','Rieux-Minervois','Bize-Minervois','Narbonne','Lézignan-Corbières','Quarante']
+scope=towns[-3:]+["Carcassonne","Saint-Chinian","Saint-Pons-de-Thomières"]
+audit=collections.Counter()
+land=collections.defaultdict(list)
 g=collections.defaultdict(list)
 for name, sha in checks.items():
  f=Path(sys.argv[1])/name
@@ -23,28 +26,49 @@ for name, sha in checks.items():
   raise ValueError(f"Different source file: {name}")
  m=collections.defaultdict(list)
  for r in csv.DictReader(gzip.open(f,'rt')):
+  if r['nom_commune'] in scope and r['nature_mutation']!='Vente':audit['nonSaleLines']+=1
   if r['nature_mutation']=='Vente':m[r['id_mutation']].append(r)
  for a in m.values():
   homes=[r for r in a if r['type_local'] in ['Maison','Appartement']]
+  if any(row['nom_commune'] in scope for row in a):
+   audit['examined']+=1
+   if not homes:audit['noHome']+=1
+   elif any(row['code_type_local']=='4' for row in a):audit['business']+=1
+   elif len(homes)>1:audit['multiple']+=1
+   elif homes[0]['nom_commune'] not in scope:audit['outside']+=1
+   elif not float(homes[0]['valeur_fonciere'] or 0):audit['missing']+=1
+   elif float(homes[0]['valeur_fonciere'])<1000:audit['low']+=1
+   elif float(homes[0]['surface_reelle_bati'] or 0)<=0:audit['area']+=1
+   else:audit['accepted']+=1
   if len(homes)!=1 or any(r['code_type_local']=='4' for r in a):continue
   r=homes[0];s=float(r['surface_reelle_bati'] or 0);p=float(r['valeur_fonciere'] or 0)
   if s<=0 or p<1000 or r['nom_commune'] not in towns:continue
+  if r['nom_commune'] in scope and r['type_local']=='Maison' and r['surface_terrain']:
+   land[r['nom_commune']].append(int(r['surface_terrain']))
   g[r['nom_commune'],r['type_local']].append((p,p/s,s,r['adresse_nom_voie'],r['date_mutation'][:4]))
 def metrics(v):
  if len(v)<30:
   return [len(v)]
  return [len(v),st.median(x[0] for x in v),round(st.median(x[1] for x in v)),st.median(x[2] for x in v)]
 out={}
+out['_small']={town:len(g[town,'Appartement']) for town in scope if len(g[town,'Appartement'])<30}
+out['_rateQuartiles']={}
+
 for (town,t),v in sorted(g.items()):
  k=town+' '+t[0]
  if len(v)<30:
   print(k,len(v),file=sys.stderr)
   continue
  top,count=collections.Counter(x[3] for x in v).most_common(1)[0]
+ if town=='Lézignan-Corbières':
+  rates=sorted(x[1] for x in v)
+  out['_rateQuartiles'][k]=[round(rates[(len(v)-1)//4]),round(rates[(3*len(v)-1)//4])]
  prices=sorted(x[0] for x in v)
  # Empirical quartiles: first observation reaching 25% / 75%.
  out[k]=dict(all=metrics(v),middle=[prices[(len(v)-1)//4],prices[(3*len(v)-1)//4]],small=metrics([x for x in v if x[2]<60]),
              large=metrics([x for x in v if x[2]>=60]),street=[top,count],
              other=metrics([x for x in v if x[3]!=top]),
              years=[metrics([x for x in v if x[4]==str(y)]) for y in range(2023,2026)])
+out['_audit']=dict(audit)
+out['_land']={k:st.median(v) for k,v in land.items()}
 print(json.dumps(out,ensure_ascii=False,indent=1))
