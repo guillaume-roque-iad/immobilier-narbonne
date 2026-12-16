@@ -15,6 +15,11 @@ const actions = new Map([
 ]);
 const css = `
 .mobile-project-bar{display:none}
+:where(a[href]){display:inline-block;max-width:100%;overflow-wrap:anywhere}
+a[href],button,summary{min-width:24px;min-height:24px}
+#carDots{gap:4px!important;flex-wrap:wrap}
+#carDots button{padding:7px!important;background-clip:content-box!important;box-sizing:border-box}
+#cookieBanner a,.art-crumb a,.crumb a,div[style*="padding:14px 8vw 0"] a{display:inline-flex;align-items:center;vertical-align:middle}
 #cookieBanner button{min-height:44px;min-width:44px}
 #cookieBanner button[onclick^="setConsent"]{background:#fff!important;color:#163d51!important;font-weight:700!important;border:1px solid white!important;font-size:14px!important;padding:8px 14px!important}
 #cookieBanner button[aria-label]{color:white!important}
@@ -64,7 +69,14 @@ const css = `
   .hero .hero-sub{font-size:1rem;line-height:1.48;margin-bottom:18px}
   .hero .hero-btns{margin-bottom:18px;gap:10px}
   .hero .hero-btns a{padding:12px 14px;min-height:46px;line-height:1.4;justify-content:center}
-  #cookieBanner{position:static!important;padding:8px 5vw!important}
+
+  #cookieBanner,.mobile-project-bar{max-width:100vw}
+  #cookieBanner>div{display:grid!important;grid-template-columns:minmax(0,1fr);justify-items:center}
+  #cookieBanner>div>div{max-width:100%}
+  #cookieBanner{position:fixed!important;inset:auto 0 0;max-height:80dvh;overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px #0b243622;padding:6px 3vw calc(6px + env(safe-area-inset-bottom))!important}
+  html{scroll-padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+  body:has(#cookieBanner){padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+  body:has(#cookieBanner[style*="display: block"]) .mobile-project-bar,body:has(#cookieBanner[style*="display:block"]) .mobile-project-bar{visibility:hidden}
   #cookieBanner>div{gap:4px!important;justify-content:center!important}
   #cookieBanner>div>div:last-child{gap:8px!important;justify-content:center}
   #cookieBanner p{line-height:1.35!important;margin:0!important;text-align:center}
@@ -134,7 +146,7 @@ export function prepareLayout(html, route){
       .replace(/<body\b([^>]*)>/i,(_,attrs)=>'<body'+(/\bclass="/.test(attrs)?attrs.replace('class="','class="with-mobile-actions '):attrs+' class="with-mobile-actions"')+'>')
       .replace('</body>',bar+'</body>');
   }
-  // Le choix reste dans le flux sur mobile. Aucune mesure avant consentement.
+  // Le panneau mobile est superposé. Aucune mesure avant consentement.
   const banner = html.match(/<div id="cookieBanner"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>(?=\s*<script\b)/)?.[0];
   if(banner && /<main\b/i.test(html)){
     const panel = banner.replace('id="cookieBanner"', 'id="cookieBanner" role="region" aria-label="Cookies de mesure d’audience" data-choice="pending" tabindex="-1"')
