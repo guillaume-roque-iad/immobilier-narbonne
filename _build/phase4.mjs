@@ -1,3 +1,4 @@
+import {international} from './phase4/international.mjs';
 import {guideHub} from "./phase4/hub.mjs";
 import fs from 'node:fs';
 const date='2026-12-16';
@@ -22,6 +23,7 @@ function update(html,{title,desc,faq,fresh,url}){
  const meta={'article:modified_time':date};
  if(title)Object.assign(meta,{'og:title':title,'twitter:title':title,description:desc,'og:description':desc,'twitter:description':desc});
  if(fresh)Object.assign(meta,{'article:published_time':date,'og:image':portrait,'twitter:image':portrait,'og:image:width':'900','og:image:height':'1350','og:image:alt':'Guillaume Roque · iad France','twitter:image:alt':'Guillaume Roque · iad France'});
+ if(fresh)meta['og:image:type']='image/jpeg';
  if(title)html=html.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>');
  return html.replace(/(<meta (?:name|property)="([^"]+)" content=")[^"]*/g,(s,start,k)=>Object.hasOwn(meta,k)?start+meta[k].replaceAll('"','&quot;'):s)
  .replace(/(<script type="application\/ld\+json">)(.*?)<\/script>/gs,(s,open,raw)=>{
@@ -53,12 +55,19 @@ export function phase4({root,read,write,origin}){
  };
  const stamp='Vérifié le <time datetime="2026-12-16">16 décembre 2026</time>';
  const hub='/conseils/';
- const base=hub+'article-beziers';
- const template=read(file(base));
+ const hubs=[hub,'/en/advice/','/es/consejos/'];
+ const bases=[hub+'article-beziers',hubs[1]+'beziers',hubs[2]+'beziers'];
+ const templates=bases.map(route=>read(file(route)));
+ const translations={};
  let sitemap=read('sitemap.xml');
  for(const key of ['fees','gain','mandate','energy']){
-  const {slug,title,desc,blocks,sources:codes}=get(key);
-  const route=hub+slug,url=origin+route;
+  const items=[get(key),get(key+'.en'),get(key+'.es')];
+  const routes=items.map((item,i)=>hubs[i]+item.slug);
+  translations[key]=routes;
+  const alts=['fr','en','es','x-default'].map((lang,j)=>`<xhtml:link rel="alternate" hreflang="${lang}" href="${origin+routes[j%3]}"/>`).join('');
+  for(const [i,{title,desc,blocks}] of items.entries()){
+  const route=routes[i],url=origin+route,template=templates[i];
+  const t=(...values)=>values[i];
   const faq=[];
   for(const [j,block] of blocks.entries()){
    if(/^<h[23]>/.test(block)){
@@ -69,23 +78,23 @@ export function phase4({root,read,write,origin}){
    }
   }
   if(!faq.length)throw Error('FAQ '+slug);
-  const cta=key==='fees'?link('/acheter','Voir les biens à acheter autour de Narbonne'):link('/vendre-bien-narbonne','Préparer la vente de mon bien à Narbonne');
-  const refs=codes.split(' ').map(k=>link(sources[k][1],sources[k][0])).join(' · ');
+  const cta=key==='fees'
+   ?link(t('/acheter','/en/buy','/es/comprar'),t('Voir les biens à acheter autour de Narbonne','Browse homes for sale near Narbonne','Ver viviendas en venta en Narbona y alrededores'))
+   :link(t('/vendre-bien-narbonne','/en/sell','/es/vender'),t('Préparer la vente de mon bien à Narbonne','Plan a sale in Narbonne','Preparar la venta en Narbona'));
+  const refs=items[0].sources.split(' ').map(k=>link(sources[k][1],sources[k][0])).join(' · ');
   const icon=template.match(/<span class="gelule-iad gelule-titre"[^>]*>.*?<\/span>/s)[0];
-  const content=`<main class="p4" id="contenu"><article>${icon}${link(hub,'Conseils immobiliers')}<h1>${title}</h1>
-   <p>Par ${link('/guillaume-roque','Guillaume Roque')} · ${stamp}</p>
+  const author=link(t('','/en','/es')+'/guillaume-roque','Guillaume Roque');
+  const checked=t(stamp,'Checked on <time datetime="2026-12-16">16 December 2026</time>','Verificado el <time datetime="2026-12-16">16 de diciembre de 2026</time>');
+  const content=`<main class="p4" id="contenu"><article>${icon}${link(hubs[i],t('Conseils immobiliers','Property guides','Guías inmobiliarias'))}<h1>${title}</h1>
+   <p>${t('Par','By','Por')} ${author} · ${checked}</p>
    ${blocks.join('\n')}
-   ${box(p('<strong>Sources officielles</strong> · '+refs)+p(cta))}
+   ${box(p('<strong>'+t('Sources officielles','Official French sources','Fuentes oficiales francesas')+'</strong> · '+refs)+p(cta))}
    </article></main>`;
-  // Only link versions that actually exist. These four guides are French only.
-  const html=template.replace(main,()=>content)
-   .replace(/<nav class="lang-nav"[^>]*>.*?<\/nav>/gs,'')
-   .replace(/<link rel="alternate" hreflang="(?:en|es)"[^>]*>/g,'')
-   .replaceAll(base,route).replace('</head>',css+'</head>');
-  if(/\/(?:en\/advice|es\/consejos)\/beziers/.test(html))throw Error('Unpublished translation '+slug);
+  let html=template.replace(main,()=>content).replace('</head>',css+'</head>');
+  bases.forEach((base,j)=>{html=html.replaceAll(base,routes[j])});
   save(route,html,{title,desc,faq,fresh:true});
-  const alts=['fr','x-default'].map(lang=>`<xhtml:link rel="alternate" hreflang="${lang}" href="${url}"/>`).join('');
   sitemap=sitemap.replace('</urlset>',`  <url><loc>${url}</loc><lastmod>${date}</lastmod>${alts}</url>\n</urlset>`);
+  }
  }
  for(const slug of ['honoraires-mandataire-narbonne','vendre-bien-succession-narbonne','estimation-bien-immobilier-divorce-narbonne']){
   const route=hub+slug;
@@ -117,6 +126,7 @@ export function phase4({root,read,write,origin}){
  const reviewLink=link('https://g.page/r/CayDnuQXEABHEAE/review','Laisser un avis Google');
  const snapshot=JSON.parse(read('avis-google.json')).aggregateCheckedAt.split('-').reverse().join('/');
  save(reviews,read(file(reviews)).replace('102 avis publics sur Google','102 avis Google (au '+snapshot+')<br>'+reviewLink));
+ international({read,save,file,get,link,p,box,hubs,translations});
  for(const name of fs.readdirSync(root,{recursive:true}).filter(x=>/^(?:(?:en|es)\/)?(?:(?:conseils|advice|consejos)\/)?[^/]+\.html$/.test(x))){
   const html=read(name);
   if(!html.includes('<footer'))continue;
