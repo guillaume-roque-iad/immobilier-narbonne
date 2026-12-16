@@ -60,11 +60,33 @@ export function phase5({read,write,origin}){
   write(file,html.replace('</head>','<style>.estim .answer5{color:white}.section.wrap>.answer5{padding-inline:1rem}.table5 li{margin-block:.45em}</style></head>'));
  }
  const guides=urls.filter(url=>/^\/(?:conseils|en\/advice|es\/consejos)\/[^/]+$/.test(url.slice(origin.length)));
+ // Retain distinct text once across the collection. Preserve page headings,
+ // links to the originals, and the column context of each table row.
+ const seen=new Set();
+ function unique(text){
+  const kept=[];
+  let headings=[];
+  for(const block of text.split('\n\n')){
+   if(/^## /.test(block)){kept.push(block);headings=[];continue;}
+   if(/^#{3,} /.test(block)){
+    const level=block.indexOf(' ');
+    headings=headings.filter(h=>h.indexOf(' ')<level);
+    headings.push(block);
+    continue;
+   }
+   const key=block.normalize('NFC').replace(/\s+/g,' ').trim();
+   if(!key||seen.has(key))continue;
+   seen.add(key);
+   kept.push(...headings,block);
+   headings=[];
+  }
+  return kept.join('\n\n');
+ }
  const texts=guides.map(url=>{
   const page=read(url.slice(origin.length+1)+'.html');
   const main=page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
   if(!main)throw Error(url);
-  return url+'\n\n'+article((/<h1\b/i.test(main)?'':page.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0]||'')+main,origin);
+  return url+'\n\n'+unique(article((/<h1\b/i.test(main)?'':page.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0]||'')+main,origin));
  });
  write('llms-full.txt','# Guillaume Roque — Conseils immobiliers / Property guides / Guías inmobiliarias\n\n'+texts.join('\n\n---\n\n')+'\n');
  console.log('Phase 5:',Object.keys(answers).length,'pages,',texts.length,'guides');

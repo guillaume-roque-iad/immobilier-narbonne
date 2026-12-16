@@ -1,9 +1,45 @@
 import {readdirSync} from 'node:fs';
-import {fill,series,keys} from './dvf.mjs';
+import {fill,localComparisons,series,keys} from './dvf.mjs';
 const pages=root=>readdirSync(root,{recursive:true}).filter(f=>/^(?:(?:en|es)\/)?(?:(?:conseils|advice|consejos)\/)?[^/]+\.html$/.test(f)&&!/^google[\da-f]+\.html$/.test(f));
+const legal=new Set(['mentions-legales','politique-confidentialite','en/legal-notice','en/privacy','es/aviso-legal','es/privacidad']);
 const plain=s=>s.replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|#160|#8239);/g,' ').replace(/&(?:amp|quot|apos|#39);/g,"'").replace(/\s+/g,' ').trim();
-export function applyAudit({read,write,root}){
- for(const f of pages(root))write(f,fill(read(f)));
+const review='https://g.page/r/CayDnuQXEABHEAE/review';
+export function applyAudit({read,write,root,origin}){
+ const meta=JSON.parse(fill(read('_build/metadata.json')));
+ const home={'index':'Laisser un avis Google','en/index':'Leave a Google review','es/index':'Dejar una reseña en Google'};
+ for(const f of pages(root)){
+  const path=f.slice(0,-5),url=origin+'/'+path;
+  let html=fill(read(f));
+  if(home[path]){
+   html=html.replace(/<a class="link-secondary" href="\/(?:avis-clients|en\/reviews|es\/opiniones)">[^<]*<\/a>/,m=>m+'<a class="link-secondary" href="'+review+'" target="_blank" rel="noopener noreferrer">'+home[path]+'</a>');
+   if(!html.includes(review))throw Error(f+' missing review link');
+  }
+  if(/^(en\/advice|es\/consejos)\//.test(path)){
+   const content=localComparisons(path);
+   if(content)html=html.replace(/(<article\b[^>]*>[\s\S]*?<\/p>)/,m=>m+content);
+  }
+  const [title,desc]=meta[path]||[];
+  if(title)html=html.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>');
+  if(title||desc||path==='conseils/article-quarante'){
+   html=html.replace(/(<meta (?:name|property)="((?:og:|twitter:)?(?:title|description))" content=")([^"]*)/g,(_,start,k,old)=>start+((k.endsWith('title')?title:desc)||old))
+    .replace(/(<script type="application\/ld\+json">)([\s\S]*?)<\/script>/g,(_,open,raw)=>{
+     const data=JSON.parse(raw);
+     for(const node of data['@graph']||[data]){
+      if(node['@type']==='FAQPage'&&path==='conseils/article-quarante'){
+       node['@id']=url+'#faq';node.isPartOf={'@id':url+'#webpage'};
+      }
+      if(['WebPage','BlogPosting','Article'].includes(node['@type'])){
+       if(title)node[node['@type']==='WebPage'?'name':'headline']=title;
+       if(desc)node.description=desc;
+      }
+     }
+     return open+JSON.stringify(data)+'</script>';
+    });
+   delete meta[path];
+  }
+  write(f,html);
+ }
+ if(Object.keys(meta).length)throw Error('Missing metadata pages '+Object.keys(meta));
 }
 const normalized=s=>plain(s).replace(/(?<!\d)(\d)[,.\s](\d{3})(?!\d)/g,'$1$2');
 const comparables=[...keys.flatMap(k=>[series[k].all,series[k].other]),[878,0,2452],[430,0,2640]];
@@ -51,7 +87,7 @@ function validateFacts(f,raw){
  }
 }
 export function controls({root,read}){
- const files=pages(root);
+ const files=pages(root),lengths=[];
  const total=keys.reduce((sum,k)=>sum+series[k].all[0],0)+Object.values(series._small).reduce((a,b)=>a+b,0);
  if(total!==series._audit.accepted)throw Error('DVF inconsistent total '+total);
  const segments=Object.keys(series).filter(k=>!k.startsWith('_'));
@@ -62,8 +98,16 @@ export function controls({root,read}){
  for(const f of files){
   const s=read(f);
   validateFacts(f,s);
+  if(!legal.has(f.slice(0,-5))){
+   const title=plain(s.match(/<title>(.*?)<\/title>/s)?.[1]||'');
+   const description=plain(s.match(/<meta name="description" content="([^"]*)"/)?.[1]||'');
+   lengths.push([[...title].length,[...description].length,f]);
+  }
  }
  validateFacts('llms-full.txt',read('llms-full.txt'));
  const stats=k=>[series[k].all[0],series[k].all[2]].join('/');
  console.log('DVF OK | '+files.length+' HTML + llms-full.txt | '+segments.length+' séries annuelles | 6 communes : '+total+' ventes | Narbonne A '+stats('Narbonne A')+' | Carcassonne M '+stats('Carcassonne M')+' | Quarante M '+stats('Quarante M'));
+ const bad=lengths.filter(([a,b])=>!a||a>60||b<110||b>160);
+ if(bad.length)throw Error('Metadata title/description '+JSON.stringify(bad));
+ console.log('META OK | '+lengths.length+' pages | title max '+Math.max(...lengths.map(x=>x[0]))+' | description '+Math.min(...lengths.map(x=>x[1]))+'–'+Math.max(...lengths.map(x=>x[1]))+' | '+legal.size+' legal exclusions');
 }

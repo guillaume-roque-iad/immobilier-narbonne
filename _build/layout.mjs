@@ -22,8 +22,8 @@ a[href],button,summary{min-width:24px;min-height:24px}
 #cookieBanner a,.art-crumb a,.crumb a,div[style*="padding:14px 8vw 0"] a{display:inline-flex;align-items:center;vertical-align:middle}
 #cookieBanner button{min-height:44px;min-width:44px}
 #cookieBanner button[onclick^="setConsent"]{background:#fff!important;color:#163d51!important;font-weight:700!important;border:1px solid white!important;font-size:14px!important;padding:8px 14px!important}
-#cookieBanner button[aria-label]{color:white!important}
-#cookieBanner .cookie-close-icon{width:20px;height:20px}
+#cookieBanner button[aria-label]{color:white!important;min-width:44px!important;min-height:44px!important;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+#cookieBanner .cookie-close-icon{width:24px!important;height:24px!important}
 #cookieBanner[data-choice=pending] #consentStatutTexte{display:none}
 #cookieBanner p{font-size:14px!important}
 #cookieBanner>div>div:last-child{flex-shrink:1!important}

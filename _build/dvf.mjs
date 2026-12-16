@@ -31,3 +31,16 @@ export function fill(s){
  return s.replaceAll('{{lezYears}}',annual('LM')+annual('LA')).replaceAll('{{mainRows}}',mainRows+smallRows).replaceAll('{{yearRows}}',yearRows)
  .replace(/\{\{(\w+)\.(\w+)(?:\|(fr|en|es))?\}\}/g,(_,id,k,lang)=>fmt(values[id][k],lang));
 }
+export function localComparisons(path){
+ const groups={'minervois':['Bize-Minervois M','Olonzac M','Rieux-Minervois M'],'hauts-cantons':['Bédarieux A','Bédarieux M','Lamalou-les-Bains A','Lamalou-les-Bains M'],'sete-thau':['Sète A','Sète M']};
+ const names=groups[path.split('/').pop()];
+ if(!names)return '';
+ const en=path.startsWith('en/'),lang=en?'en':'es';
+ const heading=en?'Selected sales from 2023 to 2025':'Ventas seleccionadas de 2023 a 2025';
+ const stats=names.map(k=>{
+  const [n,p,r,a]=series[k].all, flat=k.endsWith(' A');
+  const type=en?(flat?'flats':'houses'):(flat?'pisos':'casas');
+  return '<li>'+k.slice(0,-2)+' · '+fmt(n,lang)+' '+type+' · '+(en?'median price €'+fmt(p,lang)+' · median floor area ':'precio mediano '+fmt(p,lang)+' € · superficie mediana ')+fmt(a,lang)+' m² · '+fmt(r,lang)+' €/m²</li>';
+ }).join('');
+ return '<section><h2>'+heading+'</h2><ul>'+stats+'</ul><p><a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees">DGFiP · DVF</a> · '+(en?'16 December 2026. One dwelling per sale, no commercial premises, recorded floor area above zero and a price of at least €1,000.':'16 de diciembre de 2026. Una vivienda por venta, sin locales comerciales, con superficie construida positiva y precio mínimo de 1.000 €.')+'</p></section>';
+}
