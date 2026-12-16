@@ -1,0 +1,19 @@
+.project-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:16px;margin-top:22px}
+.project-cards article{padding:22px;background:#eff9fc;border-radius:16px;border-top:4px solid #00b4ec}
+.project-cards h3{font-size:1.12rem;line-height:1.35;color:#123e56}
+.project-cards p{margin:12px 0}
+.project-cards a,#vente-courte a{color:#005d80;text-decoration:underline}
+#estimation-vente{scroll-margin-top:135px;padding:clamp(18px,4vw,36px);background:#eff9fc;border-radius:20px}
+#vente-courte,#calcul-surface{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end;margin:20px 0}
+#vente-courte label,#calcul-surface label{font-size:15px;line-height:1.5;color:#183748;font-weight:600;min-width:0}
+#vente-courte input:not([type=checkbox]),#vente-courte select,#calcul-surface input,#calcul-surface select{display:block;width:100%;min-height:48px;border:1px solid #7394a4;border-radius:10px;padding:10px;background:white;color:#163d51;font:inherit;font-size:16px;margin:6px 0 0}
+#vente-courte .wide,#vente-courte p,#vente-courte button{grid-column:1/-1}
+#vente-courte label.wide{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+#vente-courte input[type=checkbox]{flex:none;width:24px;height:24px}
+#vente-courte button,#calcul-surface button{border:0;border-radius:26px;padding:13px 20px;min-height:48px;background:#00658b;color:white;font:inherit;font-weight:700;cursor:pointer}
+#vente-courte [role=status]:not(:empty),#repere-resultat:not(:empty){display:block;font-weight:700;background:white;color:#14455c;padding:16px;border-left:4px solid #fa776b}
+#calcul-surface [hidden],#vente-courte [hidden]{display:none!important}
+#vente-courte small{display:block;font-size:14px}
+@media(max-width:620px){#vente-courte,#calcul-surface{grid-template-columns:minmax(0,1fr)}}
+
+#vente-courte input.sale-trap{position:absolute;left:-10000px;width:1px;height:1px;min-height:0;padding:0}

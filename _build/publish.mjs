@@ -1,3 +1,4 @@
+import {commercial} from './commercial.mjs';
 // Finalisation des trois versions, sans changer l’URL ni les règles d’indexation.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -138,6 +139,16 @@ function structured(html,{lang,page,origin,nodes,date,t,card}){
  for(const service of keep){
   if(service["@type"]==="Service" && service.provider?.["@id"]===publisher["@id"]) service.areaServed=nodes[1].areaServed;
  }
+ if(page.route==='/vendre-bien-narbonne'){
+  const block=html.match(/<section[^>]*id="faq"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const mainEntity=[...block.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([,q,a])=>({
+    '@type':'Question',name:clean(q),acceptedAnswer:{'@type':'Answer',text:clean(a)}
+  }));
+  if(!mainEntity.length || mainEntity.length!==block.match(/<h3\b/g).length)throw Error('FAQ '+url);
+  const oldFaq=keep.findIndex(n=>n['@type']==='FAQPage');
+  if(oldFaq>=0)keep.splice(oldFaq,1);
+  keep.push({'@type':'FAQPage','@id':url+'#faq',inLanguage:locale,mainEntity});
+ }
  const serialised=JSON.stringify({'@context':'https://schema.org','@graph':[...nodes,webpage,...keep.map(({['@context']:context,...item})=>item)]}).replaceAll('<','\\u003c');
  html=html.replace(jsonld,'').replace('</head>',()=>'<script type="application/ld+json">'+serialised+'</script></head>');
  if(card){
@@ -172,7 +183,7 @@ export function publish({read,write,pagesByRoute,origin,guides}) {
     const published=history?.published||article?.datePublished?.slice(0,10);
     // Dates éditoriales d'abord. Le suivi Git prend le relais pour les pages sans date.
     // 809b48efb : catalogue. bd2e14124 : nouveau guide dans le sommaire français.
-    const edited=['/','/acheter'].includes(page.route)?'2026-12-14':
+    const edited=['/','/acheter','/vendre-bien-narbonne','/estimation-immobiliere-narbonne'].includes(page.route)?'2026-12-16':
       page.route==='/conseils/'&&lang==='fr'?'2026-12-16':null;
     const date=isGuide?(history?.updated||article?.dateModified?.slice(0,10)||published||sourceDate)
        : [edited,page.route==='/conseils/'&&lang!=='fr'?null:sourceDate,lang!=='fr'?'2026-12-13':null].filter(Boolean).sort().at(-1);
@@ -190,6 +201,7 @@ export function publish({read,write,pagesByRoute,origin,guides}) {
     }
     if(page.route==='/avis-clients'&&lang==='fr')html=html.replace(/(<meta name="description" content=")[^"]+/, '$1Consultez les avis Google et Immodvisor des vendeurs et acheteurs accompagnés à Narbonne, avec les dates de vérification et les sources publiques.');
     if(page.route==='/politique-confidentialite'&&lang==='fr')html=html.replace(/(<meta name="description" content=")[^"]+/, '$1Découvrez comment sont utilisées les informations de vos formulaires, comment exercer vos droits et comment modifier votre choix de cookies.');
+    html=commercial(html,{route:page.route,lang,t,read,asset,attr});
     if(!page.excluded){
       urlset.push('  <url><loc>'+origin+route+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+links+'</url>');
       const card=isGuide && cards[lang==='fr'?page.key:lang+'-'+route.split('/').at(-1)];

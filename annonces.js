@@ -47,6 +47,10 @@
 
   function sortByChronology(list) {
     return [...list].sort((a, b) => {
+      if (!preview) {
+        const priority = Number(b.ville === 'Narbonne') - Number(a.ville === 'Narbonne');
+        if (priority) return priority;
+      }
       const parseRef = (item) => {
         const ref = getReference(item).replace(/^r/, '');
         const [base, suffix = '0'] = ref.split('-');
@@ -160,6 +164,9 @@
     content.append(tags);
     content.append(element('p', 'bien-prix', displayPrice));
     content.append(element('p', 'bien-charge', item.charges || 'Prix affiché sur iad'));
+    const fees = item.honoraires || item.fees;
+    if (typeof fees === 'string' && fees.trim()) content.append(element('p','bien-charge',fees));
+    if (item.dpe) content.append(element('p','bien-charge','DPE '+item.dpe));
     content.append(element('h3', '', item.title));
     content.append(element('p', 'bien-details', (item.details || []).join(' · ')));
 
