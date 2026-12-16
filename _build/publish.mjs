@@ -13,7 +13,46 @@ function graph(html){
 const local='https://www.google.com/maps?cid=5116106871498769324';
 // Git ee67776e6 (publication) et b362e1e81 (révision des 33 traductions).
 const translations=JSON.parse(readFileSync(new URL('./translation-dates.json',import.meta.url)));
-const towns='Narbonne|Gruissan|Coursan|Vinassan|Moussan|Cuxac-d’Aude|Fleury|Sigean|Port-la-Nouvelle|La Palme|Leucate|Lézignan-Corbières|Argeliers|Mirepeisset|Quarante|Capestang|Béziers|Creissan|Maureilhan'.split('|');
+// https://geo.api.gouv.fr/epcis/241100593/communes?fields=nom,code — 16 décembre 2026
+const towns=[
+  "Argeliers",
+  "Armissan",
+  "Bages",
+  "Bizanet",
+  "Bize-Minervois",
+  "Caves",
+  "Coursan",
+  "Cuxac-d'Aude",
+  "Fleury",
+  "Ginestas",
+  "Gruissan",
+  "La Palme",
+  "Leucate",
+  "Mailhac",
+  "Marcorignan",
+  "Mirepeisset",
+  "Montredon-des-Corbières",
+  "Moussan",
+  "Narbonne",
+  "Névian",
+  "Port-la-Nouvelle",
+  "Ouveillan",
+  "Peyriac-de-Mer",
+  "Portel-des-Corbières",
+  "Pouzols-Minervois",
+  "Raissac-d'Aude",
+  "Roquefort-des-Corbières",
+  "Saint-Marcel-sur-Aude",
+  "Saint-Nazaire-d'Aude",
+  "Sainte-Valière",
+  "Sallèles-d'Aude",
+  "Salles-d'Aude",
+  "Sigean",
+  "Treilles",
+  "Ventenac-en-Minervois",
+  "Villedaigne",
+  "Vinassan"
+];
 const useClass=(s,cls)=>s.replace(/<body\b([^>]*)>/i,(_,attrs)=>'<body'+(/\bclass="/.test(attrs)?attrs.replace('class="','class="'+cls+' '):attrs+' class="'+cls+'"')+'>');
 function groupReviews(html,t){
  const start='<div class="google-reviews google-reviews--full">';
