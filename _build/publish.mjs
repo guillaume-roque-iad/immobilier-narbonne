@@ -78,7 +78,13 @@ function profile(source,origin){
  person.sameAs=[...new Set([...person.sameAs,local,'https://www.immodvisor.com/professionnels/mandataire-immobilier/pro/iad-france-guillaume-roque-17492'])];
  agent.sameAs=person.sameAs;
  agent.hasMap=local;
- agent.areaServed=towns.map(name=>({'@type':'City',name}));
+ // Centre communal de Quarante, GeoJSON [longitude, latitude].
+ // https://geo.api.gouv.fr/communes/34226?fields=nom,code,centre
+ agent.areaServed=[
+   {'@type':'GeoCircle',geoMidpoint:{'@type':'GeoCoordinates',latitude:43.353,longitude:2.9881},geoRadius:30000},
+   {'@type':'AdministrativeArea',name:"Communauté d'agglomération du Grand Narbonne"},
+   ...towns.map(name=>({'@type':'City',name}))
+ ];
  agent.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(d=>'https://schema.org/'+d),opens:'09:00',closes:'19:00'};
  website.publisher={'@id':agent['@id']};website.inLanguage=['fr-FR','en-GB','es-ES'];
  return [person,agent,org,website];
