@@ -13,7 +13,7 @@ for(const [id,town] of Object.entries(towns)){
   if(!data)continue;
   const [n,price,rate,area]=data.all;
   const [q1,q3]=data.middle;
-  values[id+type]={n,price,rate,area,q1,q3,total,land:series._land[town],r1:series._rateQuartiles[town+" "+type]?.[0],r3:series._rateQuartiles[town+" "+type]?.[1],p23:data.years[0][1],p24:data.years[1][1],p25:data.years[2][1],n23:data.years[0][0],n24:data.years[1][0],n25:data.years[2][0]};
+  values[id+type]={n,price,rate,area,q1,q3,total,land:type==='M'?series._land[town]:undefined,r1:series._rateQuartiles[town+" "+type]?.[0],r3:series._rateQuartiles[town+" "+type]?.[1],p23:data.years[0][1],p24:data.years[1][1],p25:data.years[2][1],n23:data.years[0][0],n24:data.years[1][0],n25:data.years[2][0]};
  }
 }
 const slugs={N:'narbonne',C:'carcassonne',L:'lezignan',Q:'quarante',S:'saint-chinian',P:'saint-pons'};

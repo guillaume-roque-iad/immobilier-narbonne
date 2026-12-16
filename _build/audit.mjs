@@ -43,6 +43,7 @@ function validateFacts(f,raw){
   }
   const k=town+' '+({House:'M',Casa:'M',Maison:'M',Appartement:'A',Piso:'A',Flat:'A'})[type];
   if(keys.includes(k)){
+   if(type==='Appartement'&&/terrain/i.test(cells.at(-1)))throw Error('DVF terrain appartement '+f);
    const [n,p,r]=series[k].all;
    if(+cells[2]!==n||nums(cells[3])[0]!==p||nums(cells.at(-1))[0]!==r||
       (cells.length===7&&nums(cells[4]).join()!==series[k].middle.join()))throw Error('DVF '+f+' '+cells);
