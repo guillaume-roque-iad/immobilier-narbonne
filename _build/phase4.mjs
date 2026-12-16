@@ -1,3 +1,4 @@
+import {guideHub} from "./phase4/hub.mjs";
 import fs from 'node:fs';
 const date='2026-12-16';
 const file=url=>url.slice(1)+(url.endsWith('/')?'index.html':'.html');
@@ -55,7 +56,6 @@ export function phase4({root,read,write,origin}){
  const base=hub+'article-beziers';
  const template=read(file(base));
  let sitemap=read('sitemap.xml');
- const entries=[];
  for(const key of ['fees','gain','mandate','energy']){
   const {slug,title,desc,blocks,sources:codes}=get(key);
   const route=hub+slug,url=origin+route;
@@ -84,11 +84,9 @@ export function phase4({root,read,write,origin}){
    .replaceAll(base,route).replace('</head>',css+'</head>');
   if(/\/(?:en\/advice|es\/consejos)\/beziers/.test(html))throw Error('Unpublished translation '+slug);
   save(route,html,{title,desc,faq,fresh:true});
-  entries.push('<li>'+link(route,title)+'</li>');
   const alts=['fr','x-default'].map(lang=>`<xhtml:link rel="alternate" hreflang="${lang}" href="${url}"/>`).join('');
   sitemap=sitemap.replace('</urlset>',`  <url><loc>${url}</loc><lastmod>${date}</lastmod>${alts}</url>\n</urlset>`);
  }
- save(hub,read(file(hub)).replace('<section class="clist">','<section class="local-insight"><h2>Frais, fiscalité, mandat et DPE</h2><ul>'+entries.join('')+'</ul></section><section class="clist">'));
  for(const slug of ['honoraires-mandataire-narbonne','vendre-bien-succession-narbonne','estimation-bien-immobilier-divorce-narbonne']){
   const route=hub+slug;
   save(route,read(file(route)).replace(/(<p class="guide-dates">.*?)<\/p>/s,'$1 · '+stamp+'</p>')
@@ -125,5 +123,6 @@ export function phase4({root,read,write,origin}){
   const line=name.startsWith('en/')?'Independent commercial agent (EI) — RSAC Narbonne 512 124 215 · Professional licence CPI 7702 2018 000 028 002 held by iad France':name.startsWith('es/')?'Agente comercial (EI) — RSAC Narbonne 512 124 215 · Tarjeta profesional CPI 7702 2018 000 028 002 de iad France':'Agent commercial EI — RSAC Narbonne 512 124 215 · Carte professionnelle CPI 7702 2018 000 028 002 détenue par iad France';
   write(name,html.replace('</footer>','<p class="fleg">'+line+'</p></footer>'));
  }
+ guideHub({read,save,origin,file,main,link,css,box,p,question,stamp,hub});
  write('sitemap.xml',sitemap.replace(/<url><loc>(.*?)<\/loc>(?:<lastmod>.*?<\/lastmod>)?/g,(s,u)=>changed.has(u)?'<url><loc>'+u+'</loc><lastmod>'+date+'</lastmod>':s));
 }

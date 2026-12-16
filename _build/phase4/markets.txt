@@ -1,0 +1,173 @@
+beziers|Béziers A,Béziers M
+Béziers, que change la surface dans le prix au m² ?
+À Béziers, les appartements de moins de 60 m² et ceux de 60 m² ou plus ont des prix médians au mètre carré différents. Pour un studio, prendre la médiane de tous les logements de la ville mélange deux marchés de taille très différente.
+# Pourquoi isoler les petites surfaces ?
+Sur les 2 467 ventes d’appartements retenues entre 2023 et 2025, 1 325 concernent moins de 60 m². Leur médiane atteint 1 808 €/m². Pour les 1 142 autres, elle atteint 1 429 €/m². Le seuil de 60 m² sert ici à tester la sensibilité du résultat au choix de surface. Il ne définit aucune catégorie officielle.
+Le même découpage donne une lecture différente pour les maisons biterroises. Les 124 petites maisons ressortent à 2 201 €/m² et les 1 245 plus grandes à 2 233 €/m². Appliquer aux maisons le différentiel relevé sur les appartements conduirait donc à un raisonnement fragile.
+# Comment choisir une référence avenue du Président-Wilson ?
+Le fichier comporte 66 appartements vendus sous le libellé de cette avenue. Cela donne un point de départ pour rechercher des références, sans faire d’une avenue entière un ensemble homogène. Sur une carte, repérez le tronçon de rue, puis sélectionnez les adresses qui ont un accès et un environnement proches de votre immeuble.
+Lors de la visite, comparez une pièce sur rue avec une pièce sur cour. Relevez l’étage, la présence d’un ascenseur et les travaux des parties communes. Demandez ensuite si le prix de référence comprend du stationnement. Si ces renseignements manquent, gardez la vente comme contexte et cherchez une autre référence pour fixer votre offre.
+# Que retenir pour une maison route de Corneilhan ?
+Ne partez pas du tableau des appartements. Dessinez sur le plan le passage depuis la rue, la partie accessible aux véhicules et l’emplacement des annexes. Une dépendance qui accompagne une maison peut être incluse dans le prix de la mutation, même si sa surface ne figure pas dans le dénominateur retenu ici. Une visite doit éclaircir cet écart avant tout ajustement.
+# Quel budget garder pour une deuxième visite à Béziers ?
+Pour les appartements, les deux quartiles de prix se situent à 65 000 € et 121 750 €. Pour les maisons, ils atteignent 155 000 € et 250 600 €. Ces intervalles décrivent le milieu de chaque série. Un appartement affiché au-dessus du dernier repère peut mériter une visite si vous recherchez une surface peu représentée dans l’échantillon.
+Reprenez les derniers comptes du bâtiment avec le <a href="/conseils/acheter-appartement-copropriete-narbonne">guide de lecture des documents de copropriété</a>. Distinguez le montant de l’achat de ce que vous aurez à financer après la remise des clés.
+? Quel prix retenir pour un grand appartement à Béziers ?|Le sous-ensemble de 60 m² ou plus constitue un premier repère à 1 429 €/m². Resserrez ensuite la recherche par surface, adresse et caractéristiques de l’immeuble.
+carcassonne|Carcassonne M,Carcassonne A
+Carcassonne, comment lire les ventes de maisons et d’appartements ?
+À Carcassonne, les maisons et les appartements sont presque aussi nombreux dans l’échantillon. Leurs surfaces diffèrent pourtant fortement. Pour décider si une référence est utile, commencez par vérifier le type de logement et la surface bâtie enregistrée.
+# Pourquoi voit-on deux nombres pour les maisons ?
+Le baromètre historique du site indique 1 169 maisons et 1 125 appartements entre 2023 et 2025. En reprenant les fichiers publics et le filtre décrit ici, je retrouve 1 167 maisons et 1 125 appartements. Le prix médian des maisons reste de 148 200 €. Pour les maisons, le baromètre compte 441 ventes en 2023, 364 en 2024 et 364 en 2025. Avec le présent filtre, je retrouve 441, 363 et 363 ventes. L’écart de deux observations n’est pas attribué à une cause précise faute d’avoir rapproché les anciennes lignes une par une.
+Pour retrouver la première série, consultez le <a href="/conseils/barometre-immobilier-narbonne-minervois">baromètre d’origine et sa méthode</a>. Pour reproduire les chiffres de cette page, utilisez la sélection indiquée sous le tableau. Ne cumulez jamais ces deux décomptes.
+# Pourquoi la rue Auger-Gaillard compte dans la lecture des appartements
+Le libellé de cette rue apparaît dans 121 ventes d’appartements retenues. Pour tester son poids, on peut recalculer la médiane sans ces observations. Il reste 1 004 appartements à 1 263 €/m², contre 1 253 €/m² avec cette rue. Ce contrôle mesure la sensibilité de la statistique à ce groupe de ventes. Il ne donne pas une estimation de la rue.
+Pour un appartement rue de Verdun, repérez plutôt les accès comparables, l’étage, les pièces sur cour et le niveau des charges. Demandez les documents de l’immeuble avant d’utiliser un prix qui paraît bas. La présence d’un chantier déjà chiffré mérite une ligne à part dans votre comparaison.
+# Maison ou appartement pour un même budget ?
+La surface bâtie médiane des maisons retenues atteint 91 m², celle des appartements 55 m². Comparer les seuls montants médians reviendrait à ignorer cet écart de surface. Établissez deux listes distinctes, puis chiffrez ce qui serait à financer après la signature dans chaque cas.
+# Comment confronter deux maisons de la couronne de Carcassonne ?
+Les quartiles des prix de maisons sont de 115 000 € et 196 600 €. L’intervalle est large. Pour une maison proche du premier repère, faites détailler l’état du toit et du chauffage. Pour une autre proche du second, vérifiez ce qui a réellement été rénové. Une même intervention prévue dans les deux budgets peut coûter différemment selon la facilité d’accès.
+Pour élargir votre recherche, comparez les <a href="/conseils/article-aude">ventes de maisons dans les autres communes de l’Aude</a> en gardant la même période.
+? Le chiffre de 148 200 € donne-t-il la valeur de ma maison ?|Il situe le milieu des ventes retenues à Carcassonne. Vérifiez le terrain, la rue et les travaux de votre bien avant de proposer un prix.
+pezenas|Pézenas M,Pézenas A
+Pézenas, comparer un appartement du centre et une maison
+À Pézenas, le nombre de ventes d’appartements est proche de celui des maisons dans la sélection sur trois ans. La surface médiane des deux catégories diffère de 29 m². Cette différence aide à comprendre pourquoi un budget d’achat se compare difficilement à partir du seul prix global.
+# Le seuil de 60 m² change-t-il la lecture ?
+Les 167 ventes d’appartements se répartissent presque à égalité. Les 84 logements de moins de 60 m² ressortent à 1 979 €/m². Les 83 autres atteignent 1 868 €/m². Ce découpage permet de confronter un petit appartement et un logement familial tout en gardant visibles les effectifs de chaque groupe.
+Pour une recherche autour du cours Jean-Jaurès, commencez par dessiner le chemin entre le lieu de stationnement et l’entrée. Montez jusqu’à l’appartement avec les contraintes d’un déménagement en tête. Identifiez l’accès à une cour, puis demandez qui peut réellement l’utiliser. Deux plans de surface comparable peuvent avoir des circulations très différentes.
+# Examiner les ventes sans confondre adresse et immeuble
+Treize ventes d’appartements apparaissent sous le libellé rue Anatole-France. Lorsqu’on les retire du calcul, la médiane des 154 autres appartements ressort à 1 932 €/m². Cette comparaison ne mesure pas une prime de rue. Elle indique seulement à quel point le résultat dépend des adresses retenues.
+# Que comparer pour une maison à Pézenas ?
+Les maisons présentent une surface bâtie médiane de 88 m². Une maison proche de cette surface avec garage indépendant ne s’analyse pas comme un appartement de même superficie avec un simple droit de passage. Demandez le plan des annexes et vérifiez si le véhicule entre effectivement. Relevez également l’emplacement des chambres par rapport aux pièces donnant sur l’extérieur.
+# Quand le budget permet-il de comparer les deux types de logement ?
+À Pézenas, le troisième quartile des appartements atteint 164 100 € et le premier quartile des maisons 155 165 €. Les deux intervalles centraux se recoupent donc. Pour un projet dans cette zone de prix, demandez à voir le plan des deux biens avant de retenir celui qui offre la plus grande surface.
+Dessinez le chemin de la cuisine à la table extérieure et de la rue au rangement des vélos. Si vous élargissez la recherche, le <a href="/conseils/immobilier-aude-herault">comparatif de budgets entre Aude et Hérault</a> permet de changer de commune en gardant une surface identique.
+? Pourquoi le repère du guide Aude-Hérault diffère-t-il ?|Le comparatif régional présente une série annuelle pour 2025. Le tableau de cette page rassemble trois années avec un filtre propre. Comparez les périodes et le périmètre avant les montants.
+saint-chinian|Saint-Chinian M
+Maison à Saint-Chinian, ce que disent les ventes de 2023 à 2025
+À Saint-Chinian, les 89 maisons retenues sur trois ans ont une surface bâtie médiane de 80 m². La médiane du prix total atteint 127 000 €. Ces deux valeurs ne décrivent pas forcément une même maison.
+# Pourquoi garder trois années de ventes ?
+Pour 2025 seulement, le filtre retient 32 ventes de maisons à 1 471 €/m². Sur trois ans, la médiane atteint 1 606 €/m². La première série fait partie de la seconde. Les comparer comme deux périodes indépendantes créerait une impression d’évolution que les données ne permettent pas d’établir.
+Le sous-ensemble de moins de 60 m² ne compte que 16 maisons sur trois ans. Je ne publie pas de médiane pour ce groupe trop restreint au regard du seuil éditorial de cette analyse. Pour une petite maison du bourg, recherchez les ventes proches sur la carte et examinez leur configuration avant de retenir un montant.
+# Quelle comparaison pour une maison rue des Récollets ?
+Sept ventes de maisons sont enregistrées sous ce libellé. Retirer ces observations laisse 82 ventes et une médiane à 1 616 €/m². Ce test montre qu’il est possible de vérifier la dépendance de la série à une rue sans publier un prix de rue sur quelques mutations.
+Visitez à pied le parcours entre le stationnement et le logement. Si le rez-de-chaussée sert de remise, demandez quelle surface est réellement utilisée pour habiter et comment s’organisent les étages. Une terrasse accessible depuis la cuisine et une terrasse accessible par les chambres n’ont pas le même usage. Relevez ce détail avant d’écarter un bien en raison de son prix.
+# Comment documenter une maison avec jardin ?
+Localisez chaque parcelle sur le plan et demandez ce qui sera compris dans la vente. Précisez si le jardin communique directement avec la maison. Gardez cette information à côté de la surface bâtie afin que le prix au mètre carré ne fasse pas disparaître l’intérêt ou la contrainte de cet extérieur.
+# Pourquoi ne trouve-t-on pas de prix d’appartement à Saint-Chinian ?
+Seules deux ventes d’appartements passent le filtre sur les trois années. Elles ne suffisent pas à caractériser ce type de bien. Les maisons, elles, présentent des prix allant de 70 000 € au premier quartile à 190 000 € au troisième. Il serait imprudent de transposer ces repères à un appartement au-dessus d’un commerce.
+Si vos alternatives incluent une maison de village ailleurs, le guide de <a href="/conseils/article-saint-pons">Saint-Pons-de-Thomières</a> permet de comparer les effectifs et les surfaces avant d’organiser le déplacement.
+? Puis-je utiliser une vente de Saint-Pons à la place ?|Gardez-la comme comparaison territoriale. Pour un avis sur Saint-Chinian, constituez d’abord un dossier de maisons vendues dans la commune.
+saint-pons|Saint-Pons-de-Thomières M
+Saint-Pons-de-Thomières, lire les prix des maisons avant travaux
+La sélection de Saint-Pons-de-Thomières regroupe 74 ventes de maisons. Le prix médian atteint 59 893,50 € et la surface bâtie médiane 68,5 m². Avant d’en déduire un budget d’installation, examinez les surfaces réellement utilisables et les travaux nécessaires.
+# Que peut-on lire sur une année isolée ?
+En 2025, 29 mutations seulement passent le filtre. C’est moins que le seuil de 30 observations retenu pour publier une médiane locale dans ce dossier. Le tableau rassemble donc les trois années complètes. Sur les 74 ventes, 47 concernent au moins 60 m². Pour ces 47 maisons, le prix médian au mètre carré ressort à 712 €.
+Ce sous-ensemble ne dit rien du coût de remise en état. Demandez des devis séparés pour la couverture, les menuiseries et le chauffage quand ces postes sont à reprendre. N’imputez pas automatiquement à une maison tous les travaux relevés dans une autre.
+# De la route de Narbonne à la rue du Barry
+Six maisons retenues portent le libellé route de Narbonne. Sans elles, les 68 restantes donnent une médiane à 807 €/m². Pour une visite rue du Barry, ne convertissez pas cet écart en décote. Vérifiez l’accès de l’entreprise qui devra intervenir, la largeur des passages et la possibilité de déposer les matériaux près de l’entrée.
+Parcourez aussi chaque niveau en notant où se trouvent l’eau, les sanitaires et le chauffage. En cas de pièces en enfilade, dessinez le trajet entre les chambres et la salle d’eau. Les travaux nécessaires pour rendre le plan confortable dépendent de ce trajet autant que de la taille des pièces.
+# Comment comparer deux devis avec le prix d’achat ?
+Écrivez pour chaque maison le montant demandé, les travaux chiffrés et les postes restant à expertiser. Une ligne encore inconnue doit rester visible. Sollicitez une seconde visite avec une entreprise si l’accès à la couverture ou à une cave n’a pas été possible.
+# Quel dossier préparer pour une maison de village ?
+À Saint-Pons, les prix de maisons atteignent 38 000 € au premier quartile et 93 000 € au troisième. Pour comparer une maison à reprendre et une autre déjà aménagée, vérifiez combien de niveaux séparent les chambres de la cuisine, quelles pièces sont accessibles depuis la rue et où passent les réseaux. Reportez les travaux correspondants sur un plan par étage.
+Les 14 appartements retenus sur trois ans sont trop peu nombreux pour publier une médiane. Le <a href="/conseils/article-herault-hauts-cantons">comparatif des Hauts Cantons</a> garde les séries de chaque commune séparées.
+? Pourquoi ne pas donner un prix par rue ?|Le faible nombre de mutations laisse trop d’incertitude sur le type et l’état des biens. Le repère communal doit être complété par des références individuelles comparables.
+sete|Sète A,Sète M
+Sète, comparer les appartements sans extrapoler au bassin de Thau
+À Sète, les appartements représentent 2 706 ventes dans cette sélection, contre 324 maisons. Le prix médian d’un appartement atteint 150 000 €. Le calcul concerne la seule commune de Sète et ne sert pas de moyenne pour les autres communes du bassin de Thau.
+# Quelle différence entre petites et grandes surfaces ?
+Les 1 754 appartements de moins de 60 m² se situent à 3 564 €/m² en médiane. Pour les 952 de 60 m² ou plus, le résultat est de 3 020 €/m². Ce découpage aide à comprendre la médiane communale, sans attribuer tout l’écart à la seule superficie.
+Si vous visitez un logement près du boulevard Joliot-Curie, demandez sur quoi donnent effectivement les fenêtres des pièces principales. Une photographie prise depuis l’extrémité du balcon peut montrer une perspective différente de celle que l’on voit depuis la table. Photographiez les mêmes points de vue dans les logements comparés avec l’accord du vendeur.
+# Le poids des ventes boulevard Joliot-Curie
+Le libellé du boulevard apparaît dans 138 ventes d’appartements. Si on les écarte, la médiane des 2 568 restantes atteint 3 325 €/m². Cette expérience ne calcule pas un supplément pour la vue, la plage ou une orientation. Ces qualités demandent une vérification à l’adresse.
+# Appartement avec parking ou maison ?
+Pour l’appartement, testez la manœuvre dans la place proposée et vérifiez son identification sur les documents. Pour la maison, refaites le trajet depuis le lieu où vous laisserez habituellement le véhicule. Vérifiez les marches et les accès de livraison. Un prix total plus élevé peut comprendre une annexe que le calcul au mètre carré ne distingue pas.
+# Quel écart entre deux budgets d’appartement à Sète ?
+Du premier au troisième quartile, les prix des appartements vont de 110 000 € à 216 950 €. Les maisons se situent entre 290 000 € et 543 000 € sur le même indicateur. Un budget proche du haut de la première plage ne permet donc pas de déduire une surface de maison à partir du prix au mètre carré des appartements.
+Pour une recherche qui inclut aussi Narbonne, reprenez le <a href="/conseils/immobilier-aude-herault">calcul à surface constante entre les deux départements</a> et ajoutez séparément les coûts du stationnement et des travaux documentés.
+? Puis-je utiliser la médiane de Sète pour une autre ville de Thau ?|Non. Identifiez d’abord la commune et le type de logement. Une comparaison autour du bassin ne remplace pas les ventes de l’adresse étudiée.
+minervois|Bize-Minervois M,Olonzac M,Rieux-Minervois M
+Minervois, comparer Bize, Olonzac et Rieux sans moyenne artificielle
+Les médianes de maisons sont très différentes à Bize-Minervois, Olonzac et Rieux-Minervois. Pour garder la géographie et le poids de chaque échantillon visibles, cette comparaison sépare les trois communes et ne calcule aucun prix moyen du Minervois.
+# Trois points de départ pour une recherche de maison
+Le montant médian atteint 169 000 € à Bize-Minervois, 125 500 € à Olonzac et 113 200 € à Rieux-Minervois. Les surfaces bâties médianes suivent un ordre différent. Elles atteignent respectivement 95,5 m², 86,5 m² et 90 m². La taille ne suffit donc pas à lire les écarts entre ces séries.
+À Olonzac, 67 ventes concernent des maisons d’au moins 60 m². Leur médiane est de 1 613 €/m². En gardant ce même seuil, on trouve 1 896 €/m² sur 60 ventes à Bize et 1 111 €/m² sur 87 ventes à Rieux. Le filtre resserre la comparaison mais ne transforme pas ces maisons en biens équivalents.
+# Pourquoi contrôler les libellés de la carte ?
+À Rieux-Minervois, 23 ventes portent le libellé « Le Village ». Repérez la parcelle avant d’associer cette désignation à votre rue. À Bize, sept observations portent le nom de l’impasse de la Tindello. À Olonzac, cinq sont rattachées à la cité Le Mondas. Aucune de ces indications n’autorise un prix par rue.
+# Mettre les trois visites sur une même grille
+Pour un projet de résidence principale, partez de chaque bien à l’heure de votre déplacement habituel. Notez le trajet réellement effectué, l’accès au garage et la position des pièces de vie par rapport à la cour. Pour une maison avec remise séparée, localisez les deux bâtiments et vérifiez quelles parcelles sont proposées ensemble. Gardez les prix des communes sur des lignes distinctes.
+# Une année suffit-elle pour Bize-Minervois ?
+À Bize, aucune des années étudiées ne compte à elle seule 30 ventes de maisons retenues. À Olonzac, seule 2025 atteint ce seuil. À Rieux, 2023, 2024 et 2025 l’atteignent. Un classement des trois communes pour la seule année 2025 oublierait donc une partie de votre recherche.
+Sur les trois ans, les intervalles centraux de prix se recoupent. Le premier quartile de Bize atteint 106 000 € et le troisième de Rieux 160 000 €. Une maison précise à Rieux peut ainsi être plus chère qu’une autre à Bize, malgré l’ordre des médianes. Pour un autre point de comparaison, consultez les <a href="/conseils/article-lezignan">ventes de Lézignan-Corbières</a>.
+? Pourquoi ne pas regrouper toutes les ventes du Minervois ?|Le résultat dépendrait des communes incluses et de leur poids. Ces trois échantillons identifiés permettent de voir quelle série correspond à votre projet.
+herault-hauts-cantons|Bédarieux A,Lamalou-les-Bains A,Saint-Chinian M,Saint-Pons-de-Thomières M
+Hauts Cantons de l’Hérault, derrière un même prix deux logements différents
+À Bédarieux comme à Lamalou-les-Bains, le prix médian des appartements retenus atteint 50 000 €. Pourtant, la surface bâtie médiane atteint 64 m² à Bédarieux et 24 m² à Lamalou. C’est précisément le cas où une comparaison par budget seul peut tromper.
+# Quelle influence a une résidence sur le résultat ?
+À Lamalou, 52 des 128 ventes d’appartements portent le libellé « Rés Plein Soleil ». Sans ce groupe, les 76 ventes restantes ressortent à 2 035 €/m², contre 2 229 €/m² pour toute la sélection. Cette différence indique la sensibilité du résultat à un ensemble d’adresses. Elle ne démontre ni rentabilité ni qualité particulière.
+À Bédarieux, 69 appartements atteignent au moins 60 m². Leur médiane est de 746 €/m². Le même filtre laisserait seulement 15 appartements à Lamalou. Je ne publie donc pas de médiane pour ce dernier sous-ensemble.
+# Pourquoi séparer Saint-Chinian et Saint-Pons ?
+Pour les maisons, le prix médian est de 127 000 € à Saint-Chinian et de 59 893,50 € à Saint-Pons-de-Thomières. Dans la première commune, la surface bâtie médiane est de 80 m². Dans la seconde, elle est de 68,5 m². Cette comparaison porte sur deux marchés communaux et ne fournit aucun prix général des Hauts Cantons.
+# Préparer un circuit de visites utile
+Si vous hésitez entre un petit appartement à Lamalou et une surface plus grande à Bédarieux, dessinez l’emplacement des couchages et du rangement avant de vous déplacer. Pour une maison à Saint-Pons ou à Saint-Chinian, notez séparément les pièces chauffées, les remises et les accès depuis la rue. Un même budget peut recouvrir des usages qui n’ont rien de commun.
+# Que demander avant de réserver une visite à Lamalou ?
+Les prix médians des appartements sont identiques dans les deux communes étudiées, mais le troisième quartile atteint 79 000 € à Lamalou et 65 000 € à Bédarieux. Demandez la surface de la pièce principale et un plan indiquant les ouvertures. Repérez la place qui restera pour circuler une fois le mobilier installé.
+Si l’objectif devient une maison, changez de série. Les fiches de <a href="/conseils/article-saint-chinian">Saint-Chinian</a> et de <a href="/conseils/article-saint-pons">Saint-Pons-de-Thomières</a> détaillent les limites d’une comparaison tirée d’une seule année.
+? Peut-on appliquer ces chiffres à un village voisin ?|Non. Les quatre séries sont circonscrites aux communes et types de biens du tableau. Consultez les ventes de la commune envisagée avant de la comparer.
+quartiers-narbonne|Narbonne A,Narbonne M
+Quartiers de Narbonne, comment comparer la ville et la plage ?
+Un appartement à Narbonne-Plage et un appartement près des Halles figurent dans la même série communale. Avant de choisir entre le Bourg, la Cité et le littoral, mesurez ce que le périmètre et la taille des logements changent dans votre comparaison.
+# Quelle place tient la plage dans le chiffre communal ?
+Dans les données retenues, 101 ventes d’appartements portent le libellé « AV DU LANGUEDOC (PLAGE) ». Si on retire uniquement cette voie, il reste 1 930 ventes et le prix médian passe de 2 221 à 2 176 €/m². Ce test ne retire pas toutes les autres rues de Narbonne-Plage. Il ne mesure donc ni le prix du centre ni une prime de proximité de la mer.
+Pour comparer deux biens côté plage, partez de chaque entrée d’immeuble et parcourez à pied le trajet réel vers le front de mer. Notez les traversées, le stationnement, le rangement et l’utilisation de la terrasse à l’heure où vous y serez. Vérifiez ce que vous pourrez faire hors saison en consultant les horaires des services dont vous dépendez.
+# Comment comparer le Bourg et la Cité ?
+Choisissez une destination commune, par exemple les Halles. Depuis chaque logement, testez le parcours avec des courses et repérez où vous franchissez le canal de la Robine. Faites aussi le trajet depuis le lieu où vous laisserez la voiture. Un plan de quartier ne montre ni les escaliers de l’immeuble ni le bruit dans la chambre, fenêtres ouvertes.
+Constituez ensuite deux listes d’appartements de taille proche. Dans la commune, les 1 365 appartements de moins de 60 m² ressortent à 2 334 €/m² contre 2 000 €/m² pour les 666 autres. Si les références du Bourg sont surtout petites et celles de la Cité plus grandes, la comparaison mélange surface et emplacement.
+# Quelles références garder aux Roches Grises ?
+Pour une maison, repartez de la série des maisons. Examinez sur place la pente entre portail et entrée, l’accès au garage et la partie du jardin réellement utilisable. Gardez une colonne pour chaque point non vérifié. Un prix signé sans description de l’extérieur renseigne sur la transaction mais laisse cette question ouverte.
+# Comment conserver une comparaison vérifiable ?
+Pour chaque quartier visité, notez l’adresse de départ, la destination choisie et le trajet effectué. Associez aux annonces les ventes du même périmètre et notez la date à laquelle vous les avez consultées. Si une vente ne peut pas être localisée avec assez de précision, gardez-la uniquement dans votre dossier communal.
+Le <a href="/conseils/combien-vaut-maison-narbonne">guide de sélection des ventes comparables</a> explique comment départager des références proches lorsque l’état des biens est mal documenté.
+? Peut-on en déduire un prix par quartier ?|Non. Une série par quartier demanderait des limites cartographiques explicites, la même période et des volumes suffisants par type de logement. Ici, les médianes portent sur la commune ou sur les sous-ensembles décrits.
+initial|Narbonne M
+Comment fixer le premier prix de sa maison à Narbonne ?
+Avant de publier une annonce, partez des maisons réellement vendues à Narbonne. Pour choisir le montant à afficher, confrontez ensuite ces références à ce que les acheteurs pourront visiter au même budget et aux caractéristiques que vous pourrez documenter.
+# Que vaut la référence communale pour votre surface ?
+La surface médiane des maisons retenues est de 89 m². Si votre maison est plus grande, multiplier sa surface par 2 699 €/m² suppose que chaque mètre supplémentaire se valorise de la même façon. Or les 926 ventes de maisons d’au moins 60 m² présentent une médiane de 2 594 €/m². Même ce groupe réunit des surfaces très différentes.
+Commencez par rechercher des ventes proches de votre adresse et de votre surface. À Narbonne-Plage, isolez les maisons proches du littoral avant de comparer avec le reste de la commune. Autour des Halles, vérifiez comment on accède à la maison pour déposer des courses ou stationner. Ces observations vous aideront à expliquer le choix de chaque référence.
+# Comment passer des ventes à une fourchette ?
+Sur une feuille, inscrivez pour chaque maison son prix signé, sa date, sa surface et le terrain. Ajoutez ce que vous savez du garage, de l’état et de la distribution. Écartez une vente groupée si vous ne pouvez pas isoler le montant de la maison. Gardez les références qui encadrent le mieux votre bien et expliquez les différences sans appliquer de coefficient arbitraire.
+Si le devis couvre à la fois la remise en état et des améliorations de confort, séparez les postes. L’acheteur peut avoir un projet différent du vôtre. Lorsque le dossier ne permet pas de distinguer les travaux réalisés des travaux prévus, cela ralentit la comparaison. Joignez les factures utiles au dossier de visite.
+# Quel montant inscrire sur l’annonce ?
+Confrontez la fourchette obtenue aux annonces concurrentes en distinguant le prix demandé du prix signé. Pour chaque alternative, notez ce qui pourrait justifier de choisir votre maison. Si la seule justification du montant est votre futur budget d’achat, reprenez le dossier avec un conseiller avant publication.
+Vérifiez enfin le calcul du montant qui vous reviendrait une fois les honoraires éventuels et le prêt soldés. Demandez les montants à la banque et au professionnel concerné. Votre budget personnel sert à décider si vous pouvez vendre dans ces conditions.
+# Quelle place donner à la dispersion des prix ?
+À Narbonne, la moitié centrale des prix des maisons se situe entre 172 500 € et 300 000 € au sens des quartiles. L’intervalle communal est trop large pour fixer directement votre prix. Comparez votre dossier avec les références retenues dans votre rue et expliquez les différences à l’aide du plan et des factures. Le <a href="/conseils/combien-vaut-maison-narbonne">guide des ventes comparables</a> détaille ce tri.
+? Faut-il reprendre la médiane de 228 000 € ?|Elle partage les ventes de maisons retenues à Narbonne en deux moitiés. Seules des références proches de votre maison peuvent justifier son prix de lancement.
+aude|Narbonne M,Carcassonne M,Lézignan-Corbières M
+Prix des maisons dans l’Aude, quelle commune comparer ?
+Pour situer une maison dans l’Aude, commencez par sa commune. Dans la sélection DVF de 2023 à 2025, la maison médiane en prix atteint 228 000 € à Narbonne, 150 000 € à Lézignan-Corbières et 148 200 € à Carcassonne. Les données permettent de comparer des ventes, sans présumer de la valeur de votre adresse.
+# Narbonne et Lézignan, que change le choix de la commune ?
+Les deux séries présentent la même surface bâtie médiane de 89 m². L’écart de 78 000 € entre les prix médians ne s’explique donc pas par une différence de surface médiane. Cela ne permet pas non plus de l’attribuer entièrement à l’emplacement. Les parcelles, les dates de vente, l’état des maisons et la répartition des surfaces peuvent différer.
+Pour une recherche autour de Narbonne, séparez les adresses du littoral de celles proches de votre trajet quotidien. À Lézignan, vérifiez le parcours depuis la maison jusqu’à la gare ou jusqu’à l’axe que vous empruntez. Reprenez ensuite les ventes de maisons dont le terrain et les accès correspondent au projet.
+# Les montants voisins de Carcassonne et Lézignan sont-ils interchangeables ?
+En 2025, la sélection comprend 363 maisons à Carcassonne et 127 à Lézignan. Leurs prix médians respectifs sont de 149 300 € et 147 400 €. Un montant voisin peut donc résumer des séries de tailles très différentes. Avant de choisir entre deux adresses, repérez les ventes du même côté de la ville et regardez la distribution des surfaces plutôt que de retenir le seul chiffre central.
+Pour Carcassonne, le <a href="/conseils/article-carcassonne">détail du calcul communal</a> explique pourquoi le nombre de ventes retenues diffère du baromètre historique. Pour <a href="/conseils/article-lezignan">Lézignan-Corbières</a>, vérifiez si les références se rapportent à une maison avec jardin ou à une maison de ville.
+# Comment traiter une maison située dans un village de l’Aude ?
+Pour Bize-Minervois ou Rieux-Minervois, consultez les <a href="/conseils/article-minervois">séries par commune du Minervois</a>. Cherchez une configuration comparable, notamment pour l’accès au garage et la présence de dépendances. Si la sélection locale est trop réduite, élargissez d’abord la période et gardez les références du territoire voisin dans une liste distincte.
+? Peut-on calculer le prix de l’Aude avec ces trois communes ?|Non. Ces ventes concernent seulement trois communes et un seul type de logement. Une valeur départementale demanderait d’inclure les autres communes avec une méthode commune.
+comparables|Narbonne M,Narbonne A
+Combien vaut ma maison à Narbonne ? Choisir les ventes comparables
+Avant d’attribuer une valeur à votre maison, cherchez des ventes dont vous pouvez expliquer les différences avec votre bien. À Narbonne, une mutation proche sur la carte peut inclure une annexe ou porter sur une maison beaucoup plus petite. Voici comment vérifier une référence avant de la retenir.
+# Que vérifier sur la carte des ventes ?
+Repérez votre rue sur la <a href="https://explore.data.gouv.fr/fr/immobilier">carte publique des transactions</a>. Ouvrez les ventes de maisons voisines et relevez pour chacune la date, la valeur foncière, la surface bâtie et les parcelles. En présence de plusieurs bâtiments, vérifiez ce qui a été vendu ensemble. Si vous ne pouvez pas isoler le logement, écartez la référence du calcul principal.
+Au Bourg, suivez le chemin réel entre la porte, le garage et la rue. Un garage accessible uniquement par une autre voie demande une vérification sur place. À Narbonne-Plage, comparez le trajet jusqu’au front de mer et les possibilités de stationnement. Une distance à vol d’oiseau peut masquer un détour important.
+# Pourquoi une petite maison peut-elle fausser le calcul ?
+Dans notre sélection, les 171 maisons de moins de 60 m² affichent un prix médian de 4 057 €/m². Pour les 926 autres, il atteint 2 594 €/m². Ces deux groupes réunissent des adresses et des configurations différentes. On ne peut pas attribuer l’écart à la seule superficie. Pour une maison proche de 90 m², commencez par examiner les surfaces voisines dans le second groupe.
+Recopiez les mesures telles qu’elles figurent dans les documents. La surface bâtie utilisée dans le fichier peut différer de celle annoncée à l’acheteur. Si une véranda ou des combles expliquent l’écart, décrivez-les séparément avant de comparer les prix.
+# Comment départager deux ventes proches ?
+Classez les éléments en trois colonnes sur votre feuille de visite. Inscrivez les caractéristiques certaines, les points à vérifier et les différences qui rendent une vente inutilisable. Pour les travaux, demandez un devis par poste. Évitez de déduire une somme pour une toiture dont l’état à la date de la vente est inconnu.
+Conservez avec votre fourchette la liste des références écartées et la raison de chaque exclusion. Si le retrait d’une seule vente change fortement votre conclusion, recherchez une autre référence ou faites examiner le dossier sur place avant de fixer un montant.
+# Comment présenter les références retenues ?
+Placez en haut de la fiche le prix signé, la date et la source. Ajoutez les éléments vérifiés lors de la visite puis les réserves qui limitent la comparaison. Pour remettre la vente dans son contexte, le <a href="/conseils/article-quartiers-narbonne">guide des quartiers de Narbonne</a> montre comment tester le poids des ventes du littoral dans le chiffre communal.
+? Puis-je diviser le prix médian par la surface médiane ?|Ces deux médianes peuvent correspondre à des ventes différentes. Pour situer un prix au mètre carré, calculez le rapport de chaque vente avant de prendre la médiane des rapports.
