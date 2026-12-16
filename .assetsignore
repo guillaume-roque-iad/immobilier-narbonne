@@ -4,3 +4,6 @@ README.md
 .gitignore
 .git
 .git/**
+
+_build/**
+.github/**

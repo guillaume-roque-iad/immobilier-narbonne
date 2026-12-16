@@ -7,13 +7,13 @@ const digest=x=>createHash('sha256').update(x).digest('hex').slice(0,14);
 const clean=s=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 const attr=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const jsonld=/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
-// Les dates de publication des originaux français précèdent celles des traductions.
-function guidesDate(original){return original && original.slice(0,10)>updated?original:updated}
 function graph(html){
  return [...html.matchAll(jsonld)].flatMap(([,s])=>{const data=JSON.parse(s);return data['@graph']||[data]});
 }
 const local='https://www.google.com/maps?cid=5116106871498769324';
-const updated='2026-12-13';
+// Git ee67776e6 (publication) et b362e1e81 (révision des 33 traductions).
+const translations=JSON.parse(readFileSync(new URL('./translation-dates.json',import.meta.url)));
+const towns='Narbonne|Gruissan|Coursan|Vinassan|Moussan|Cuxac-d’Aude|Fleury|Sigean|Port-la-Nouvelle|La Palme|Leucate|Lézignan-Corbières|Argeliers|Mirepeisset|Quarante|Capestang|Béziers|Creissan|Maureilhan'.split('|');
 const useClass=(s,cls)=>s.replace(/<body\b([^>]*)>/i,(_,attrs)=>'<body'+(/\bclass="/.test(attrs)?attrs.replace('class="','class="'+cls+' '):attrs+' class="'+cls+'"')+'>');
 function groupReviews(html,t){
  const start='<div class="google-reviews google-reviews--full">';
@@ -39,6 +39,7 @@ function profile(source,origin){
  person.sameAs=[...new Set([...person.sameAs,local,'https://www.immodvisor.com/professionnels/mandataire-immobilier/pro/iad-france-guillaume-roque-17492'])];
  agent.sameAs=person.sameAs;
  agent.hasMap=local;
+ agent.areaServed=towns.map(name=>({'@type':'City',name}));
  agent.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(d=>'https://schema.org/'+d),opens:'09:00',closes:'19:00'};
  website.publisher={'@id':agent['@id']};website.inLanguage=['fr-FR','en-GB','es-ES'];
  return [person,agent,org,website];
@@ -56,7 +57,13 @@ function structured(html,{lang,page,origin,nodes,date,t,card}){
  const webpage=old.find(n=>['WebPage','CollectionPage'].includes(n['@type']))||{};
  const blog=old.find(n=>n['@type']==='BlogPosting');
  const articleId=url+'#article';
- const webId=url+'#webpage';
+ const webId=page.route==='/'&&lang!=='fr'?url:url+'#webpage';
+ const visible=clean(html.split('<body').at(-1).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,''));
+ const norm=v=>clean(v).normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCase();
+ for(const entry of [...keep]){
+   if(entry['@type']==='Service')entry.provider=publisher;
+   if(entry['@type']==='FAQPage'&&!entry.mainEntity?.every(q=>q.name&&norm(visible).includes(norm(q.name))))keep.splice(keep.indexOf(entry),1);
+ }
  Object.assign(webpage,{'@type':page.route==='/conseils/'?'CollectionPage':'WebPage','@id':webId,url,name:title,description,author,isPartOf:site,publisher,inLanguage:locale,dateModified:date});
  if(page.route==='/')webpage.about=publisher;
  const picture=card||blog?.image||(page.route==='/'?origin+'/img-guillaume.jpg':null);
@@ -65,7 +72,7 @@ function structured(html,{lang,page,origin,nodes,date,t,card}){
   Object.assign(blog,{'@id':articleId,author,publisher,headline:mainTitle,description,url,inLanguage:locale,dateModified:date,isPartOf:site,image:picture,mainEntityOfPage:{'@type':'WebPage','@id':webId}});
   if(lang!=='fr'){
     blog.translationOfWork={'@id':origin+page.route+'#article'};
-    blog.datePublished=guidesDate(blog.datePublished);
+    blog.datePublished=translations[page.key]?.[lang]?.published||blog.datePublished;
   }
   webpage.mainEntity={'@id':articleId};
   keep.push(blog);
@@ -92,7 +99,7 @@ function structured(html,{lang,page,origin,nodes,date,t,card}){
  return html;
 }
 export function publish({read,write,pagesByRoute,origin,guides}) {
- const nodes=profile(read('index.html'));
+ const nodes=profile(read('index.html'),origin);
  const state=JSON.parse(read('_build/indexing-state.json'));
  const fileFor=r=>r.slice(1)+(r.endsWith('/')?'index.html':'.html');
  const urlset=[];
@@ -111,11 +118,27 @@ export function publish({read,write,pagesByRoute,origin,guides}) {
     const t=(fr,en,es)=>({fr,en,es})[lang], route=page.urls[lang],file=fileFor(route);
     let html=read(file);
     const isGuide=!!page.key;
-    // The localised guides and service pages were first published on 13 December.
-    const revised=isGuide?guides[page.key]?.[lang]?.revised:null;
-    const refreshed=lang!=='fr'||['/','/avis-clients','/prix-immobilier-narbonne','/guillaume-roque','/conseils/'].includes(page.route)
-       ||['article-aude','article-carcassonne','article-delai-vente-narbonne','article-juste-prix','article-quartiers-narbonne','combien-vaut-maison-narbonne','honoraires-mandataire-narbonne','immobilier-aude-herault','investir-narbonne'].includes(page.key);
-    const date=[sourceDate,refreshed?updated:null,revised].filter(Boolean).sort().at(-1);
+    const article=graph(html).find(n=>n['@type']==='BlogPosting');
+    const history=translations[page.key]?.[lang];
+    const published=history?.published||article?.datePublished?.slice(0,10);
+    // Dates éditoriales d'abord. Le suivi Git prend le relais pour les pages sans date.
+    // 809b48efb : catalogue. bd2e14124 : nouveau guide dans le sommaire français.
+    const edited=['/','/acheter'].includes(page.route)?'2026-12-14':
+      page.route==='/conseils/'&&lang==='fr'?'2026-12-16':null;
+    const date=isGuide?(history?.updated||article?.dateModified?.slice(0,10)||published||sourceDate)
+       : [edited,page.route==='/conseils/'&&lang!=='fr'?null:sourceDate,lang!=='fr'?'2026-12-13':null].filter(Boolean).sort().at(-1);
+    if(isGuide){
+      const label=t('Mis à jour le','Updated','Actualizado el');
+      html=html.replace(/ · (?:Mis à jour le|Updated|Actualizado el) <time[^>]*>[^<]*<\/time>/gi,
+        ()=>date&&date>published?' · '+label+' <time datetime="'+date+'">'+new Date(date+'T12:00Z').toLocaleDateString(t('fr-FR','en-GB','es-ES'),{dateStyle:'long',timeZone:'Europe/Paris'})+'</time>':'');
+    }
+    if(lang==='en')html=html.replace(/>Details<\/a>/g,'>Privacy details</a>');
+    if(page.excluded){
+      const url=origin+route;
+      const minimal={'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',url,
+        name:clean(html.match(/<title>(.*?)<\/title>/)[1]),inLanguage:t('fr-FR','en-GB','es-ES'),isPartOf:{'@id':origin+'/#website'}};
+      html=html.replace(jsonld,'').replace('</head>',()=>'<script type="application/ld+json">'+JSON.stringify(minimal).replaceAll('<','\\u003c')+'</script></head>');
+    }
     if(page.route==='/avis-clients'&&lang==='fr')html=html.replace(/(<meta name="description" content=")[^"]+/, '$1Consultez les avis Google et Immodvisor des vendeurs et acheteurs accompagnés à Narbonne, avec les dates de vérification et les sources publiques.');
     if(page.route==='/politique-confidentialite'&&lang==='fr')html=html.replace(/(<meta name="description" content=")[^"]+/, '$1Découvrez comment sont utilisées les informations de vos formulaires, comment exercer vos droits et comment modifier votre choix de cookies.');
     if(!page.excluded){
@@ -176,7 +199,10 @@ export function publish({read,write,pagesByRoute,origin,guides}) {
    if(!loc || !loc.startsWith(origin+'/conseils/'))continue;
    const route=loc.slice(origin.length);
    if(!/^\/conseils\/[a-z0-9-]+$/.test(route) || pagesByRoute.has(route) || indexedRoutes.has(loc))continue;
-   urlset.push('  '+match[0]);
+   const file=fileFor(route),html=read(file);
+   const date=graph(html).find(n=>n['@type']==='BlogPosting')?.dateModified?.slice(0,10)||state[file]?.lastmod;
+   write(file,structured(html,{lang:'fr',page:{route,urls:{fr:route}},origin,nodes,date,t:fr=>fr}));
+   urlset.push('  '+match[0].replace(/<lastmod>.*?<\/lastmod>/,()=>date?'<lastmod>'+date+'</lastmod>':''));
    indexedRoutes.add(loc);
  }
  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urlset.join('\n')+'\n</urlset>\n');

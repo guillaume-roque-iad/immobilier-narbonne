@@ -146,3 +146,10 @@ console.log(`Indexing: ${active.length} public URLs, ${pages.length-active.lengt
 
 import {localise} from "./i18n.mjs";
 localise({root,read,write,pages,origin,originalRedirects});
+
+import {finish} from './check-seo.mjs';
+finish({root,read,write,origin});
+// Ne notifier IndexNow qu'après vérification de la version servie.
+let release=process.env.WORKERS_CI_COMMIT_SHA || process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA;
+if(!release)try{release=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{}
+if(/^[a-f0-9]{40}$/.test(release))write('seo-release.txt',release+'\n');
