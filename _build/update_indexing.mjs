@@ -148,6 +148,8 @@ import {localise} from "./i18n.mjs";
 localise({root,read,write,pages,origin,originalRedirects});
 
 import {finish} from './check-seo.mjs';
+import {phase4} from './phase4.mjs';
+phase4({root,read,write,origin});
 finish({root,read,write,origin});
 // Ne notifier IndexNow qu'après vérification de la version servie.
 let release=process.env.WORKERS_CI_COMMIT_SHA || process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA;
