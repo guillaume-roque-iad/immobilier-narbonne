@@ -134,6 +134,10 @@ function structured(html,{lang,page,origin,nodes,date,t,card}){
   keep.push({'@type':'Service','@id':url+'#service',name:mainTitle,url,description,areaServed:nodes[1].areaServed,provider:publisher});
   webpage.mainEntity={'@id':url+'#service'};
  }
+ // Les services français préexistants et leurs traductions partagent la zone du même conseiller.
+ for(const service of keep){
+  if(service["@type"]==="Service" && service.provider?.["@id"]===publisher["@id"]) service.areaServed=nodes[1].areaServed;
+ }
  const serialised=JSON.stringify({'@context':'https://schema.org','@graph':[...nodes,webpage,...keep.map(({['@context']:context,...item})=>item)]}).replaceAll('<','\\u003c');
  html=html.replace(jsonld,'').replace('</head>',()=>'<script type="application/ld+json">'+serialised+'</script></head>');
  if(card){
