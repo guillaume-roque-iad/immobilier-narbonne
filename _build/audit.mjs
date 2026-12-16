@@ -4,12 +4,53 @@ const pages=root=>readdirSync(root,{recursive:true}).filter(f=>/^(?:(?:en|es)\/)
 const legal=new Set(['mentions-legales','politique-confidentialite','en/legal-notice','en/privacy','es/aviso-legal','es/privacidad']);
 const plain=s=>s.replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|#160|#8239);/g,' ').replace(/&(?:amp|quot|apos|#39);/g,"'").replace(/\s+/g,' ').trim();
 const review='https://g.page/r/CayDnuQXEABHEAE/review';
+const sellerLinks={
+ 'vendre-bien-narbonne':['2. Préparation du bien','Après une rénovation, rassemblez les ','justificatifs des travaux réalisés',' avant les visites.'],
+ 'conseils/diagnostics-vente-narbonne':['Dans quel ordre organiser ses diagnostics','En complément des diagnostics, préparez les ','factures et justificatifs de travaux',' pour expliquer les interventions réalisées.'],
+ 'conseils/erreurs-qui-ralentissent-vente-narbonne':['Des visites sans offre','Si les visiteurs hésitent sur la qualité des rénovations, voici ','comment présenter les travaux aux acheteurs','.'],
+ 'conseils/juste-prix-maison-narbonne':['Comment passer des ventes à une fourchette ?','Pour comparer deux maisons rénovées, vérifiez la nature et la date des interventions à partir des ','pièces justificatives des travaux','.']
+};
+function sellerLink(html,path){
+ if(!sellerLinks[path])return html;
+ const [heading,before,label,after]=sellerLinks[path];
+ const start=html.indexOf('>'+heading+'</h');
+ const end=html.indexOf('</p>',start);
+ if(start<0||end<0)throw Error('Missing link context '+path);
+ return html.slice(0,end)+' '+before+'<a href="/conseils/vendre-maison-travaux-justificatifs-narbonne">'+label+'</a>'+after+html.slice(end);
+}
+// These translations use visible question headings instead of a separate FAQ section.
+const translatedQuestions=new Set([
+ 'narbonne','lezignan-corbieres','flood-risk','riesgo-inundacion','building-plot',
+ 'solar-edificable','divorce-valuation','valoracion-divorcio'
+]);
+function translatedFaq(html,path){
+ if(!/^(en\/advice|es\/consejos)\//.test(path)||!translatedQuestions.has(path.split('/').pop())||html.includes('FAQPage'))return html;
+ const article=html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1]||'';
+ const mainEntity=Array.from(article.matchAll(/<h2>([^<]+\?)<\/h2>\s*<p>([\s\S]*?)<\/p>/g),([,name,answer])=>({
+  '@type':'Question',name:plain(name),acceptedAnswer:{'@type':'Answer',text:plain(answer)}
+ }));
+ if(!mainEntity.length)throw Error('Missing visible questions '+path);
+ return html.replace(scripts,(s,open,raw)=>{
+  const data=JSON.parse(raw);
+  if(!data['@graph']?.some(n=>n['@type']==='WebPage'))return s;
+  data['@graph'].push({'@type':'FAQPage',mainEntity});
+  return open+JSON.stringify(data)+'</script>';
+ });
+}
+function visitFaq(node,callback){
+ if(!node||typeof node!=='object')return;
+ if([node['@type']].flat().includes('FAQPage'))callback(node);
+ for(const child of Object.values(node))visitFaq(child,callback);
+}
+const canonical=s=>s.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+const scripts=/(<script type="application\/ld\+json">)([\s\S]*?)<\/script>/g;
 export function applyAudit({read,write,root,origin}){
  const meta=JSON.parse(fill(read('_build/metadata.json')));
  const home={'index':'Laisser un avis Google','en/index':'Leave a Google review','es/index':'Dejar una reseña en Google'};
  for(const f of pages(root)){
-  const path=f.slice(0,-5),url=origin+'/'+path;
-  let html=fill(read(f));
+  const path=f.slice(0,-5);
+  let html=translatedFaq(sellerLink(fill(read(f)),path),path);
+  const url=canonical(html);
   if(home[path]){
    html=html.replace(/<a class="link-secondary" href="\/(?:avis-clients|en\/reviews|es\/opiniones)">[^<]*<\/a>/,m=>m+'<a class="link-secondary" href="'+review+'" target="_blank" rel="noopener noreferrer">'+home[path]+'</a>');
    if(!html.includes(review))throw Error(f+' missing review link');
@@ -20,14 +61,16 @@ export function applyAudit({read,write,root,origin}){
   }
   const [title,desc]=meta[path]||[];
   if(title)html=html.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>');
-  if(title||desc||path==='conseils/article-quarante'){
+  if(title||desc||html.includes('FAQPage')){
    html=html.replace(/(<meta (?:name|property)="((?:og:|twitter:)?(?:title|description))" content=")([^"]*)/g,(_,start,k,old)=>start+((k.endsWith('title')?title:desc)||old))
-    .replace(/(<script type="application\/ld\+json">)([\s\S]*?)<\/script>/g,(_,open,raw)=>{
+    .replace(scripts,(_,open,raw)=>{
      const data=JSON.parse(raw);
+     visitFaq(data,node=>{
+      if(!url)throw Error('Missing canonical '+f);
+      node['@id']=url+'#faq';
+      node.isPartOf={'@id':url+'#webpage'};
+     });
      for(const node of data['@graph']||[data]){
-      if(node['@type']==='FAQPage'&&path==='conseils/article-quarante'){
-       node['@id']=url+'#faq';node.isPartOf={'@id':url+'#webpage'};
-      }
       if(['WebPage','BlogPosting','Article'].includes(node['@type'])){
        if(title)node[node['@type']==='WebPage'?'name':'headline']=title;
        if(desc)node.description=desc;
@@ -87,6 +130,7 @@ function validateFacts(f,raw){
  }
 }
 export function controls({root,read}){
+ let faqs=0;
  const files=pages(root),lengths=[];
  const total=keys.reduce((sum,k)=>sum+series[k].all[0],0)+Object.values(series._small).reduce((a,b)=>a+b,0);
  if(total!==series._audit.accepted)throw Error('DVF inconsistent total '+total);
@@ -98,6 +142,11 @@ export function controls({root,read}){
  for(const f of files){
   const s=read(f);
   validateFacts(f,s);
+  const url=canonical(s);
+  for(const [, ,raw] of s.matchAll(scripts))visitFaq(JSON.parse(raw),node=>{
+   if(!url||node['@id']!==url+'#faq'||node.isPartOf?.['@id']!==url+'#webpage')throw Error('FAQPage @id/isPartOf '+f);
+   faqs++;
+  });
   if(!legal.has(f.slice(0,-5))){
    const title=plain(s.match(/<title>(.*?)<\/title>/s)?.[1]||'');
    const description=plain(s.match(/<meta name="description" content="([^"]*)"/)?.[1]||'');
@@ -105,6 +154,7 @@ export function controls({root,read}){
   }
  }
  validateFacts('llms-full.txt',read('llms-full.txt'));
+ console.log('FAQ OK | '+faqs+' FAQPage | @id + isPartOf');
  const stats=k=>[series[k].all[0],series[k].all[2]].join('/');
  console.log('DVF OK | '+files.length+' HTML + llms-full.txt | '+segments.length+' séries annuelles | 6 communes : '+total+' ventes | Narbonne A '+stats('Narbonne A')+' | Carcassonne M '+stats('Carcassonne M')+' | Quarante M '+stats('Quarante M'));
  const bad=lengths.filter(([a,b])=>!a||a>60||b<110||b>160);

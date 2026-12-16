@@ -1,3 +1,5 @@
+import {methods} from './method.mjs';
+import {guideDates} from './guide-dates.mjs';
 import {international} from './phase4/international.mjs';
 import {guideHub} from "./phase4/hub.mjs";
 import fs from 'node:fs';
@@ -18,11 +20,11 @@ const link=(url,title)=>`<a href="${url}">${title}</a>`;
 const p=s=>'<p>'+s+'</p>';
 const box=s=>'<div class="p4box">'+s+'</div>';
 const question=(name,text)=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}});
-function update(html,{title,desc,faq,fresh,url}){
+function update(html,{title,desc,faq,fresh,url,published=date,modified=date}){
  const portrait='https://immobiliernarbonne.com/img-guillaume.jpg';
- const meta={'article:modified_time':date};
+ const meta={'article:modified_time':modified};
  if(title)Object.assign(meta,{'og:title':title,'twitter:title':title,description:desc,'og:description':desc,'twitter:description':desc});
- if(fresh)Object.assign(meta,{'article:published_time':date,'og:image':portrait,'twitter:image':portrait,'og:image:width':'900','og:image:height':'1350','og:image:alt':'Guillaume Roque · iad France','twitter:image:alt':'Guillaume Roque · iad France'});
+ if(fresh)Object.assign(meta,{'article:published_time':published,'og:image':portrait,'twitter:image':portrait,'og:image:width':'900','og:image:height':'1350','og:image:alt':'Guillaume Roque · iad France','twitter:image:alt':'Guillaume Roque · iad France'});
  if(fresh)meta['og:image:type']='image/jpeg';
  if(title)html=html.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>');
  return html.replace(/(<meta (?:name|property)="([^"]+)" content=")[^"]*/g,(s,start,k)=>Object.hasOwn(meta,k)?start+meta[k].replaceAll('"','&quot;'):s)
@@ -34,10 +36,10 @@ function update(html,{title,desc,faq,fresh,url}){
    const type=x['@type'];
    if(type==='BreadcrumbList'&&title)x.itemListElement.at(-1).name=title;
    if(!['WebPage','BlogPosting','CollectionPage'].includes(type))continue;
-   x.dateModified=date;
+   x.dateModified=modified;
    if(title){x.name=title;x.description=desc;if(type==='BlogPosting')x.headline=title}
    if(fresh){
-    if(type==='BlogPosting'){x.datePublished=date;x.image=portrait}
+    if(type==='BlogPosting'){x.datePublished=published;x.image=portrait}
     else x.primaryImageOfPage={'@type':'ImageObject',url:portrait};
    }
   }
@@ -48,10 +50,10 @@ function update(html,{title,desc,faq,fresh,url}){
 export function phase4({root,read,write,origin}){
  const get=name=>JSON.parse(read('_build/phase4/'+name+'.json'));
  const sources=get('sources');
- const changed=new Set();
+ const changed=new Map();
  const save=(route,html,options={})=>{
   write(file(route),update(html,{...options,url:origin+route}));
-  changed.add(origin+route);
+  changed.set(origin+route,options.modified??date);
  };
  const stamp='Vérifié le <time datetime="2026-12-16">16 décembre 2026</time>';
  const hub='/conseils/';
@@ -60,8 +62,9 @@ export function phase4({root,read,write,origin}){
  const templates=bases.map(route=>read(file(route)));
  const translations={};
  let sitemap=read('sitemap.xml');
- for(const key of ['fees','gain','mandate','energy']){
-  const items=[get(key),get(key+'.en'),get(key+'.es')];
+ for(const key of ['fees','gain','mandate','energy','method']){
+  const method=key==='method';
+  const items=method?methods:[get(key),get(key+'.en'),get(key+'.es')];
   const routes=items.map((item,i)=>hubs[i]+item.slug);
   translations[key]=routes;
   const alts=['fr','en','es','x-default'].map((lang,j)=>`<xhtml:link rel="alternate" hreflang="${lang}" href="${origin+routes[j%3]}"/>`).join('');
@@ -69,30 +72,31 @@ export function phase4({root,read,write,origin}){
   const route=routes[i],url=origin+route,template=templates[i];
   const t=(...values)=>values[i];
   const faq=[];
-  for(const [j,block] of blocks.entries()){
+  if(!method)for(const [j,block] of blocks.entries()){
    if(/^<h[23]>/.test(block)){
     const answer=blocks[j+1].match(/^<p>([^<]+)<\/p>$/)?.[1];
-    if(!answer)throw Error('Missing answer '+slug);
+    if(!answer)throw Error('Missing answer '+route);
     if(block.startsWith('<h3>'))faq.push(question(block.slice(4,-5),answer));
-    else if(answer.split(/\s+/).length<40||answer.split(/\s+/).length>60)throw Error('Answer length '+slug);
+    else if(answer.split(/\s+/).length<40||answer.split(/\s+/).length>60)throw Error('Answer length '+route);
    }
   }
-  if(!faq.length)throw Error('FAQ '+slug);
+  if(!method&&!faq.length)throw Error('FAQ '+route);
   const cta=key==='fees'
    ?link(t('/acheter','/en/buy','/es/comprar'),t('Voir les biens à acheter autour de Narbonne','Browse homes for sale near Narbonne','Ver viviendas en venta en Narbona y alrededores'))
    :link(t('/vendre-bien-narbonne','/en/sell','/es/vender'),t('Préparer la vente de mon bien à Narbonne','Plan a sale in Narbonne','Preparar la venta en Narbona'));
-  const refs=items[0].sources.split(' ').map(k=>link(sources[k][1],sources[k][0])).join(' · ');
+  const refs=method?'':items[0].sources.split(' ').map(k=>link(sources[k][1],sources[k][0])).join(' · ');
   const icon=template.match(/<span class="gelule-iad gelule-titre"[^>]*>.*?<\/span>/s)[0];
   const author=link(t('','/en','/es')+'/guillaume-roque','Guillaume Roque');
   const checked=t(stamp,'Checked on <time datetime="2026-12-16">16 December 2026</time>','Verificado el <time datetime="2026-12-16">16 de diciembre de 2026</time>');
   const content=`<main class="p4" id="contenu"><article>${icon}${link(hubs[i],t('Conseils immobiliers','Property guides','Guías inmobiliarias'))}<h1>${title}</h1>
    <p>${t('Par','By','Por')} ${author} · ${checked}</p>
    ${blocks.join('\n')}
-   ${box(p('<strong>'+t('Sources officielles','Official French sources','Fuentes oficiales francesas')+'</strong> · '+refs)+p(cta))}
+   ${method?'':box(p('<strong>'+t('Sources officielles','Official French sources','Fuentes oficiales francesas')+'</strong> · '+refs)+p(cta))}
    </article></main>`;
   let html=template.replace(main,()=>content).replace('</head>',css+'</head>');
   bases.forEach((base,j)=>{html=html.replaceAll(base,routes[j])});
-  save(route,html,{title,desc,faq,fresh:true});
+  save(route,html,{title,desc,faq,fresh:true,...(method?{}:guideDates(route,blocks,refs))});
+  if(method)write('llms.txt',read('llms.txt')+'\n- ['+title+']('+url+')\n');
   sitemap=sitemap.replace('</urlset>',`  <url><loc>${url}</loc><lastmod>${date}</lastmod>${alts}</url>\n</urlset>`);
   }
  }
@@ -134,5 +138,5 @@ export function phase4({root,read,write,origin}){
   write(name,html.replace('</footer>','<p class="fleg">'+line+'</p></footer>'));
  }
  guideHub({read,save,origin,file,main,link,css,box,p,question,stamp,hub});
- write('sitemap.xml',sitemap.replace(/<url><loc>(.*?)<\/loc>(?:<lastmod>.*?<\/lastmod>)?/g,(s,u)=>changed.has(u)?'<url><loc>'+u+'</loc><lastmod>'+date+'</lastmod>':s));
+ write('sitemap.xml',sitemap.replace(/<url><loc>(.*?)<\/loc>(?:<lastmod>.*?<\/lastmod>)?/g,(s,u)=>changed.has(u)?'<url><loc>'+u+'</loc><lastmod>'+changed.get(u)+'</lastmod>':s));
 }

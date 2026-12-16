@@ -78,9 +78,7 @@ export function international({read,save,file,get,link,p,hubs,translations}){
   save(hub,index);
   const parts=(map,key)=>(map.get(key)||[]).filter((_,j)=>j%2===i-1).map(l=>l.startsWith('#')?'<h2>'+l.slice(1)+'</h2>':p(l)).join('');
   const target=t('','<h2>Your next step</h2>','<h2>Su siguiente paso</h2>');
-  const method=t('',
-   'For each year from 2023 to 2025, we grouped DVF sale rows in Aude by transaction and kept one house or flat per sale in Narbonne, with positive built area, at least €1,000 in total and no type 4 business premises. Ancillary buildings may be included. We took the median of individual price-to-area ratios and rounded it to the nearest euro. The editorial minimum for a median is 30 transactions.',
-   'Para cada año entre 2023 y 2025 agrupamos las líneas de venta de DVF en Aude por operación. Seleccionamos en Narbona las ventas con una única línea de casa o piso, superficie construida positiva, importe mínimo de 1.000 € y sin local de tipo 4. Puede haber anexos. Calculamos la mediana de los cocientes individuales y la redondeamos al euro. Solo publicamos medianas a partir de 30 operaciones.');
+  const method=link(translations.method[i],t('','How we select DVF sales and calculate medians','Cómo seleccionamos ventas DVF y calculamos las medianas'));
   const findings=t('',
    'In the 2023–2025 Narbonne sample, the median house sale was '+euros(ph)+' and the median built area was '+sh+' m². For flats those figures were '+euros(pf)+' and '+sf+' m². These separate medians may describe different transactions.',
    'En la selección de Narbona de 2023–2025, la mediana del precio de las casas fue de '+euros(ph)+' y la superficie construida mediana de '+sh+' m². En los pisos fueron '+euros(pf)+' y '+sf+' m². Las dos medianas pueden corresponder a ventas distintas.');

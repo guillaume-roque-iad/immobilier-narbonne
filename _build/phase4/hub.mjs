@@ -1,5 +1,4 @@
 // Editorial scope: canonical French guides only. Leave alternate language builds alone.
-const source='https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees';
 const h=s=>'<h2>'+s+'</h2>';
 const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const f=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0});
@@ -70,13 +69,8 @@ export function guideHub({read,save,origin,file,main,link,css,box,p,question,sta
   });
   const totals=table('Ventes DVF retenues de 2023 à 2025',['Commune et type','Ventes','Prix médian','Médiane au m²','Surface médiane','Prix du 1er au 3e quartile'],data);
   const years=annual?table('Ventes et prix médians par année',['Logement','2023','2024','2025'],keys.map(k=>[label(k),...series[k].years.map(([n,v])=>f(n)+' ventes'+(v?'<br>'+money(v):'<br>—'))])):'';
-  const files=['11','34'].map(dep=>(dep==='11'?'Aude':'Hérault')+' · '+[2023,2024,2025].map(y=>link('https://files.data.gouv.fr/geo-dvf/latest/csv/'+y+'/departements/'+dep+'.csv.gz',y)).join(' · '));
   return '<h2 id="ventes">Quelles ventes servent de référence ?</h2>'+totals+years+
-   '<div class="p4source">'+p('Source · '+link(source,'DGFiP et Etalab, demandes de valeurs foncières géolocalisées')+'. Fichiers 2023 à 2025 consultés et calculs vérifiés le 16 décembre 2026.')+
-   p('Une vente peut inclure des dépendances. Les données ne renseignent pas sur l’état intérieur ou la vue. Nous n’affichons une médiane qu’à partir de 30 ventes retenues. Ce seuil est un choix éditorial.'+(annual?' Un tiret indique un effectif inférieur à ce seuil. La composition des ventes peut changer d’une année à l’autre.':''))+
-   '<details><summary>Méthode de calcul et fichiers publics</summary>'+
-   p('Pour chaque département et chaque année, nous regroupons les lignes de nature « Vente » par identifiant de mutation. Nous retenons une seule ligne maison ou appartement par mutation, sans local de type 4, avec surface réelle bâtie positive et valeur foncière d’au moins 1 000 €. La commune est celle du logement. Ces filtres peuvent écarter des ventes réelles ou laisser des annexes dans le prix.')+
-   p('Pour chaque vente, nous divisons la valeur foncière totale par la surface réelle bâtie du logement. La médiane de ces rapports est arrondie à l’euro. Les prix totaux et les surfaces sont classés séparément. Leurs médianes ne décrivent donc pas nécessairement la même vente. Les quartiles donnent les premiers prix auxquels on atteint respectivement 25 % et 75 % des ventes classées par prix croissant. Ils ne constituent pas une estimation individuelle. Les fichiers ci-dessous sont au format CSV compressé.')+list(files)+'</details></div>';
+   '<div class="p4source">'+p('Ces médianes reposent sur au moins 30 ventes de logements sélectionnées selon notre '+link('/conseils/methode-dvf','méthode DVF')+(annual?' (un tiret indique un échantillon plus petit)':'')+'.')+'</div>';
  }
  const texts=new Map(get('markets.txt').trim().split(/\n(?=[a-z-]+\|)/).map(s=>{
   const [head,title,intro,...lines]=s.split('\n'),[key,rows]=head.split('|');
