@@ -112,6 +112,54 @@ a[href],button,summary{min-width:24px;min-height:24px}
   .hero-stats .hs span{margin:0;font-size:13px;line-height:1.4}
 }
 @media(max-height:460px) and (max-width:760px){.with-mobile-actions .mobile-project-bar{position:static}.with-mobile-actions{padding-bottom:0}}
+
+/* Focus clavier et retour tactile */
+.fg :is(input, select, textarea):focus-visible {
+  outline: 3px solid rgba(0, 180, 236, .45);
+  outline-offset: 2px;
+  border-color: var(--bleu-prof, #007daf);
+}
+
+body :is(.qnav a, .btn-w, .btn-o, .bcard, .btn-estim, .pt-cta, .nb-cta, .nb-menu-toggle) {
+  transition-property: transform, box-shadow, background-color, border-color, color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(.23, 1, .32, 1);
+}
+
+/* Sur écran tactile, :hover et :active peuvent coexister. Priorité à l'appui. */
+@media (hover: none), (pointer: coarse) {
+  body :is(.bcard, .btn-estim, .btn-w, .pt-cta):hover { transform: none; }
+  .bcard:hover { box-shadow: none; }
+}
+body :is(.qnav a, .btn-w, .btn-o, .btn-estim, .pt-cta, .nb-cta, .nb-menu-toggle):active {
+  transform: scale(.97);
+  transition-duration: 80ms;
+}
+body .bcard:active { transform: scale(.985); transition-duration: 80ms; }
+
+/* La règle globale transition:none!important impose une exception ciblée. */
+@media (prefers-reduced-motion: reduce) {
+  body :is(.qnav a, .btn-w, .btn-o, .btn-estim, .pt-cta, .nb-cta, .nb-menu-toggle, .bcard, .nb-links > a) {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease !important;
+  }
+  body :is(.qnav a, .btn-w, .btn-o, .btn-estim, .pt-cta, .nb-cta, .nb-menu-toggle, .bcard):is(:hover, :active) {
+    transform: none !important;
+  }
+}
+
+/* Titres et navigation. Propertips injecte ses styles après le chargement. */
+.hero h1 { letter-spacing: -.025em; }
+body main h2, main h2.stitle { letter-spacing: -.022em; }
+body .pt-copy h2, body .propertips-copy h2 { letter-spacing: -.025em !important; }
+.topbar, .topbar span { letter-spacing: .03em; }
+@media (min-width: 1181px) {
+  .nb-links > a:not(.nb-cta) {
+    font-size: 14px;
+    letter-spacing: .005em;
+    padding-block: 12px;
+    min-height: 44px;
+  }
+}
 `;
 export function prepareLayout(html, route){
   if (html.includes('id="local-layout"')) return html;
