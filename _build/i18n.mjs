@@ -144,7 +144,14 @@ export function localise({root,read,write,pages,origin,originalRedirects}){
    const key=p.route.split('/conseils/')[1];
    const g=guides[key];
    const versions=mainPages[p.route] || (g && ['en','es'].map(l=>[mainPages['/conseils/'][l==='en'?0:1][0]+g[l].slug,g[l].title,g[l].description||g[l].lead]));
-   if(!versions)continue;
+   if(!versions){
+     // Les pages sans traduction ne passent pas par publish(). Reprendre uniquement le bloc commun.
+     const styles=read('_build/pages.css');
+     const start=styles.indexOf('/* Focus clavier et retour tactile */');
+     if(start<0)throw Error('Bloc CSS commun introuvable');
+     write(p.name,read(p.name).replace('</head>',()=>'<style>'+styles.slice(start)+'</style></head>'));
+     continue;
+   }
    const [en,es]=versions,urls={fr:p.route,en:'/en/'+en[0],es:'/es/'+es[0]};
    rendered.set(p.route,source);
    pagesByRoute.set(p.route,{...p,en,es,urls,key});
