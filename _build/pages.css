@@ -77,7 +77,8 @@ body .bcard:active { transform: scale(.985); transition-duration: 80ms; }
 
 /* Titres et navigation. Propertips injecte ses styles après le chargement. */
 .hero h1 { letter-spacing: -.025em; }
-body main h2, main h2.stitle { letter-spacing: -.022em; }
+body main h2, main h2.stitle,
+main .guide h2, main #contact .fl h2, main .newsletter-copy h2 { letter-spacing: -.022em; }
 body .pt-copy h2, body .propertips-copy h2 { letter-spacing: -.025em !important; }
 .topbar, .topbar span { letter-spacing: .03em; }
 @media (min-width: 1181px) {
