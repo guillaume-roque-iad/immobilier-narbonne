@@ -35,3 +35,56 @@ body .lang-nav a{min-height:36px;font-size:.875rem}
  .with-mobile-actions{scroll-padding-bottom:84px}
 }
 
+
+/* Focus clavier et retour tactile */
+.fg :is(input, select, textarea):focus-visible {
+  outline: 3px solid rgba(0, 180, 236, .45);
+  outline-offset: 2px;
+  border-color: var(--bleu-prof, #007daf);
+}
+
+body :is(.qnav a, .btn-w, .btn-o, .bcard, .btn-estim, .pt-cta, .nb-cta, .nb-menu-toggle) {
+  transition-property: transform, box-shadow, background-color, border-color, color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(.23, 1, .32, 1);
+}
+
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Sur écran tactile, :hover et :active peuvent coexister. Priorité à l'appui. */
+@media (hover: none), (pointer: coarse) {
+  .bcard:hover:not(:active),
+  .btn-estim:hover:not(:active),
+  .btn-w:hover:not(:active),
+  .pt-cta:hover:not(:active) { transform: none; }
+  .bcard:hover { box-shadow: none; }
+}
+body :is(.qnav a, .btn-w, .btn-o, .btn-estim, .pt-cta, .nb-cta, .nb-menu-toggle):active {
+  transform: scale(.97);
+  transition-duration: 80ms;
+}
+body .bcard:active { transform: scale(.985); transition-duration: 80ms; }
+
+/* La règle globale transition:none!important impose une exception ciblée. */
+@media (prefers-reduced-motion: reduce) {
+  body :is(.qnav a, .btn-w, .btn-o, .btn-estim, .pt-cta, .nb-cta, .nb-menu-toggle, .bcard, .nb-links > a) {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease !important;
+  }
+  body :is(.qnav a, .btn-w, .btn-o, .btn-estim, .pt-cta, .nb-cta, .nb-menu-toggle, .bcard):is(:hover, :active) {
+    transform: none !important;
+  }
+}
+
+/* Titres et navigation. Propertips injecte ses styles après le chargement. */
+.hero h1 { letter-spacing: -.025em; }
+body main h2, main h2.stitle { letter-spacing: -.022em; }
+body .pt-copy h2, body .propertips-copy h2 { letter-spacing: -.025em !important; }
+.topbar, .topbar span { letter-spacing: .03em; }
+@media (min-width: 1181px) {
+  .nb-links > a:not(.nb-cta) {
+    font-size: 14px;
+    letter-spacing: .005em;
+    padding-block: 12px;
+    min-height: 44px;
+  }
+}
