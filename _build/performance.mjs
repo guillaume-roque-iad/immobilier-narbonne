@@ -3,6 +3,13 @@ const sizes = '(max-width:760px) 88vw, 420px';
 const logo = '/logo-narbonne-220-20261005.webp';
 const valuations = new Set(['estimation-immobiliere-narbonne.html','en/property-valuation.html','es/valoracion-inmobiliaria.html']);
 
+// Les modèles utilisent soit le logo historique, soit un srcset déjà optimisé.
+// Après normalisation, ne remplacer que le logo de navigation et son préchargement.
+function headerLogo(tag) {
+  return tag.replace(/\/logo-narbonne-(220|440)-20261005\.webp/g,
+    '/logo-narbonne-transparent-$1-20261219.webp');
+}
+
 function portrait(tag, format) {
   const candidates = [480,720,900].map(w =>
     '/img-guillaume-'+w+(w===480?'':'-p2')+'.'+format+' '+w+'w'
@@ -41,6 +48,8 @@ export function optimise(html,file,origin,metricool) {
       const size = tag.includes('ft-site-logo')?'160px':'(max-width:760px) 120px, 160px';
       return tag.replace(/src="[^"]+"/,'src="'+logo+'" srcset="'+logo+' 220w, /logo-narbonne-440-20261005.webp 440w" sizes="'+size+'"');
     })
+    .replace(/<img\b[^>]*class="nb-site-logo"[^>]*>/g,headerLogo)
+    .replace(/<link\b[^>]*rel="preload"[^>]*>/g,headerLogo)
     .replace(/<img [^>]*class="bien-image"[^>]*>/g,tag=>tag
       .replace(/ (width|height)="[^"]*"/g,'').replace('<img ','<img width="600" height="450" '));
   // A stylesheet inside noscript is the required fallback for the asynchronous preload.
