@@ -13,7 +13,8 @@
   let items = null;
   let loading = null;
   const preview = root.hasAttribute('data-preview');
-  const pageSize = preview ? 6 : 9;
+  const pageSize = preview ? 3 : 9;
+  const sort = root.querySelector('#biens-sort');
   const budget = root.querySelector('#biens-budget'), bedrooms = root.querySelector('#biens-chambres'), neuf = root.querySelector('#biens-neuf');
   if (neuf && (new URLSearchParams(location.search).get('neuf') === '1' || location.hash === '#programmes-neufs')) neuf.value = '1';
   const showNew = () => {
@@ -196,6 +197,10 @@
       (!bedrooms?.value || Number((item.details||[]).join(' ').match(/(\d+) chambre/)?.[1]||0) >= Number(bedrooms.value)) &&
       (!neuf?.value || (item.tags||[]).includes('Neuf'))
     );
+    if (sort?.value) {
+      const price = item => Number(item.price.replace(/[^0-9]/g, ''));
+      matches.sort((a,b) => Number(sort.value) * (price(a) - price(b)));
+    }
     const visible = matches.slice(0, limit);
     const fragment = document.createDocumentFragment();
     visible.forEach(item => fragment.append(createCard(item)));
@@ -248,7 +253,7 @@
     return loading;
   }
 
-  [town, type, offer, budget, bedrooms, neuf].filter(Boolean).forEach(input => input.addEventListener('change', async () => {
+  [town, type, offer, budget, bedrooms, neuf, sort].filter(Boolean).forEach(input => input.addEventListener('change', async () => {
     limit = pageSize;
     if (await ensureCatalogue()) render();
   }));
@@ -262,7 +267,7 @@
 
   reset.addEventListener('click', async () => {
     town.value = type.value = offer.value = '';
-    [budget,bedrooms,neuf].filter(Boolean).forEach(x=>x.value='');
+    [budget,bedrooms,neuf,sort].filter(Boolean).forEach(x=>x.value='');
     limit = pageSize;
     if (await ensureCatalogue()) render();
   });

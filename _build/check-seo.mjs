@@ -1,3 +1,4 @@
+import {redesign} from "./redesign.mjs";
 import {optimise} from "./performance.mjs";
 import {createHash} from 'node:crypto';
 import {readdirSync} from 'node:fs';
@@ -25,10 +26,12 @@ export function finish({root,read,write,origin}){
  }
  const metricool=external(read("metricool-consent.js"));
  let count=0;
+ const layout=redesign(read,write,external);
  for(const file of readdirSync(root,{recursive:true}).filter(f=>/^(?:(?:en|es)\/)?(?:(?:conseils|advice|consejos)\/)?[^/]+\.html$/.test(f))){
    let html=read(file);
    if(!/<head\b/i.test(html))continue;
    html=optimise(html,file,origin,metricool);
+   html=layout(html,file);
    html=html.replace(/<a\b[^>]*>/gi,tag=>tag.replace(/\bhref=(["'])(.*?)\1/i,(m,q,v)=>{
      if(!v.startsWith('/')&&!v.startsWith(origin+'/'))return m;
      const u=new URL(v,origin);

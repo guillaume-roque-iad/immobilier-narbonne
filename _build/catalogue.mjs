@@ -62,7 +62,7 @@ export function makeCatalogue(lang, read, write, dict) {
    .replace('Décrivez votre bien et votre calendrier de vente…',t('Describe your home and when you hope to sell…','Describa su inmueble y cuándo desea vender…'))
    .replace('Votre question…',t('Your question…','Su pregunta…'))
    .replace('Je souhaite obtenir des informations et organiser une visite pour le bien ',t('I would like details and a viewing for property ','Quisiera información y concertar una visita para el inmueble ')));
- write(lang+'/navigation.js',read('navigation.js').split('function loadPropertips')[0].split('})();')[0]
-   .replaceAll('Ouvrir le menu',dict['Ouvrir le menu']).replaceAll('Fermer le menu',t('Close menu','Cerrar menú'))+'})();\n');
+ write(lang+'/navigation.js',read('navigation.js')
+   .replaceAll('Ouvrir le menu',dict['Ouvrir le menu']).replaceAll('Fermer le menu',t('Close menu','Cerrar menú')));
  return field;
 }
