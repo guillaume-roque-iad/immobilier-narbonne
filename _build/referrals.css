@@ -1,0 +1,72 @@
+/* Propertips — keep the language and phone controls accessible at narrow widths. */
+body[data-layout] .topbar .topbar-inner>.pt-top{
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;
+  color:#fff;font:700 14px/1.3 Montserrat,Arial,sans-serif;
+  text-decoration:underline;text-underline-offset:3px;text-align:center;
+}
+body[data-layout] .topbar .topbar-inner>.pt-top+a{margin-left:0;white-space:nowrap}
+.topbar .pt-top:focus-visible, .pt-dark a:focus-visible{outline:3px solid #7ae0ff;outline-offset:1px}
+body[data-layout] main>.pt-panel{
+  --accent:#c84133;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  align-items:center;gap:56px;padding-block:64px;margin:0;text-align:left;color:var(--ink);
+  background:white;font-family:Montserrat,Arial,sans-serif;
+}
+body[data-layout] main>.pt-dark{background:#3c4a5f;color:white}
+body[data-layout] main>.pt-panel:first-child{padding-top:28px}
+body[data-layout] main :is(.pt-panel,.pt-faq,.pt-end) :is(h1,h2){
+  color:inherit;font:700 34px/1.17 Montserrat,Arial,sans-serif;letter-spacing:-.022em;
+  margin:0 0 18px;text-wrap:balance;
+}
+body[data-layout] main #propertips h1{font-size:50px;letter-spacing:-.025em}
+.pt-panel .pt-lead{font-size:18px;line-height:1.6;margin:0 0 24px;color:#3c4a5f}
+.pt-dark .pt-lead{color:#e4ecf2}
+.pt-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pt-links a,.pt-end a{font:700 16px/1.4 Montserrat,Arial,sans-serif;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pt-links :is(.pt-signup,.pt-call),.pt-end a{padding:12px 22px;border-radius:32px;text-decoration:none}
+body .pt-links a.pt-signup{background:var(--accent);border:2px solid var(--accent);color:white}
+body .pt-links a.pt-signup:hover{background:#a53226;border-color:#a53226}
+.pt-links .pt-call{border:2px solid var(--sea);color:var(--sea)}
+.pt-panel .pt-terms{margin:18px 0 0;font-size:14px;line-height:1.55;color:inherit}
+body .pt-panel :is(.pt-terms a,.pt-info){color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pt-panel .pt-six,.pt-panel .pt-calc{background:white;border:1px solid #dce5eb;border-radius:28px;padding:32px;color:var(--ink);min-width:0}
+.pt-six img{display:block;width:190px;height:auto;max-width:100%;margin-bottom:22px}
+.pt-six>b{display:block;font:800 84px/1 Montserrat,Arial,sans-serif;color:var(--accent);letter-spacing:-.04em}
+.pt-panel .pt-six p{margin:8px 0 0;font-weight:600;font-size:18px;line-height:1.4;color:inherit}
+.pt-six ol{list-style:none;padding:20px 0 0;margin:20px 0 0;border-top:1px solid #dce5eb;display:grid;gap:12px;counter-reset:step}
+.pt-six li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;font-size:15px;line-height:1.4;margin:0}
+.pt-six li:before{content:counter(step);width:34px;height:34px;border-radius:50%;background:#00b4ec;display:grid;place-items:center;font-weight:700}
+.pt-calc label{font-size:16px;font-weight:700}
+.pt-calc input{display:block;width:100%;padding:12px 14px;font:inherit;color:inherit;border:1px solid #8194a2;border-radius:12px;margin:10px 0 18px}
+.pt-calc output{display:block;color:var(--accent);font-size:24px;font-weight:700;line-height:1.3;margin-bottom:12px;overflow-wrap:anywhere}
+.pt-calc small{font-size:14px;line-height:1.5}
+body[data-layout] main>:is(.pt-faq,.pt-end){padding-block:52px;color:var(--ink);text-align:left}
+.pt-faq details{border-bottom:1px solid #cedce4;padding:12px 0}
+.pt-faq summary{font-size:18px;font-weight:700;color:var(--sea);cursor:pointer;padding:12px 0}
+.pt-faq details p{line-height:1.6;margin:0 0 12px}
+body[data-layout] main>.pt-end{background:var(--mist);text-align:center}
+.pt-end a{color:white;background:var(--sea)}
+@media(max-width:1180px){
+  body[data-layout] .topbar .topbar-inner:has(.pt-top)>span{display:none}
+  body[data-layout] .topbar .topbar-inner>.pt-top{margin:0 auto 0 0}
+  body[data-layout] main>.pt-panel{gap:28px}
+}
+@media(max-width:840px){
+  body[data-layout] main>.pt-panel{grid-template-columns:minmax(0,1fr);padding-block:38px}
+  body[data-layout] main #propertips h1{font-size:33px}
+  body[data-layout] main :is(.pt-panel,.pt-faq,.pt-end) h2{font-size:26px}
+  .pt-panel .pt-lead{font-size:16px}
+  .pt-six>b{font-size:66px}
+  .pt-panel :is(.pt-six,.pt-calc){padding:24px}
+}
+@media(max-width:550px){
+  body[data-layout] .topbar .topbar-inner:has(.pt-top){gap:8px;padding-inline:10px!important}
+  body[data-layout] .topbar .topbar-inner>.pt-top{font-size:13px;margin:0}
+  body[data-layout] .topbar .topbar-inner>.pt-top+a{font-size:12px}
+  body[data-layout] .topbar .topbar-inner:has(.pt-top) .lang-nav a{min-width:29px;font-size:12px}
+  .pt-links{gap:6px}
+  .pt-links a{width:100%}
+}
+@media(max-width:355px){
+  body[data-layout] .topbar .topbar-inner:has(.pt-top){flex-wrap:wrap;justify-content:space-between;gap:0 6px}
+  body[data-layout] .topbar .topbar-inner>.pt-top{flex-basis:100%}
+}

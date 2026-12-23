@@ -26,7 +26,7 @@ export function finish({root,read,write,origin}){
  }
  const metricool=external(read("metricool-consent.js"));
  let count=0;
- const layout=redesign(read,write,external);
+ const layout=redesign(read,write,external,origin);
  for(const file of readdirSync(root,{recursive:true}).filter(f=>/^(?:(?:en|es)\/)?(?:(?:conseils|advice|consejos)\/)?[^/]+\.html$/.test(f))){
    let html=read(file);
    if(!/<head\b/i.test(html))continue;

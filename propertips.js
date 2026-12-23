@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  var INVITATION_URL = 'https://www.nosrezo.com/signup.php?code_invitation=KXECW41680';
+  var locale = {en:'en_EN',es:'es_ES'}[document.documentElement.lang.split('-')[0]] || 'fr_FR';
+  var INVITATION_URL = 'https://propertips.com/signup.php?code_invitation=KXECW41680&amp;lang=' + locale;
   var SOURCE_URL = 'https://www.propertips.com/';
 
   function init() {
