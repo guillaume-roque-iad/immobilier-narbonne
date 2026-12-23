@@ -1,3 +1,4 @@
+import {referrals,referralBlock,generateReferrals} from './referrals.mjs';
 import {createHash} from 'node:crypto';
 
 // Operate on the final, translated templates. Never parse or rebuild form fields.
@@ -17,8 +18,9 @@ function block(html, start) {
 const plain = s => s.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const digest = s => createHash('sha256').update(s).digest('hex').slice(0,14);
 
-export function redesign(read,write,external) {
-  const css = read('_build/redesign.css');
+export function redesign(read,write,external,origin) {
+  generateReferrals(read,write,origin);
+  const css = read('_build/redesign.css')+'\n'+read('_build/referrals.css');
   const sheet = 'static/'+digest(css)+'.css';
   write(sheet,css);
   const browse = external(read('_build/browse.js'));
@@ -29,6 +31,7 @@ export function redesign(read,write,external) {
     const t = (...values) => values[lang];
     const home = t('/','/en/','/es/');
     const route = '/'+file.replace(/(?:^|\/)index\.html$/,m=>m.startsWith('/')?'/':'').replace(/\.html$/,'');
+    const referral = referrals[lang];
     const buy = home+t('acheter','buy','comprar');
     const sell = home+t('vendre-bien-narbonne','sell','vender');
     const value = home+t('estimation-immobiliere-narbonne','property-valuation','valoracion-inmobiliaria');
@@ -56,7 +59,8 @@ export function redesign(read,write,external) {
         [divorce,t('Divorce','Divorce','Divorcio')]]],
       [t('Votre conseiller','Your adviser','Su asesor'),[
         [profile,'Guillaume Roque',t('Mon parcours et mes secteurs','Experience and areas covered','Mi trayectoria y mis zonas')],
-        [reviews,t('Avis clients','Client reviews','Opiniones de clientes')]]]
+        [reviews,t('Avis clients','Client reviews','Opiniones de clientes')],
+        [referral.path,referral.name]]]
     ];
     const active = url => url===route || (url===estimate && route===value);
     const current = url => active(url)?' aria-current="page"':'';
@@ -115,9 +119,9 @@ export function redesign(read,write,external) {
       const contact = block(body,'<section id="contact"').replace('<div class="fr">',`<div class="fr"><span id="recherche"></span>`);
       const left = block(contact,'<div class="fl"');
       const bundle = contact.replace(left,left.slice(0,-6)+block(hours,'<p').replace(/<p>[^]*?<\/a> · /,'<p>')+`<details><summary>${t('Newsletter','Newsletter','Boletín')}</summary>${news}</details>`+guideForm+'</div>');
-      const tip = `<aside class="tip"><strong>${t('Un proche vend ou achète ?','Know someone buying or selling?','¿Alguien cercano compra o vende?')}</strong> ${t('Recommandez-le avec','Refer them with','Recomiéndelo con')} Propertips. <a href="https://www.nosrezo.com/signup.php?code_invitation=KXECW41680" target="_blank" rel="noopener">${t('Découvrir Propertips','Explore Propertips','Descubrir Propertips')} ↗</a></aside>`;
+      const tip = referralBlock(referral,'accueil');
       const scripts = body.match(/<script[^>]*>[^]*?<\/script>/g)||[];
-      body = '<main id="contenu">'+intro+testimonials+preview+steps+adviser+bundle+tip+scripts.filter(s=>!bundle.includes(s)&&!s.includes('carTrack')).join('')+'</main>';
+      body = '<main id="contenu">'+intro+testimonials+preview+steps+tip+adviser+bundle+scripts.filter(s=>!bundle.includes(s)&&!s.includes('carTrack')).join('')+'</main>';
     }
     if (route===value) {
       const hero = block(body,'<section class="hero"');
@@ -147,6 +151,11 @@ export function redesign(read,write,external) {
         .replace(steps, steps.replace('<div class="svgrid">',guidance+'<div class="svgrid">'))
         .replace(adviser,adviser.replace(/<\/div>\s*<\/section>$/,contacts+'</div></section>'));
       body = body.replace(block(body,'<div class="ascores"'),'');
+    }
+    if (route===profile) {
+      const feedback = block(body,'<section class="local-insight"');
+      if (!feedback.includes('href="'+reviews+'"')) throw Error('Missing client reviews on '+file);
+      body = body.replace(feedback,feedback+referralBlock(referral,'conseiller'));
     }
     if (route===profile || route===sell) {
       const hero = block(body,'<section class="hero"');
@@ -202,6 +211,16 @@ export function redesign(read,write,external) {
     html = html.replace(old,()=>body)
       .replace(/(<div class="topbar-inner">\s*<span>)[^<]+/, '$1'+t('Votre projet immobilier à Narbonne. Un conseiller à vos côtés.','Your property adviser in Narbonne.','Su asesor inmobiliario en Narbonne.'))
       .replace(/(<a href="tel:[^"]+">)[^<]+(<\/a>\s*<nav class="lang-nav")/,'$1'+t('06 62 10 83 96','+33 6 62 10 83 96','+33 6 62 10 83 96')+'$2');
+    const topLink = `<a class="pt-top" href="${referral.path}">${referral.top}</a>`;
+    const footerLink = `<a class="pt-footer" href="${referral.path}">${referral.name}</a>`;
+    if (html.includes('class="topbar-inner"')) {
+      html = html.replace(/<div class="topbar-inner">(?:\s*<span>[^<]*<\/span>)?/,m=>m+topLink);
+    }
+    if (html.includes('<div class="fc">')) {
+      html = html.replace(/<div class="fc">[^]*?<\/div>/,m=>m.slice(0,-6)+footerLink+'</div>');
+    } else if (html.includes('</footer>')) {
+      html = html.replace('</footer>',footerLink+'</footer>');
+    }
     if (route===hub) {
       html = html.replace(/<div class="mobile-project-bar"[^]*?<\/div>/,'');
       html = html.replace('</body>',`<div class="mobile-project-bar"><a href="tel:+33662108396">${t('Appeler','Call','Llamar')}</a><a href="${estimate}">${t('Estimer','Valuation','Valorar')}</a></div></body>`);

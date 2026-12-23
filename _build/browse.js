@@ -42,3 +42,20 @@
   input.closest('div').hidden = false;
   search();
 })();
+
+(() => {
+  const fee = document.getElementById('pt-fee');
+  if (!fee) return;
+  const output = document.getElementById('pt-result');
+  const currency = new Intl.NumberFormat(document.documentElement.lang, {
+    style:'currency', currency:'EUR', minimumFractionDigits:0, maximumFractionDigits:2
+  });
+  const update = () => {
+    const n = fee.valueAsNumber;
+    output.textContent = Number.isFinite(n) && n > 0
+      ? output.dataset.prefix+' '+currency.format(n * 0.06)
+      : output.dataset.empty;
+  };
+  fee.addEventListener('input',update);
+  update();
+})();
