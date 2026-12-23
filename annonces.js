@@ -16,15 +16,32 @@
   const pageSize = preview ? 3 : 9;
   const sort = root.querySelector('#biens-sort');
   const budget = root.querySelector('#biens-budget'), bedrooms = root.querySelector('#biens-chambres'), neuf = root.querySelector('#biens-neuf');
-  if (neuf && (new URLSearchParams(location.search).get('neuf') === '1' || location.hash === '#programmes-neufs')) neuf.value = '1';
-  const showNew = () => {
-    if (!neuf || location.hash !== '#programmes-neufs') return;
+  const moreLabel = more.textContent.trim();
+  let limit = pageSize;
+
+  function clearFilters() {
+    for (const control of [town,type,offer,budget,bedrooms,neuf,sort]) {
+      if (control) control.value = '';
+    }
+    limit = pageSize;
+  }
+
+  function showNew() {
+    if (!neuf) return;
+    clearFilters();
     neuf.value = '1';
     neuf.dispatchEvent(new Event('change'));
-  };
-  window.addEventListener('hashchange', showNew);
-  document.querySelectorAll('a[href="#programmes-neufs"]').forEach(a => a.addEventListener('click',showNew));
-  let limit = pageSize;
+  }
+  if (new URLSearchParams(location.search).get('neuf') === '1' || location.hash === '#programmes-neufs') showNew();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#programmes-neufs') showNew();
+  });
+  // A second visit to the same fragment does not fire hashchange.
+  document.querySelectorAll('a[href$="#programmes-neufs"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (location.hash === link.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey) showNew();
+    });
+  });
 
   // Corrections vérifiées sur la page publique iad de Guillaume Roque.
   // Au 04/10/2026, le catalogue source a été resynchronisé avec les annonces iad publiques.
@@ -172,15 +189,9 @@
     content.append(element('p', 'bien-details', (item.details || []).join(' · ')));
 
     const action = element('span', 'bien-lien', 'Voir l’annonce sur iad ');
-    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    icon.setAttribute('class', 'material-symbol material-symbol--arrow');
-    icon.setAttribute('viewBox', '0 0 24 24');
-    icon.setAttribute('aria-hidden', 'true');
-    icon.setAttribute('focusable', 'false');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '/icons.svg?v=20260914#arrow-outward');
-    icon.append(use);
-    action.append(icon);
+    const arrow = element('span', 'iad-arrow', '↗︎');
+    arrow.setAttribute('aria-hidden', 'true');
+    action.append(arrow);
     content.append(action);
     link.append(content);
     article.append(link);
@@ -208,7 +219,12 @@
     count.textContent = matches.length
       ? `${matches.length} bien${matches.length > 1 ? 's' : ''} · ${visible.length} affiché${visible.length > 1 ? 's' : ''}`
       : 'Aucun bien ne correspond à ces critères. Essayez une autre commune ou un autre type de bien.';
-    more.hidden = preview || matches.length <= limit;
+    const remaining = matches.length - visible.length;
+    more.hidden = preview || remaining === 0;
+    if (!preview) {
+      const suffix = remaining === 1 ? more.dataset.one : more.dataset.many;
+      more.textContent = remaining ? `${moreLabel} (${remaining} ${suffix})` : moreLabel;
+    }
     if (Number.isInteger(focusIndex)) {
       const next = grid.children[focusIndex];
       if (next) next.querySelector('a').focus({preventScroll:true});
@@ -266,9 +282,7 @@
   });
 
   reset.addEventListener('click', async () => {
-    town.value = type.value = offer.value = '';
-    [budget,bedrooms,neuf,sort].filter(Boolean).forEach(x=>x.value='');
-    limit = pageSize;
+    clearFilters();
     if (await ensureCatalogue()) render();
   });
 

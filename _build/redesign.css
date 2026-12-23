@@ -181,3 +181,68 @@ body[data-layout=home] .rail .google-review__source{margin-top:auto}
 body[data-layout=home] .tip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 body[data-layout=home] .tip a{margin-left:auto}
 @media(max-width:840px){body[data-layout=home] .tip a{margin-left:0}}
+
+/* Catalogue — controls stay adjacent to their results. */
+.listing-status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
+.listing-status #biens-resultat{margin:0}
+.listing-status .journey-primary{display:inline-flex;align-items:center;min-height:44px;background:none;color:var(--sea);padding:0;text-decoration:underline;text-underline-offset:4px}
+body[data-layout=buy] #annonces .biens-grid{margin-bottom:0}
+body[data-layout=buy] #annonces .biens-actions{margin:18px 0 0;align-items:center;justify-content:center;gap:14px}
+body[data-layout=buy] #biens-plus{max-width:100%;min-height:48px;white-space:normal;line-height:1.35;padding:12px 20px;background:var(--sea);color:white;border-radius:32px}
+#biens-plus[hidden]{display:none!important}
+body[data-layout=buy] #annonces .biens-source{margin:18px auto 0;max-width:78ch;text-align:center;line-height:1.6}
+.iad-arrow{display:inline-block;font-size:0;color:inherit;vertical-align:middle}
+.iad-arrow::before{content:"";display:block;width:13px;height:13px;background:currentColor;clip-path:polygon(20% 5%,95% 5%,95% 80%,81% 80%,81% 29%,14% 96%,4% 86%,71% 19%,20% 19%)}
+body[data-layout] main>.section.wrap:has(.reading-cards){margin-block:36px 48px;line-height:1.6}
+body[data-layout] main>.section.wrap:has(.reading-cards) h2{font-size:clamp(26px,3vw,34px);line-height:1.2;color:var(--ink);margin:0 0 20px}
+#guide-vendeur-pratique h3{margin:24px 0 10px}
+#guide-vendeur-pratique ul:not(.reading-cards){padding-left:20px}
+body[data-layout] main .reading-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;list-style:none;padding:0;margin:16px 0 0}
+body[data-layout] main .reading-cards li{margin:0;padding:0}
+body[data-layout] main .reading-cards a{display:flex;align-items:center;height:100%;padding:22px;border-radius:18px;background:white;border:1px solid #cedce4;color:var(--sea);font-size:16px;font-weight:700;text-decoration:none;line-height:1.45}
+body[data-layout] main .reading-cards a:is(:hover,:focus-visible){background:var(--mist);text-decoration:underline}
+
+/* Valuation — compact reading rhythm, native disclosure controls. */
+body[data-layout=estimate] main>:is(section:not(#estimation-form),.guides4,.period4){padding-block:32px!important;margin-block:0}
+body[data-layout=estimate] main :is(.svh,.sech){margin-bottom:20px}
+body[data-layout=estimate] main :is(.answer5,.ssub){margin-block:12px!important;line-height:1.55!important}
+.valuation-faq{max-width:850px;margin:auto;text-align:left;color:var(--ink)}
+.valuation-faq details{border-bottom:1px solid #b9d1da;background:none;padding:0;margin:0}
+.valuation-faq summary{cursor:pointer;min-height:48px;padding:14px 0;line-height:1.4;font-weight:700;color:var(--sea)}
+.valuation-faq p{line-height:1.6;margin:0 0 18px}
+body[data-layout=estimate] #guillaume .fcoords{margin:16px 0 0;display:grid;gap:6px}
+body[data-layout=estimate] #guillaume .fcoords :is(.cinfo,a){color:#3c4a5f;margin:0}
+body[data-layout=estimate] #etapes .svgrid{margin-top:20px}
+body[data-layout=estimate] main :is(.svgrid,.secgrid){gap:14px}
+body[data-layout=estimate] main :is(.svcard,.seccard){padding:20px}
+body[data-layout=estimate] main :is(.svcard,.seccard) p{line-height:1.5;margin:6px 0 0}
+body[data-layout=estimate] main>.period4.period4{padding-block:14px!important}
+body[data-layout=estimate] .calculator-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sea);text-underline-offset:4px}
+body[data-layout=estimate] main .period4 p{margin-block:6px}
+
+/* Use the same content edges for the legal text and footer columns. */
+body[data-layout] footer{box-sizing:border-box;margin-inline:0!important;padding-inline:var(--pad)!important;width:100%;max-width:none}
+body[data-layout] footer>:is(.ft,.fbot,.fleg){box-sizing:border-box;width:100%;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+body[data-layout] footer .ft>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:840px){
+  body[data-layout=buy] #annonces .biens-actions{flex-direction:column}
+  body[data-layout=buy] #biens-plus{width:100%}
+  body[data-layout=estimate] main>:is(section:not(#estimation-form),.guides4){padding-block:22px!important}
+  body[data-layout=estimate] main :is(.stitle,.local-insight h2){font-size:26px;line-height:1.2;margin-bottom:12px}
+  body[data-layout=estimate] main :is(.svcard,.seccard){padding:14px 16px}
+  body[data-layout=estimate] #etapes .svicon{float:left;width:32px;height:32px;margin:0 12px 6px 0}
+  body[data-layout=estimate] #etapes .svicon>*{width:32px;height:32px}
+  body[data-layout=estimate] #guillaume{gap:20px}
+  body[data-layout=estimate] #guillaume .guil-img{max-width:210px;margin:auto}
+  body[data-layout=estimate] #guillaume .guil-photo{height:240px!important;object-fit:cover;object-position:center 12%}
+  body[data-layout=estimate] main .example{padding:16px}
+  body[data-layout] footer{padding-block:32px}
+  body[data-layout] footer .ft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding-bottom:24px}
+  body[data-layout] footer .fb{grid-column:1/-1}
+  body[data-layout] footer .ft-site-brand{width:fit-content!important}
+  body[data-layout] footer .ft-site-logo{width:110px!important;height:auto}
+  body[data-layout] footer .fc h3{font-size:13px;text-transform:none;letter-spacing:0;line-height:1.45}
+  body[data-layout=estimate] #guillaume .guil-tag{position:static;transform:none;width:auto;border-radius:12px;padding:8px;margin:6px auto 0;text-align:center;box-shadow:none}
+  body[data-layout=estimate] #guillaume .guil-img{height:auto;overflow:visible}
+  body[data-layout] footer .fc a{padding-block:6px;min-height:32px;line-height:1.45}
+}

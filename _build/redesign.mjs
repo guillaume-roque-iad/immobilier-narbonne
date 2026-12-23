@@ -128,12 +128,24 @@ export function redesign(read,write,external) {
       const left = block(form,'<div class="fl"');
       const title = '<h1>'+t('Estimation immobilière à Narbonne','Property valuation in Narbonne','Valoración inmobiliaria en Narbonne')+'</h1>';
       const proof = [...block(body,'<div class="ascores"').matchAll(/<strong>(.*?)<\/strong>[^]*?<span[^>]*>(.*?)<\/span>/g)].map(([,score,n])=>`<div><b>${score.includes('/')?score:score+'/5'}</b>${plain(n)}</div>`).join('');
-      const panel = form.replace(left,`<div class="fl">${title}<p>${t('Gratuite et sans engagement. Je vous réponds personnellement sous 24 heures.','Free, with no obligation. I will reply personally within 24 hours.','Gratuita y sin compromiso. Le responderé personalmente en 24 horas.')}</p><div class="proof">${proof}</div></div>`);
-      const notes = left.replace('class="fl"','class="local-insight"').replace('</h2>','</h2>'+block(hero,'<div class="hero-btns"'));
-      const after = block(body,'<section class="services"');
+      const jump = plain(block(hero,'<a href="#repere-local"'));
+      const panel = form.replace(left,`<div class="fl">${title}<p>${t('Gratuite et sans engagement. Je vous réponds personnellement sous 24 heures.','Free, with no obligation. I will reply personally within 24 hours.','Gratuita y sin compromiso. Le responderé personalmente en 24 horas.')}</p><a class="calculator-link" href="#repere-local">${jump}</a><div class="proof">${proof}</div></div>`);
+      // Preserve the local valuation guidance and contact details without repeating the pitch.
+      const guidance = block(left,'<p class="answer5"');
+      const contacts = block(left,'<div class="fcoords"');
+      const questions = block(body,'<section class="services"');
+      const faq = questions.replace(block(questions,'<div class="svgrid"'), grid =>
+        grid.replace('class="svgrid"','class="valuation-faq"')
+          .replace(/<div class="svcard">\s*<h3>([^]*?)<\/h3>([^]*?)<\/div>/g,
+            '<details><summary>$1</summary>$2</details>'));
+      const adviser = block(body,'<section class="guil"');
+      if (!faq.includes('<details><summary>')) throw Error('Unexpected valuation FAQ in '+file);
+      const steps = block(body,'<section class="services" id="etapes"');
       const compare = period.replace(/(<strong>)[^]*?\)\. /,'$1');
       body = body.replace(form,'').replace(metrics,'').replace(period,'').replace(hero,panel)
-        .replace(calc,calc+compare).replace(after,after+notes+metrics.replace(/<div class="metric">[^]*?<\/div>/g,m=>m.includes('/5')?'':m).replace('class="metrics"','class="metrics slim"'));
+        .replace(calc,calc+compare).replace(questions,faq)
+        .replace(steps, steps.replace('<div class="svgrid">',guidance+'<div class="svgrid">'))
+        .replace(adviser,adviser.replace(/<\/div>\s*<\/section>$/,contacts+'</div></section>'));
       body = body.replace(block(body,'<div class="ascores"'),'');
     }
     if (route===profile || route===sell) {
@@ -153,12 +165,22 @@ export function redesign(read,write,external) {
       const sort = `<div><label for="biens-sort">${t('Trier par','Sort by','Ordenar por')}</label><select id="biens-sort"><option value="">${t('Plus récents','Newest first','Más recientes')}</option><option value="1">${t('Prix croissant','Price ascending','Precio ascendente')}</option><option value="-1">${t('Prix décroissant','Price descending','Precio descendente')}</option></select></div>`;
       const reset = block(filters,'<button id="biens-reset"');
       const grid = block(body,'<div class="biens-grid"');
+      const status = block(body,'<p id="biens-resultat"');
       const source = block(body,'<p class="biens-source"');
       const title = '<h1>'+t('Acheter à Narbonne et alentours','Buy in and around Narbonne','Comprar en Narbonne y alrededores')+'</h1>';
-      const help = intro.replace(block(intro,'<h1'),'').replace(/<a [^>]+>[^<]+<\/a>/,'').replace('buyer-intro','buyer-notes');
+      const actions = block(body,'<div class="biens-actions"');
+      const more = actions.replace('id="biens-plus"',`id="biens-plus" data-one="${t('restant','left','restante')}" data-many="${t('restants','left','restantes')}"`);
+      const newBuilds = block(intro,'<a class="journey-primary"');
       body = body.replace(intro,`<div class="row-title">${title}<a class="outline" href="${home}#recherche">${search}</a></div>`)
-        .replace(summary,'').replace(source,'').replace(grid,grid+source+help+summary)
+        .replace(summary,'').replace(source,'').replace(actions,'')
+        .replace(block(body,'<div class="buyer-help"'),'')
+        .replace(grid,grid+more+source)
+        .replace(status,`<div class="listing-status">${newBuilds}${status}</div>`)
         .replace(filters,`<button hidden type="button" id="show-filters" aria-expanded="false" aria-controls="filters">${t('Filtrer les biens','Filter properties','Filtrar inmuebles')}</button>`+filters.replace(reset,'').replace('<div ','<div id="filters" ').slice(0,-6)+sort+reset+'</div>');
+    }
+    if (route===buy || route===sell) {
+      const reading = block(body,'<section class="section wrap"');
+      body = body.replace(reading,reading.replace(/<ul>(?=\s*<li><a )/g,'<ul class="reading-cards">'));
     }
     if (route===hub) {
       const groups = [...body.matchAll(/<section\b[^]*?<\/section>/g)].map(m=>m[0]).filter(g=>g.includes('<li'));
@@ -185,6 +207,13 @@ export function redesign(read,write,external) {
       html = html.replace('</body>',`<div class="mobile-project-bar"><a href="tel:+33662108396">${t('Appeler','Call','Llamar')}</a><a href="${estimate}">${t('Estimer','Valuation','Valorar')}</a></div></body>`);
     }
     return html.replace(/<a\b[^>]*>[^]*?<\/a>/gi,a=>{
+      if (/^<a\b[^>]*href="https:\/\/(?:www\.)?iadfrance\.fr\//i.test(a)) {
+        const arrow = '<span class="iad-arrow" aria-hidden="true">↗︎</span>';
+        const clean = a.replace(/<svg[^>]*material-symbol--arrow[^>]*>[^]*?<\/svg>/g,'').replace(/[→↗]/g,'');
+        return clean.includes('class="bien-lien"')
+          ? clean.replace(/(<span class="bien-lien">[^<]*?)\s*<\/span>/,'$1 '+arrow+'</span>')
+          : clean.replace(/\s*<\/a>$/,' '+arrow+'</a>');
+      }
       if (a.includes('hreflang=') || !/^<a\b[^>]*href="(?:https:\/\/immobiliernarbonne\.com\/|\/|#)/i.test(a)) return a;
       a = a.replace('href="https://immobiliernarbonne.com'+value+'"','href="'+estimate+'"');
       return a.replaceAll('↗','').replace(`href="${value}"`,`href="${estimate}"`);
