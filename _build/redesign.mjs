@@ -1,3 +1,4 @@
+import {addFilms} from './videos.mjs';
 import {referrals,referralBlock,generateReferrals} from './referrals.mjs';
 import {createHash} from 'node:crypto';
 
@@ -207,6 +208,11 @@ export function redesign(read,write,external,origin) {
       for (const id of ['contact','recherche','newsletter','guide-vendeur','avis','annonces','services','guillaume','secteurs','articles']) {
         if (body.split('id="'+id+'"').length!==2) throw Error('Missing or duplicated anchor: '+file+'#'+id);
       }
+    }
+    if (file === 'index.html' || file === 'devenir-apporteur-affaires.html') {
+      body = addFilms(body, file);
+      const player = external(read('_build/videos.js'));
+      html = html.replace('</head>',`<style>${read('_build/videos.css')}</style><script defer src="${player}" fetchpriority="low"></script></head>`);
     }
     html = html.replace(old,()=>body)
       .replace(/(<div class="topbar-inner">\s*<span>)[^<]+/, '$1'+t('Votre projet immobilier à Narbonne. Un conseiller à vos côtés.','Your property adviser in Narbonne.','Su asesor inmobiliario en Narbonne.'))
