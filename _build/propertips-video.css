@@ -1,7 +1,6 @@
-/* Propertips en portrait sur l’accueil français. */
+/* Propertips en portrait sur l’accueil. */
 body[data-layout=home] main > #propertips {
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
 }
 #propertips > .film-fr {
   justify-self: center;
@@ -9,8 +8,3 @@ body[data-layout=home] main > #propertips {
   aspect-ratio: 9 / 16;
 }
 #propertips > .film-fr video { aspect-ratio: 9 / 16; }
-@media (min-width: 1080px) {
-  body[data-layout=home] main > #propertips {
-    grid-template-columns: minmax(0, 1fr) clamp(270px, 24vw, 288px) 29%;
-  }
-}

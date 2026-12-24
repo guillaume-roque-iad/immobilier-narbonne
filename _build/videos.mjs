@@ -68,7 +68,7 @@ export function addFilms(body, file, lang, isHome) {
   }
   const labels = copy[lang];
   if (isHome) {
-    insert('<div class="pt-six">', film(lang, 'propertips-accueil', labels.portrait, 1080, 1920));
+    insert('<!--film-propertips-->', film(lang, 'propertips-accueil', labels.portrait, 1080, 1920));
     insert('<div class="svgrid"', film(lang, 'vendre-en-4-etapes', labels.steps));
     insert('</div><div id="secteurs">', film(lang, 'accueil-immobilier-narbonne', labels.adviser));
   } else {
