@@ -97,8 +97,7 @@ function structured(html,{lang,page,origin,nodes,date,t,card}){
  const title=clean(html.match(/<title>(.+?)<\/title>/)[1]);
  const description=clean(html.match(/<meta name="description" content="([^"]*)"/)?.[1]||'');
  // Localise the Person without changing the shared French profile.
- // The localisation audit excluded the English reviews and valuation pages.
- if(lang!=='fr' && !['/en/reviews','/en/property-valuation'].includes(page.urls[lang])){
+ if(lang!=='fr'){
    const [person,...others]=nodes;
    nodes=[{...person,
      jobTitle:t(person.jobTitle,'Independent property adviser with iad France','Asesor inmobiliario independiente de iad France'),
