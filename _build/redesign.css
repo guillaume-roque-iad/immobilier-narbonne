@@ -246,3 +246,6 @@ body[data-layout] footer .ft>*{min-width:0;overflow-wrap:anywhere}
   body[data-layout=estimate] #guillaume .guil-img{height:auto;overflow:visible}
   body[data-layout] footer .fc a{padding-block:6px;min-height:32px;line-height:1.45}
 }
+
+/* Le tracé iad atteint 176,363 × 32,519. Conserver son échelle et son cadre de mise en page. */
+svg[aria-label^="iad"][viewBox="0 0 176 32"]{overflow:visible}
