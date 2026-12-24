@@ -71,9 +71,45 @@ function switcher(html,lang,urls,origin,indexed,guide) {
  else html=html.replace(/<body\b[^>]*>/,m=>m+'<div class="topbar"><div class="topbar-inner">'+nav+'</div></div>');
  return html.replace('</body>',`<script data-language>for(const link of document.querySelectorAll('.lang-nav a')){link.addEventListener('click',()=>{link.search=location.search;link.hash=location.hash})}</script></body>`);
 }
+// Keep the POST payload untouched. The contact handler prefixes message with
+// French routing details, so read the visitor's original text from the form.
+function localiseDraft(script, t) {
+ if(!script.includes('function envoyerParMailto()'))return script;
+ const draft=String.raw`const field = name => form.elements.namedItem(name)?.value || '';
+      const project = {vendre:'${t('Selling','Venta')}', acheter:'${t('Buying','Compra')}', information:'${t('General information','Información general')}'}[field('projet') || 'vendre'];
+      const sujet = contexte === 'guide' ? '${t('Request for the Narbonne seller’s guide','Solicitud de la guía del vendedor de Narbonne')}'
+        : contexte === 'estimation' ? '${t('Request for a free property valuation in Narbonne','Solicitud de valoración inmobiliaria gratuita en Narbonne')}'
+        : '${t('Property enquiry','Consulta inmobiliaria')} — ' + project;
+      const phoneLabel = '${t('Telephone','Teléfono')}';
+      const emailLabel = '${t('Email','Correo electrónico')}';
+      const lines = [
+        '${t('Name','Nombre')}: ' + nom,
+        phoneLabel + ': ' + tel,
+        emailLabel + ': ' + email
+      ];
+      if(canal) lines.push('${t('Preferred contact method','Vía de contacto preferida')}: ' + (canal === 'telephone' ? phoneLabel : emailLabel));
+      lines.push('${t('Consent to a call back','Consentimiento para recibir una llamada')}: ' + (consentTel === 'oui' ? '${t('Yes','Sí')}' : 'No'));
+      if(secteur) lines.push('${t('Area','Zona')}: ' + secteur);
+      if(typebien) lines.push('${t('Property type','Tipo de inmueble')}: ' + form.elements.namedItem('typebien').selectedOptions[0].textContent);
+      if(contexte === 'contact'){
+        lines.push('${t('Enquiry type','Tipo de consulta')}: ' + project);
+        if(field('reference')) lines.push('${t('Reference','Referencia')}: ' + field('reference'));
+        if(field('projet') === 'acheter'){
+          const unspecified = '${t('To be confirmed','Por concretar')}';
+          lines.push('${t('Maximum budget','Presupuesto máximo')}: ' + (field('budget') ? ${t("'€' + field('budget')","field('budget') + ' €'")} : unspecified));
+          lines.push('${t('Minimum number of bedrooms','Número mínimo de dormitorios')}: ' + (field('chambres') || unspecified));
+        }
+      }
+      if(field('message')) lines.push('${t('Message','Mensaje')}: ' + field('message'));
+      const corps = lines.join('\n');`;
+ const pattern=/var sujet = [^\n]+\s+var corps = [\s\S]*?;(?=\s+function envoyerParMailto\(\))/;
+ if(!pattern.test(script))throw Error('Unexpected fallback email template');
+ return script.replace(pattern,()=>draft);
+}
+
 function translateScript(s,lang) {
  const t=(a,b)=>lang==='en'?a:b;
- return s.replaceAll('fr-FR',t('en-GB','es-ES'))
+ return localiseDraft(s,t).replaceAll('fr-FR',t('en-GB','es-ES'))
   .replaceAll("Mesure d\\'audience acceptée le ",t('Analytics accepted on ','Análisis aceptado el '))
   .replaceAll("Mesure d\\'audience refusée le ",t('Analytics declined on ','Análisis rechazado el '))
   .replaceAll('Aucun choix enregistré pour le moment.',t('No choice saved yet.','Aún no ha guardado su elección.'))
