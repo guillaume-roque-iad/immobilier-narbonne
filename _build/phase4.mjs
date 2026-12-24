@@ -84,7 +84,10 @@ export function phase4({root,read,write,origin}){
   const cta=key==='fees'
    ?link(t('/acheter','/en/buy','/es/comprar'),t('Voir les biens à acheter autour de Narbonne','Browse homes for sale near Narbonne','Ver viviendas en venta en Narbona y alrededores'))
    :link(t('/vendre-bien-narbonne','/en/sell','/es/vender'),t('Préparer la vente de mon bien à Narbonne','Plan a sale in Narbonne','Preparar la venta en Narbona'));
-  const refs=method?'':items[0].sources.split(' ').map(k=>link(sources[k][1],sources[k][0])).join(' · ');
+  const refs=method?'':items[0].sources.split(' ').map(k=>{
+    const [fr,url,en,es]=sources[k];
+    return link(url,t(fr,en,es) ?? fr);
+  }).join(' · ');
   const icon=template.match(/<span class="gelule-iad gelule-titre"[^>]*>.*?<\/span>/s)[0];
   const author=link(t('','/en','/es')+'/guillaume-roque','Guillaume Roque');
   const checked=t(stamp,'Checked on <time datetime="2026-12-16">16 December 2026</time>','Verificado el <time datetime="2026-12-16">16 de diciembre de 2026</time>');
