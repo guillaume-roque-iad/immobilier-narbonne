@@ -11,10 +11,10 @@ function mediaURL(base) {
 }
 
 // Only the French home and referral page use the French-language films.
-function film(id, title, description) {
+function film(id, title, description, width = 1920, height = 1080) {
   const base = '/videos/video-' + id;
   return `<div class="film-fr">
-    <video id="film-${id}" muted loop playsinline preload="none" width="1920" height="1080"
+    <video id="film-${id}" muted loop playsinline preload="none" width="${width}" height="${height}"
       aria-label="${description}" data-poster="${base}-poster.webp" data-src="${mediaURL(base)}"></video>
     <button type="button" aria-controls="film-${id}" data-title="${title}" aria-label="Lire la vidéo — ${title}">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -36,6 +36,8 @@ export function addFilms(body, file) {
     body = body.replace(marker, () => video + marker);
   }
   if (file === 'index.html') {
+    insert('<div class="pt-six">', film('propertips-accueil', 'Propertips',
+      'Recommander un proche qui souhaite vendre ou acheter avec Propertips', 1080, 1920));
     insert('<div class="svgrid"', film('vendre-en-4-etapes', 'Vendre en 4 étapes',
       'Vendre en 4 étapes : estimer, mettre en valeur et diffuser, visiter et négocier, avancer jusqu’à la signature'));
     insert('</div><div id="secteurs">', film('accueil-immobilier-narbonne', 'Guillaume Roque, à votre écoute',
