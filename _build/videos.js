@@ -5,7 +5,7 @@
     const button = video.nextElementSibling;
     const sound = button.nextElementSibling;
     function renderSound() {
-      const label = video.muted ? 'Activer le son' : 'Couper le son';
+      const label = video.muted ? '{{unmute}}' : '{{mute}}';
       sound.title = label;
       sound.setAttribute('aria-label', label + ' — ' + button.dataset.title);
       sound.classList.toggle('audible', !video.muted);
@@ -19,8 +19,8 @@
     }
     function render() {
       button.classList.toggle('playing', !video.paused);
-      const action = video.paused ? 'Lire' : 'Mettre en pause';
-      button.setAttribute('aria-label', action + ' la vidéo — ' + button.dataset.title);
+      const action = video.paused ? '{{play}}' : '{{pause}}';
+      button.setAttribute('aria-label', action + '{{object}} — ' + button.dataset.title);
     }
     // Give the initial page and its priority images precedence over autoplay.
     function sync() {

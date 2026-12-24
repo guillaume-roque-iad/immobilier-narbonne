@@ -1,4 +1,4 @@
-import {addFilms} from './videos.mjs';
+import {addFilms, playerScript} from './videos.mjs';
 import {referrals,referralBlock,generateReferrals} from './referrals.mjs';
 import {createHash} from 'node:crypto';
 
@@ -209,10 +209,10 @@ export function redesign(read,write,external,origin) {
         if (body.split('id="'+id+'"').length!==2) throw Error('Missing or duplicated anchor: '+file+'#'+id);
       }
     }
-    if (file === 'index.html' || file === 'devenir-apporteur-affaires.html') {
-      body = addFilms(body, file);
-      const player = external(read('_build/videos.js'));
-      const portrait = file === 'index.html' ? read('_build/propertips-video.css') : '';
+    if (route === home || route === referral.path) {
+      body = addFilms(body, file, referral.lang, route === home);
+      const player = external(playerScript(read('_build/videos.js'), referral.lang));
+      const portrait = route === home ? read('_build/propertips-video.css') : '';
       html = html.replace('</head>',`<style>${read('_build/videos.css')}${portrait}</style><script defer src="${player}" fetchpriority="low"></script></head>`);
     }
     html = html.replace(old,()=>body)
