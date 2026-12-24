@@ -168,14 +168,14 @@ export function localise({root,read,write,pages,origin,originalRedirects}){
     let html=head(isGuide?rendered.get('/acheter'):source,page,lang,origin,source);
     let at=html.indexOf('<body');
     let body=html.slice(at);
+    if(isGuide)body=body.replace(/<main\b[\s\S]*?<\/main>/,'<main id="guide-slot"></main>');
+    body=translateBody(body,lang,dict,field,menu)
+      .replace(/(class="stitle"[^>]*>[^<]+)(<br\s*\/?>)/g,'$1 $2');
     // Translate only the heading inside the French reply, leaving the reply itself intact.
     if(route==='/en/reviews')body=body.replace(
       /(<div lang="fr" class="google-review__text"[^>]*>)<strong>Réponse du professionnel<\/strong>/g,
       '$1<strong lang="en">Adviser’s reply</strong>'
     );
-    if(isGuide)body=body.replace(/<main\b[\s\S]*?<\/main>/,'<main id="guide-slot"></main>');
-    body=translateBody(body,lang,dict,field,menu)
-      .replace(/(class="stitle"[^>]*>[^<]+)(<br\s*\/?>)/g,'$1 $2');
     if(isGuide)body=body.replace('<main id="guide-slot"></main>',()=>guideContent({page,guides,lang,source,esc}));
     body=body.replace(/<a\b[^>]*>/g,tag=>tag.replace(/\bhref="([^"]+)"/,(m,v)=>{
      if(!v.startsWith('/')&&!v.startsWith(origin+'/'))return m;
