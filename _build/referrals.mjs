@@ -75,10 +75,10 @@ export function referralBlock(copy, location) {
       <div class="pt-links"><a class="pt-signup" id="propertips-cta" href="${signup}" target="_blank" rel="noopener noreferrer" data-track-name="click_propertips" data-track-location="${location}_propertips">${copy.signup} <span aria-hidden="true">↗︎</span></a>${secondary}</div>
       <p class="pt-terms">${copy.note} <a href="https://www.propertips.com/" target="_blank" rel="noopener noreferrer">${copy.official} ↗︎</a></p>
     </div>
-    <div class="pt-six"><img src="/logo-propertips.webp" width="736" height="217" alt="Propertips by iad">
+    ${location === 'accueil' ? '<!--film-propertips-->' : `<div class="pt-six"><img src="/logo-propertips.webp" width="736" height="217" alt="Propertips by iad">
       <b>6 %</b><p>${copy.caption}</p>
       <ol>${copy.steps.map(step=>`<li>${step}</li>`).join('')}</ol>
-    </div>
+    </div>`}
   </section>`;
 }
 

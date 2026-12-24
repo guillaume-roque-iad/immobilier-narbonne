@@ -120,7 +120,7 @@ export function redesign(read,write,external,origin) {
       const contact = block(body,'<section id="contact"').replace('<div class="fr">',`<div class="fr"><span id="recherche"></span>`);
       const left = block(contact,'<div class="fl"');
       const bundle = contact.replace(left,left.slice(0,-6)+block(hours,'<p').replace(/<p>[^]*?<\/a> · /,'<p>')+`<details><summary>${t('Newsletter','Newsletter','Boletín')}</summary>${news}</details>`+guideForm+'</div>');
-      const tip = '<section class="pt-panel pt-dark" id="propertips" aria-label="Propertips"><!--film-propertips--></section>';
+      const tip = referralBlock(referral,'accueil');
       const scripts = body.match(/<script[^>]*>[^]*?<\/script>/g)||[];
       body = '<main id="contenu">'+intro+testimonials+preview+steps+tip+adviser+bundle+scripts.filter(s=>!bundle.includes(s)&&!s.includes('carTrack')).join('')+'</main>';
     }

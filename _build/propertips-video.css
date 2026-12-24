@@ -1,7 +1,4 @@
 /* Propertips en portrait sur l’accueil. */
-body[data-layout=home] main > #propertips {
-  grid-template-columns: minmax(0, 1fr);
-}
 #propertips > .film-fr {
   justify-self: center;
   max-width: 320px;
