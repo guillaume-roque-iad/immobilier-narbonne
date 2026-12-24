@@ -1,0 +1,15 @@
+.film-fr{position:relative;width:100%;aspect-ratio:16/9;background:#fff;border-radius:24px;overflow:hidden}
+body[data-layout] main>.film-fr{width:calc(100% - 2 * var(--pad));margin:0 auto 44px;padding:0}
+#services .film-fr{margin:0 0 32px}
+#guillaume .film-fr{margin-top:24px}
+.film-fr video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.film-fr button{position:absolute;bottom:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid white;border-radius:50%;background:#006390;color:white;cursor:pointer}
+.film-fr button:focus-visible{outline:3px solid #131313;outline-offset:2px}
+.film-fr .film-sound{right:60px}
+.film-fr video+button:not(.playing) path:last-child,.film-fr video+button.playing path:first-child,
+.film-fr .film-sound:not(.audible) path:last-child,.film-fr .film-sound.audible path:first-of-type{display:none}
+@media(max-width:600px){
+ .film-fr .film-sound{right:48px}
+ .film-fr{border-radius:18px}
+ .film-fr button{bottom:4px;right:4px;border:6px solid transparent;background-clip:padding-box}
+}
