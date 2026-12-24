@@ -212,7 +212,8 @@ export function redesign(read,write,external,origin) {
     if (file === 'index.html' || file === 'devenir-apporteur-affaires.html') {
       body = addFilms(body, file);
       const player = external(read('_build/videos.js'));
-      html = html.replace('</head>',`<style>${read('_build/videos.css')}</style><script defer src="${player}" fetchpriority="low"></script></head>`);
+      const portrait = file === 'index.html' ? read('_build/propertips-video.css') : '';
+      html = html.replace('</head>',`<style>${read('_build/videos.css')}${portrait}</style><script defer src="${player}" fetchpriority="low"></script></head>`);
     }
     html = html.replace(old,()=>body)
       .replace(/(<div class="topbar-inner">\s*<span>)[^<]+/, '$1'+t('Votre projet immobilier à Narbonne. Un conseiller à vos côtés.','Your property adviser in Narbonne.','Su asesor inmobiliario en Narbonne.'))
