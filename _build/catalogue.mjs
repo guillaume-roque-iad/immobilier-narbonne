@@ -12,7 +12,7 @@ export function makeCatalogue(lang, read, write, dict) {
   'Appartement neuf – L’Impériale':t('New flat – L’Impériale','Piso de obra nueva – L’Impériale'),
   'Divers Commerces':t('Business premises','Locales comerciales'),
   'Studio':t('Studio','Estudio'),
-  'Viager sans rente':t('Life-contingent sale with no monthly annuity payments','Venta en modalidad vitalicia sin renta mensual'),
+  'Viager sans rente':t('Life-contingent sale (viager) with no monthly annuity payments','Venta en modalidad vitalicia (viager) sin renta mensual'),
   'Prestige':t('Luxury','Lujo'),
   'Sous compromis':t('Under offer','Con contrato preliminar'),
   'Exclusivité':t('Exclusive','Exclusiva'),
