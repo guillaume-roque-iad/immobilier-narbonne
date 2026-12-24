@@ -153,6 +153,18 @@ export function redesign(read,write,external,origin) {
         .replace(adviser,adviser.replace(/<\/div>\s*<\/section>$/,contacts+'</div></section>'));
       body = body.replace(block(body,'<div class="ascores"'),'');
     }
+    if (lang === 1 && (route === value || route === reviews)) {
+      // Only format aggregate ratings and their summaries, never customer quotes.
+      const formatRatings = text => text.replace(/(\d),(\d+\/5\b)/g, '$1.$2');
+      if (route === value) {
+        body = body.replace(block(body, '<div class="proof"'), formatRatings)
+          .replace(/<div id="carDots"[^>]*><\/div>\s*<p\b[^>]*>[^<]*/, formatRatings);
+      } else {
+        for (const start of ['<strong class="google-rating__score"', '<p class="google-panel__copy"', '<div class="ascores"']) {
+          body = body.replace(block(body, start), formatRatings);
+        }
+      }
+    }
     if (route===profile) {
       const feedback = block(body,'<section class="local-insight"');
       if (!feedback.includes('href="'+reviews+'"')) throw Error('Missing client reviews on '+file);
