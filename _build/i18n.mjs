@@ -172,9 +172,9 @@ export function localise({root,read,write,pages,origin,originalRedirects}){
     body=translateBody(body,lang,dict,field,menu)
       .replace(/(class="stitle"[^>]*>[^<]+)(<br\s*\/?>)/g,'$1 $2');
     // Translate only the heading inside the French reply, leaving the reply itself intact.
-    if(route==='/en/reviews')body=body.replace(
+    if(route==='/en/reviews' || route==='/es/opiniones')body=body.replace(
       /(<div lang="fr" class="google-review__text"[^>]*>)<strong>Réponse du professionnel<\/strong>/g,
-      '$1<strong lang="en">Adviser’s reply</strong>'
+      lang==='en' ? '$1<strong lang="en">Adviser’s reply</strong>' : '$1<strong lang="es">Respuesta del asesor</strong>'
     );
     if(isGuide)body=body.replace('<main id="guide-slot"></main>',()=>guideContent({page,guides,lang,source,esc}));
     body=body.replace(/<a\b[^>]*>/g,tag=>tag.replace(/\bhref="([^"]+)"/,(m,v)=>{
