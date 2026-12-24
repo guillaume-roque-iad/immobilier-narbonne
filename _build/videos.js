@@ -1,7 +1,16 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  for (const video of document.querySelectorAll('.film-fr video')) {
+  const films = document.querySelectorAll('.film-fr video');
+  for (const video of films) {
     const button = video.nextElementSibling;
+    const sound = button.nextElementSibling;
+    function renderSound() {
+      const label = video.muted ? 'Activer le son' : 'Couper le son';
+      sound.title = label;
+      sound.setAttribute('aria-label', label + ' — ' + button.dataset.title);
+      sound.classList.toggle('audible', !video.muted);
+    }
+    video.addEventListener('volumechange', renderSound);
     let visible = false;
     let manual = null;
 
@@ -15,13 +24,13 @@
     }
     // Give the initial page and its priority images precedence over autoplay.
     function sync() {
+      if (!visible || document.hidden) video.muted = true;
       if (!visible || document.hidden || !(manual ?? !reduced.matches)) {
         video.pause();
         return;
       }
       if (!manual && document.readyState !== 'complete') return;
       poster();
-      video.muted = true;
       if (!video.src) video.src = video.dataset.src;
       video.play().catch(render);
     }
@@ -32,10 +41,25 @@
       visible = true;
       sync();
     });
+    sound.addEventListener('click', () => {
+      if (!video.muted) {
+        video.muted = true;
+        return;
+      }
+      for (const other of films) if (other !== video) other.muted = true;
+      manual = true;
+      visible = true;
+      poster();
+      if (!video.src) video.src = video.dataset.src;
+      video.currentTime = 0;
+      video.muted = false;
+      sync();
+    });
     window.addEventListener('load', sync, {once:true});
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', () => {
       manual = null;
+      video.muted = true;
       if (reduced.matches && video.src) {
         video.pause();
         video.removeAttribute('src');
