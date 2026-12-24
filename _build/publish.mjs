@@ -96,6 +96,17 @@ function structured(html,{lang,page,origin,nodes,date,t,card}){
  const mainTitle=clean(html.match(/<h1\b[^>]*>([\s\S]+?)<\/h1>/i)[1]);
  const title=clean(html.match(/<title>(.+?)<\/title>/)[1]);
  const description=clean(html.match(/<meta name="description" content="([^"]*)"/)?.[1]||'');
+ // Localise the Person without changing the shared French profile.
+ // The localisation audit excluded the English reviews and valuation pages.
+ if(lang!=='fr' && !['/en/reviews','/en/property-valuation'].includes(page.urls[lang])){
+   const [person,...others]=nodes;
+   nodes=[{...person,
+     jobTitle:t(person.jobTitle,'Independent property adviser with iad France','Asesor inmobiliario independiente de iad France'),
+     description:t(person.description,
+       'Guillaume Roque is an independent property adviser with iad France and a commercial agent operating as a sole trader (EI), registered with the Narbonne Register of Commercial Agents (RSAC) under number 512 124 215. He works in Narbonne and the Grand Narbonne area.',
+       'Guillaume Roque es asesor inmobiliario independiente de iad France y agente comercial como empresario individual (EI), inscrito en el Registro Especial de Agentes Comerciales de Narbonne (RSAC) con el número 512 124 215. Ejerce su actividad en Narbonne y en el Grand Narbonne.')
+   },...others];
+ }
  const author={'@id':nodes[0]['@id']},publisher={'@id':nodes[1]['@id']},site={'@id':nodes[3]['@id']};
  // Keep French FAQ and service content. Each identifier gets one definition.
  const old=graph(html);
