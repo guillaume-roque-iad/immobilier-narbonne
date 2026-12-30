@@ -1,128 +1,7 @@
 {
   "source": "https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "items": [
-    {
-      "title": "Appartement à Narbonne (11100)",
-      "ville": "Narbonne",
-      "type": "Appartement",
-      "offre": "Vente",
-      "price": "86 000 €",
-      "details": [
-        "2 pièces",
-        "42 m²"
-      ],
-      "tags": [
-        "Nouveau"
-      ],
-      "url": "https://www.iadfrance.fr/annonce/appartement-vente-2-pieces-narbonne-42m2/r2178762",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/12/13/01a26edf37a48a1182669d6e8a3bf87b.jpg?format=auto&width=390",
-      "charges": ""
-    },
-    {
-      "title": "Studio à Narbonne (11100)",
-      "ville": "Narbonne",
-      "type": "Appartement",
-      "offre": "Vente",
-      "price": "52 000 €",
-      "details": [
-        "1 pièce",
-        "17 m²"
-      ],
-      "tags": [
-        "Nouveau"
-      ],
-      "url": "https://www.iadfrance.fr/annonce/appartement-vente-1-piece-narbonne-17m2/r2174220",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/12/07/01a25253b28a73bf4ee35542d44c5243.jpg?format=auto&width=390",
-      "charges": ""
-    },
-    {
-      "title": "Maison de ville à Béziers (34500)",
-      "ville": "Béziers",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "160 000 €",
-      "details": [
-        "2 chambres",
-        "3 pièces",
-        "74 m²"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-3-pieces-beziers-74m2/r2164987",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/11/21/01a1fd7f5969bc006a006e79d83ac368.png?format=auto&width=300",
-      "charges": ""
-    },
-    {
-      "title": "Maison d'architecte à Montbrun-des-Corbières (11700)",
-      "ville": "Montbrun-des-Corbières",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "312 000 €",
-      "details": [
-        "3 chambres",
-        "4 pièces",
-        "217 m²",
-        "1 300 m² de terrain"
-      ],
-      "tags": [
-        "Exclusivité"
-      ],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-4-pieces-lezignan-corbieres-217m2/r2155949",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/09/29/01a0ec46a468b79d955a4f721bd62482.png?format=auto&width=600",
-      "charges": ""
-    },
-    {
-      "title": "Maison à Argeliers (11120)",
-      "ville": "Argeliers",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "269 000 €",
-      "details": [
-        "4 chambres",
-        "5 pièces",
-        "183 m²",
-        "188 m² de terrain"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-5-pieces-argeliers-183m2/r2152313",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/11/06/01a1b274467df638705caba910bbd4d9.png?format=auto&width=390",
-      "charges": ""
-    },
-    {
-      "title": "Maison de ville à Quarante (34310)",
-      "ville": "Quarante",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "189 000 €",
-      "details": [
-        "3 chambres",
-        "4 pièces",
-        "122 m²"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-4-pieces-quarante-122m2/r2132034",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/10/10/01a12601616585ce20f25c8904a6849b.png?format=auto&width=600",
-      "charges": ""
-    },
-    {
-      "title": "Maison d'architecte à La Palme (11480)",
-      "ville": "La Palme",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "1 400 000 €",
-      "details": [
-        "3 chambres",
-        "5 pièces",
-        "340 m²",
-        "1 500 m² de terrain"
-      ],
-      "tags": [
-        "Prestige"
-      ],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-5-pieces-la-palme-340m2/r2130994",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/10/02/01a0fcb37fe5516926d84ad832a03ae0.png?format=auto&width=600",
-      "charges": ""
-    },
     {
       "title": "Divers Commerces à Minerve (34210)",
       "ville": "Minerve",
@@ -135,21 +14,6 @@
       "tags": [],
       "url": "https://www.iadfrance.fr/annonce/local-commercial-vente-minerve-95m2/r2127332",
       "image": "https://images.iadfrance.fr/property/broadcast/2026/10/04/01a107c9b229808f7e12ed643d309268.png?format=auto&width=300",
-      "charges": ""
-    },
-    {
-      "title": "Appartement à Narbonne (11100)",
-      "ville": "Narbonne",
-      "type": "Appartement",
-      "offre": "Vente",
-      "price": "113 000 €",
-      "details": [
-        "2 pièces",
-        "48 m²"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/appartement-vente-2-pieces-narbonne-48m2/r2114821",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/09/23/01a0ced7c6473045e72374d1fa4423b6.jpg?format=auto&width=600",
       "charges": ""
     },
     {
@@ -194,58 +58,6 @@
       "tags": [],
       "url": "https://www.iadfrance.fr/annonce/local-commercial-vente-capestang/r2091672",
       "image": "https://images.iadfrance.fr/property/broadcast/2026/12/23/01a2a28cb1c05faf92ddfcbe29df797b.jpg?format=auto&width=390",
-      "charges": ""
-    },
-    {
-      "title": "Maison de village à Riols (34220)",
-      "ville": "Riols",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "90 000 €",
-      "details": [
-        "3 chambres",
-        "4 pièces",
-        "94 m²",
-        "Terrasse"
-      ],
-      "tags": [
-        "Exclusivité"
-      ],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-4-pieces-riols-94m2/r2079926",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/09/23/01a0cfcd6b514b0541603c6b47aaa92c.png?format=auto&width=390",
-      "charges": ""
-    },
-    {
-      "title": "Maison traditionnelle à Hérépian (34600)",
-      "ville": "Hérépian",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "210 000 €",
-      "details": [
-        "4 pièces",
-        "266 m²",
-        "480 m² de terrain"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-4-pieces-herepian-266m2/r2076852",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/08/07/019fdb9c4dd127733ac4699e8724fe95.jpg?format=auto&width=600",
-      "charges": ""
-    },
-    {
-      "title": "Maison à Creissan (34370)",
-      "ville": "Creissan",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "330 000 €",
-      "details": [
-        "4 chambres",
-        "5 pièces",
-        "118 m²",
-        "574 m² de terrain"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-5-pieces-creissan-118m2/r2066626",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/07/10/019f4bb86b9612bf5150cc17ef294677.png?format=auto&width=600",
       "charges": ""
     },
     {
@@ -387,22 +199,6 @@
       ],
       "url": "https://www.iadfrance.fr/annonce/appartement-vente-2-pieces-narbonne-46m2/r2042153-1",
       "image": "https://images.iadfrance.fr/photos/realestate/2026-06/product-2107072-1.jpg?format=auto&ts=202610021327&width=600",
-      "charges": ""
-    },
-    {
-      "title": "Maison de village à Luc-sur-Orbieu (11200)",
-      "ville": "Luc-Sur-Orbieu",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "199 000 €",
-      "details": [
-        "4 chambres",
-        "5 pièces",
-        "162 m²"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-5-pieces-luc-sur-orbieu-162m2/r2040842",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/06/03/019e8c1b6d1ccebc6ab2ee19ac1b5450.jpg?format=auto&width=600",
       "charges": ""
     },
     {
@@ -796,20 +592,6 @@
       "charges": ""
     },
     {
-      "title": "Garage à Sallèles-d'Aude (11590)",
-      "ville": "Sallèles-D'Aude",
-      "type": "Garage",
-      "offre": "Vente",
-      "price": "175 000 €",
-      "details": [
-        "225 m² de surface brute"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/parking-vente-salleles-d-aude-225m2/r1960297",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/02/26/019c99adc4d051a31b0950bd172a46b5.jpg?format=auto&width=600",
-      "charges": ""
-    },
-    {
       "title": "Terrain à NARBONNE (11100)",
       "ville": "Narbonne",
       "type": "Terrain",
@@ -1096,24 +878,6 @@
       "url": "https://www.iadfrance.fr/annonce/terrain-vente-marcorignan-388m2/r1702114-2",
       "image": "https://images.iadfrance.fr/photos/realestate/2025-02/product-1759492-1.jpg?ts=202605151434&format=auto&width=600",
       "charges": ""
-    },
-    {
-      "title": "Maison à Narbonne (11100)",
-      "ville": "Narbonne",
-      "type": "Maison",
-      "offre": "Vente",
-      "price": "350 000 €",
-      "details": [
-        "3 chambres",
-        "4 pièces",
-        "121,32 m² habitables",
-        "130 m² de terrain"
-      ],
-      "tags": [],
-      "url": "https://www.iadfrance.fr/annonce/maison-vente-4-pieces-narbonne-137m2/r1866652",
-      "image": "https://images.iadfrance.fr/property/broadcast/2026/09/29/01a0ed5ef0116ecd74946cf5857cff9a.png?format=auto&width=390",
-      "charges": "",
-      "honoraires": "Honoraires à la charge du vendeur"
     },
     {
       "title": "Appartement à NARBONNE (11100)",

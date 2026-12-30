@@ -532,3 +532,30 @@ Sources : https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque ; https
 - JSON public avis identique au dépôt main ; accueil et estimation FR : 102 avis / 4,9 ; carrousel Fiona Gautier, Antonia Bairstow, Dominique Bairstow en tête ; avis-clients affiche la date du 26/12, 102 avis reproduits et l'état des réponses ; Acheter affiche le catalogue filtré par défaut. Aucun changement de contenu justifié. Date publique de vérification conservée au 26/12 pour éviter une publication sans changement substantiel. Journal seul ; aucun déploiement demandé. Aucun nouvel incident nécessitant une intervention.
 
 Sources : https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque ; https://immobiliernarbonne.com/annonces-iad.json ; https://immobiliernarbonne.com/avis-google.json ; https://immobiliernarbonne.com/avis-clients ; https://www.google.com/maps?cid=5116106871498769324 ; Metricool marque 7802052.
+
+## 30 décembre 2026 — contrôle quotidien et dépublication réversible
+
+- Profil public iad actualisé : 67 biens disponibles (1 prestige + 66 autres). Le navigateur a déplié les 67 références, sans autre bouton de chargement ; comparaison avec 81 références du JSON public et de main. Les 81 URL individuelles ont été interrogées ; les trois erreurs techniques sur les lots Le Cloud 1983373-27/-24/-17 sont recoupées par leur présence dans la liste exhaustive et par leurs fiches indexées, conservées. Les 67 prix du catalogue public déplié concordent avec le JSON. Aucun nouvel ajout. Sous compromis r1982891 conservé. Extraction initiale des descriptifs ne contenait pas systématiquement les en-têtes et ne permet pas de certifier toutes les caractéristiques indépendamment.
+- 14 références absentes du catalogue actif Guillaume Roque, toutes recoupées : 11 fiches individuelles accessibles et attribuées désormais à Mickael Patini (changement de conseiller, pas une vente ; réintégration à vérifier lors du retour au catalogue Guillaume Roque) ; 3 redirections confirmées vers le catalogue général en FR et EN, absentes de la liste complète. Les anciennes diffusions partenaires/indexations ne démontrent pas une commercialisation actuelle. Retrait réversible du site uniquement, aucun mandat modifié.
+
+| Référence | Bien | Dernier prix | Motif constaté |
+|---|---|---|---|
+| r2178762 | Appartement à Narbonne (11100) | 86 000 € | Fiche attribuée à Mickael Patini |
+| r2174220 | Studio à Narbonne (11100) | 52 000 € | Fiche attribuée à Mickael Patini |
+| r2164987 | Maison de ville à Béziers (34500) | 160 000 € | Fiche attribuée à Mickael Patini |
+| r2155949 | Maison d'architecte à Montbrun-des-Corbières (11700) | 312 000 € | Fiche attribuée à Mickael Patini |
+| r2152313 | Maison à Argeliers (11120) | 269 000 € | Fiche attribuée à Mickael Patini |
+| r2132034 | Maison de ville à Quarante (34310) | 189 000 € | Redirections FR/EN + absence du catalogue exhaustif |
+| r2130994 | Maison d'architecte à La Palme (11480) | 1 400 000 € | Fiche attribuée à Mickael Patini |
+| r2114821 | Appartement à Narbonne (11100) | 113 000 € | Fiche attribuée à Mickael Patini |
+| r2079926 | Maison de village à Riols (34220) | 90 000 € | Redirections FR/EN + absence du catalogue exhaustif |
+| r2076852 | Maison traditionnelle à Hérépian (34600) | 210 000 € | Redirections FR/EN + absence du catalogue exhaustif |
+| r2066626 | Maison à Creissan (34370) | 330 000 € | Fiche attribuée à Mickael Patini |
+| r2040842 | Maison de village à Luc-sur-Orbieu (11200) | 199 000 € | Fiche attribuée à Mickael Patini |
+| r1960297 | Garage à Sallèles-d'Aude (11590) | 175 000 € | Fiche attribuée à Mickael Patini |
+| r1866652 | Maison à Narbonne (11100) | 350 000 € | Fiche attribuée à Mickael Patini |
+
+- Google Maps : 102 avis, 4,9/5 (vue limitée) ; Metricool 7802052 : 3 avis en décembre, 53 historiques, indicateurs de réponse accessibles, texte intégral des réponses indisponible ; dernier avis Fiona Gautier le 8 décembre. Aucun nouveau témoignage identifié. JSON public avis identique au dépôt, 102 entrées ; accueil, avis-clients et estimation affichent 102 / 4,9. Aucun changement des avis, aucun message publié sur Google.
+- Playiad non ouvert (sources publiques suffisantes) ; skills personnalisés absents du catalogue. Mise à jour du JSON, des cartes statiques, des compteurs et dates FR ; versions EN/ES générées par le build à partir du même flux. Publication à contrôler après mise à jour de main.
+
+Sources : https://www.iadfrance.fr/conseiller-immobilier/guillaume.roque ; https://immobiliernarbonne.com/annonces-iad.json ; https://immobiliernarbonne.com/avis-google.json ; https://immobiliernarbonne.com/avis-clients ; https://www.google.com/maps?cid=5116106871498769324 ; Metricool marque 7802052.
